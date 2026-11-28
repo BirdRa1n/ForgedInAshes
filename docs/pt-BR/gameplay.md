@@ -259,6 +259,8 @@ Segure E numa máquina gigante para ligar ou desligar; olhe para ela para ver o 
 
 **Trens.** Coloque uma **Locomotiva** em cima de um trilho (ou a até 4 m); coloque **vagões** a até 10 m dela para engatar: **Carga** (40 espaços), **Tanque** (20.000 L de um fluido), **Passageiros** (olhe, E para viajar, E ou pule para descer). Olhe para a locomotiva e aperte E para o **Painel do Trem**: mapa dos trilhos e estações, a rota (clique nas estações para pôr, clique na rota para tirar), **Ligar / Parar**, abastecer com o que está na mão, recolher o trem. Depois o trem anda sozinho de estação em estação, esperando 12 s em cada uma.
 
+**Dirigir.** E na locomotiva assume o lugar do maquinista: W acelera, S freia e dá ré, espaço freia, A / D escolhem o ramo nos próximos desvios, **X toca o apito** (a tecla da buzina dos veículos), agachar abre o Painel do Trem, E desce. A máquina se ouve andando: uma baforada a cada quarto de volta das rodas motrizes, as rodas no trilho, os freios, a bomba de ar parada; na rota, ela apita duas vezes ao sair de uma estação. A **velocidade máxima** é escolhida no Painel do Trem (10 a 200 km/h, 50 por padrão) e vale para o maquinista e para o piloto automático; o gasto de combustível por km cresce com o quadrado da velocidade (x2,2 a 100 km/h, x7 a 200 km/h), e o painel mostra quantos km o combustível a bordo dura.
+
 ---
 
 [← Instalação](installation.md) · Próximo: **[Solução de problemas →](troubleshooting.md)**

@@ -259,6 +259,8 @@ Hold E on a giant machine to switch it on or off; look at it for its progress, r
 
 **Trains.** Place a **Locomotive** on or within 4 m of a rail; place **wagons** within 10 m of it to couple them: **Cargo** (40 slots), **Tank** (20,000 L of one fluid), **Passenger** (look at it, E to ride, E or jump to get off). Look at the locomotive and press E for the **Train Panel**: a map of the rails and stations, the route (click stations to add them, click the route to remove), **Run / Stop**, refuel from your hand, pick the train up. The train then drives itself from station to station, waiting 12 s at each one.
 
+**Driving.** E on the locomotive takes the driver's place: W accelerates, S brakes and reverses, space brakes, A / D pick the branch at the next switches, **X blows the whistle** (the vehicles' horn key), crouch opens the Train Panel, E gets off. The engine is heard as it runs: one exhaust beat per quarter turn of the driving wheels, the wheels on the rail, the brakes, the air pump while it stands; on its route it toots twice when it leaves a station. **Top speed** is set in the Train Panel (10 to 200 km/h, 50 by default) for both the driver and the autopilot; fuel use per km grows with the square of the speed (x2.2 at 100 km/h, x7 at 200 km/h), and the panel shows how far the fuel on board lasts.
+
 ---
 
 [← Installation](installation.md) · Next: **[Troubleshooting →](troubleshooting.md)**

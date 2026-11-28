@@ -42,6 +42,8 @@ namespace ForgedInAshes
         string prompt;
         bool promptShown;
         public static int RideTrain = -1, RideCar = -1;
+        static int WhistleTrain = -1;            // the driver blew the whistle (TrainSound plays it next frame)
+        bool hornWas;
         static readonly Dictionary<string, GameObject> prefabs = new Dictionary<string, GameObject>();
 
         static GameObject Prefab(string kind)
@@ -81,6 +83,7 @@ namespace ForgedInAshes
             foreach (Collider c in go.GetComponentsInChildren<Collider>(true)) c.enabled = false;
             foreach (Rigidbody rb in go.GetComponentsInChildren<Rigidbody>(true)) rb.isKinematic = true;
             if (p != null) go.AddComponent<TrainCarVisual>();
+            if (kind == "loco") go.AddComponent<TrainSound>();
             return go;
         }
 
@@ -117,9 +120,16 @@ namespace ForgedInAshes
                         cg.Go.transform.SetPositionAndRotation(pos - Origin.position, rot);
                         TrainCarVisual vis = cg.Go.GetComponent<TrainCarVisual>();
                         if (vis != null) vis.Step(pos, rot, t.Run && Mathf.Abs(t.V) > 0.05f, Mathf.Abs(t.V));
+                        TrainSound snd = cg.Go.GetComponent<TrainSound>();
+                        if (snd != null)
+                        {
+                            snd.Step(t, pos, rot);
+                            if (WhistleTrain == t.Id) snd.Whistle(true);
+                        }
                     }
                 }
             }
+            WhistleTrain = -1;
             List<string> gone = new List<string>();
             foreach (KeyValuePair<string, CarGo> kv in cars) if (kv.Value.Seen != frame) gone.Add(kv.Key);
             foreach (string k in gone) { if (cars[k].Go != null) Destroy(cars[k].Go); cars.Remove(k); }
@@ -315,6 +325,16 @@ namespace ForgedInAshes
             return perm != null && perm.Activate != null && perm.Activate.IsPressed;
         }
 
+        // The whistle is the vehicles' horn (PlayerActionsVehicle.HonkHorn, default X: CreateDefaultKeyboardBindings,
+        // IL 3.4.0 b10). The vehicle action set may be off while the player is not in a game vehicle, so the X key is
+        // also read directly.
+        static bool HornHeld(PlayerActionsLocal input)
+        {
+            if (input != null && input.VehicleActions != null && input.VehicleActions.HonkHorn != null
+                && input.VehicleActions.HonkHorn.IsPressed) return true;
+            return Input.GetKey(KeyCode.X);
+        }
+
         static bool JumpHeld(EntityPlayerLocal pl)
         {
             PlayerActionsLocal input = pl.playerInput;
@@ -359,10 +379,13 @@ namespace ForgedInAshes
                         rt.Run = false;
                         TrainStore.Dirty = true;
                     }
+                    bool hh = free && HornHeld(input);
+                    if (hh && !hornWas) WhistleTrain = RideTrain;
+                    hornWas = hh;
                     if (free && leftPress) rt.Steer = rt.Steer > 0 ? 0 : -1;
                     if (free && rightPress) rt.Steer = rt.Steer < 0 ? 0 : 1;
                     string txt = Kinetic.Text("feTrainDriving",
-                        "Driving {2} km/h - W accelerate, S brake / reverse, space brake, A/D next switch: {1}, crouch: Train Panel, {0} get off")
+                        "Driving {2} km/h - W accelerate, S brake / reverse, space brake, A/D next switch: {1}, X whistle, crouch: Train Panel, {0} get off")
                         .Replace("{0}", "[action:local:Activate]").Replace("{1}", SteerName(rt.Steer))
                         .Replace("{2}", Mathf.RoundToInt(rt.V * 3.6f).ToString());
                     if (rt.Run) txt += "\n" + Kinetic.Text("feTrainAutopilot", "Autopilot on the route (W or S takes over)");
@@ -612,6 +635,19 @@ namespace ForgedInAshes
             return sb.ToString();
         }
 
+        /// <summary>Fuel use at the set top speed: units per km, how many times the 50 km/h rate, and how far the fuel
+        /// on board lasts at that speed.</summary>
+        public static string SpeedInfo(Train t)
+        {
+            if (t == null) return "";
+            float v = t.MaxKmh / 3.6f;
+            float perKm = TrainSim.FuelPerMetre(t, v) * 1000f;
+            float times = perKm / Mathf.Max(0.0001f, TrainSim.FuelPerMetre(t, 50f / 3.6f) * 1000f);
+            float km = t.Fuel / Mathf.Max(0.0001f, perKm);
+            return string.Format(Kinetic.Text("feTrainSpeedFuel", "At {0} km/h: {1} fuel per km ({2}x the 50 km/h use) - the fuel on board lasts {3} km"),
+                t.MaxKmh, perKm.ToString("0.#"), times.ToString("0.0"), km.ToString("0.0"));
+        }
+
         static string StationName(World world, Train t, int leg)
         {
             if (leg < 0 || leg >= t.Route.Count) return "?";
@@ -667,9 +703,22 @@ namespace ForgedInAshes
                 if (t != null && w != null) TrainSim.PickUp(w, t, FeUi.Player);
                 Close();
             });
+            Hook("feTSpdDn2", (s, m) => SetSpeed(-50));
+            Hook("feTSpdDn", (s, m) => SetSpeed(-10));
+            Hook("feTSpdUp", (s, m) => SetSpeed(10));
+            Hook("feTSpdUp2", (s, m) => SetSpeed(50));
             Hook("feTClose", (s, m) => Close());
             XUiController map = GetChildById("feTMap");
             view = map == null ? null : map.ViewComponent as XUiV_Texture;
+        }
+
+        void SetSpeed(int delta)
+        {
+            Train t = TrainPanel.Current;
+            if (t == null) return;
+            t.MaxKmh = Mathf.Clamp((t.MaxKmh + delta) / 10 * 10, Train.MinKmh, Train.TopKmh);
+            TrainStore.Dirty = true;
+            Refresh();
         }
 
         void AddStation(int idx)
@@ -718,6 +767,9 @@ namespace ForgedInAshes
                     return true;
                 case "febody": _value = TrainPanel.Status(w, t); return true;
                 case "ferun": _value = t != null && t.Run ? Kinetic.Text("feTrainBtnStop", "Stop") : Kinetic.Text("feTrainBtnRun", "Run"); return true;
+                case "fespeedlbl": _value = Kinetic.Text("feTrainMaxSpeed", "Maximum speed:"); return true;
+                case "fespeed": _value = t == null ? "" : t.MaxKmh + " km/h"; return true;
+                case "fespeedinfo": _value = TrainPanel.SpeedInfo(t); return true;
                 case "fepage": _value = (page + 1) + " / " + Mathf.Max(1, (stations.Count + Rows - 1) / Rows); return true;
             }
             // station rows: fest<i> text, fesv<i> visible; route rows: fert<i>, ferv<i> (the 'v' at index 3 marks the

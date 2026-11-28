@@ -446,6 +446,17 @@
 				<label depth="4" pos="710,-606" width="200" height="32" justify="center" text="{fepage}" font_size="24" />
 				<button depth="3" name="feTNext" pos="920,-600" width="150" height="40" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0"/>
 				<label depth="4" pos="920,-606" width="150" height="32" justify="center" text="&gt;&gt;" font_size="24" />
+				<label depth="3" pos="550,-656" width="330" height="32" text="{fespeedlbl}" font_size="24" />
+				<button depth="3" name="feTSpdDn2" pos="880,-650" width="70" height="40" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0"/>
+				<label depth="4" pos="880,-656" width="70" height="32" justify="center" text="-50" font_size="24" />
+				<button depth="3" name="feTSpdDn" pos="955,-650" width="70" height="40" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0"/>
+				<label depth="4" pos="955,-656" width="70" height="32" justify="center" text="-10" font_size="24" />
+				<label depth="4" pos="1030,-656" width="160" height="32" justify="center" text="{fespeed}" font_size="26" />
+				<button depth="3" name="feTSpdUp" pos="1195,-650" width="70" height="40" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0"/>
+				<label depth="4" pos="1195,-656" width="70" height="32" justify="center" text="+10" font_size="24" />
+				<button depth="3" name="feTSpdUp2" pos="1270,-650" width="70" height="40" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0"/>
+				<label depth="4" pos="1270,-656" width="70" height="32" justify="center" text="+50" font_size="24" />
+				<label depth="3" pos="550,-700" width="930" height="60" text="{fespeedinfo}" font_size="22" />
 				<button depth="3" name="feTRun" pos="8,-802" width="220" height="40" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0"/>
 				<label depth="4" pos="8,-808" width="220" height="32" justify="center" text="{ferun}" font_size="24" />
 				<button depth="3" name="feTFuel" pos="236,-802" width="220" height="40" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0"/>

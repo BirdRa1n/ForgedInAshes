@@ -77,6 +77,11 @@ namespace ForgedInAshes
         public int Steer, SteerBuilt = 99;
         public float NextExtend;
         public float Fuel;
+        // speed limit set in the Train Panel (user 2026-11-28: "maximum speed setting, 200 km/h at most; the faster,
+        // the more fuel"): km/h, steps of 10, saved per train ("speed" line; older saves = 50, the old fixed 14 m/s)
+        public int MaxKmh = 50;
+        public const int MinKmh = 10, TopKmh = 200;
+        public float MaxV { get { return Mathf.Clamp(MaxKmh, MinKmh, TopKmh) / 3.6f; } }
         public string State = "stopped";    // stopped, moving, dwell, noroute, nofuel
         public float Wait;
         public float V;                     // m/s
@@ -247,6 +252,10 @@ namespace ForgedInAshes
                                 t.Wait = PF(a[5]);
                                 break;
                             }
+                        case "speed":
+                            int.TryParse(val, out t.MaxKmh);
+                            t.MaxKmh = Mathf.Clamp(t.MaxKmh, Train.MinKmh, Train.TopKmh);
+                            break;
                         case "route":
                             foreach (string r in val.Split(';'))
                             {
@@ -291,6 +300,7 @@ namespace ForgedInAshes
                 sb.Append("train ").Append(t.Id).Append('\n');
                 sb.Append("state ").Append(t.Run ? "1" : "0").Append(';').Append(t.Leg).Append(';').Append(F(t.Fuel)).Append(';')
                   .Append(t.State).Append(';').Append(F(t.S)).Append(';').Append(F(t.Wait)).Append('\n');
+                sb.Append("speed ").Append(t.MaxKmh).Append('\n');
                 sb.Append("route ");
                 for (int i = 0; i < t.Route.Count; i++)
                     sb.Append(i > 0 ? ";" : "").Append(t.Route[i].x).Append(',').Append(t.Route[i].y).Append(',').Append(t.Route[i].z);
@@ -313,7 +323,7 @@ namespace ForgedInAshes
         static GameObject host;
         float nextSave, nextRetry;
 
-        public const float MaxSpeed = 14f, Accel = 0.8f, Brake = 1.2f, Dwell = 12f;
+        public const float Accel = 0.8f, Brake = 1.2f, Dwell = 12f;
 
         public static void Ensure()
         {
@@ -344,9 +354,13 @@ namespace ForgedInAshes
 
         void OnApplicationQuit() { TrainStore.Save(); }
 
-        static float FuelPerMetre(Train t)
+        /// <summary>Fuel units per metre at speed v (m/s): the old rate (a unit of Coal lasts ~50 m alone, + 20 % per car)
+        /// at 50 km/h, growing with the square of the speed above it (air drag): x0.66 at 20 km/h, x2.2 at 100,
+        /// x4.2 at 150, x7 at 200 km/h.</summary>
+        public static float FuelPerMetre(Train t, float v)
         {
-            return 0.02f + 0.004f * (t.Cars.Count - 1);   // units per metre (a unit of Coal lasts ~50 m alone)
+            float k = Mathf.Abs(v) * 3.6f / 50f;
+            return (0.02f + 0.004f * (t.Cars.Count - 1)) * (0.6f + 0.4f * k * k);
         }
 
         static void Step(World world, Train t, float dt, bool retry)
@@ -388,11 +402,11 @@ namespace ForgedInAshes
                         else
                         {
                             float brakeAt = t.V * t.V / (2f * Brake) + 1f;
-                            float target = left <= brakeAt ? Mathf.Max(1.2f, Mathf.Sqrt(2f * Brake * Mathf.Max(0f, left - 0.5f))) : MaxSpeed;
+                            float target = left <= brakeAt ? Mathf.Max(1.2f, Mathf.Sqrt(2f * Brake * Mathf.Max(0f, left - 0.5f))) : t.MaxV;
                             t.V = t.V < target ? Mathf.Min(target, t.V + Accel * dt) : Mathf.Max(target, t.V - Brake * dt);
                         }
                         float moved = Advance(t, dt);
-                        t.Fuel = Mathf.Max(0f, t.Fuel - moved * FuelPerMetre(t));
+                        t.Fuel = Mathf.Max(0f, t.Fuel - moved * FuelPerMetre(t, t.V));
                         if (t.TrackLength - t.S <= 0.05f) Arrive(world, t);
                         return;
                     }
@@ -406,11 +420,12 @@ namespace ForgedInAshes
         {
             float thr = t.Driver && t.Fuel > 0f ? t.Throttle : 0f;
             if (t.Brake || !t.Driver) t.V = Mathf.MoveTowards(t.V, 0f, Brake * 3f * dt);
-            else if (thr > 0.1f) t.V = t.V < 0f ? Mathf.Min(0f, t.V + Brake * 2f * dt) : Mathf.Min(MaxSpeed, t.V + Accel * dt);
+            else if (thr > 0.1f) t.V = t.V < 0f ? Mathf.Min(0f, t.V + Brake * 2f * dt) : Mathf.Min(t.MaxV, t.V + Accel * dt);
             else if (thr < -0.1f) t.V = t.V > 0f ? Mathf.Max(0f, t.V - Brake * 2f * dt) : Mathf.Max(-ReverseMax, t.V - Accel * 0.6f * dt);
             else t.V = Mathf.MoveTowards(t.V, 0f, 0.1f * dt);                       // coasting
+            if (t.V > t.MaxV) t.V = Mathf.Max(t.MaxV, t.V - Brake * dt);            // limit lowered while running
             bool due = Time.time >= t.NextExtend;                                  // the rail search is not free
-            if (t.Steer != t.SteerBuilt || (due && t.TrackLength - t.S < 40f)) ExtendAhead(t);
+            if (t.Steer != t.SteerBuilt || (due && t.TrackLength - t.S < Mathf.Max(40f, Mathf.Abs(t.V) * 3f))) ExtendAhead(t);
             if (due && t.S - t.Length < 25f) ExtendBehind(t);
             if (due) t.NextExtend = Time.time + 0.5f;
             float before = t.S;
@@ -418,7 +433,7 @@ namespace ForgedInAshes
             t.S = Mathf.Clamp(t.S + t.V * dt, min, t.TrackLength);
             if ((t.S >= t.TrackLength && t.V > 0f) || (t.S <= min && t.V < 0f)) t.V = 0f;   // end of the line
             float moved = Mathf.Abs(t.S - before);
-            t.Fuel = Mathf.Max(0f, t.Fuel - moved * FuelPerMetre(t));
+            t.Fuel = Mathf.Max(0f, t.Fuel - moved * FuelPerMetre(t, t.V));
             t.State = Mathf.Abs(t.V) > 0.05f ? "moving" : "stopped";
             if (moved > 0.01f) t.AtStation = new Vector3i(0, int.MinValue, 0);
         }
@@ -434,7 +449,7 @@ namespace ForgedInAshes
             pts.Add(end);
             Vector3 heading = end - t.At(keep - 0.5f);
             if (heading.sqrMagnitude < 0.0001f) return;
-            List<Vector3> more = Rails.WalkFrom(end, heading.normalized, 60f, t.Steer);
+            List<Vector3> more = Rails.WalkFrom(end, heading.normalized, Mathf.Max(60f, Mathf.Abs(t.V) * 5f), t.Steer);  // 200 km/h: 278 m
             for (int i = 1; i < more.Count; i++) pts.Add(more[i]);
             float s = t.S;
             t.Track = pts;

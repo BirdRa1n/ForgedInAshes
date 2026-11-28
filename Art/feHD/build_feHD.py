@@ -55,10 +55,17 @@ MATS = {
     "feHD_Leaf":      ((0.22, 0.48, 0.12), 0.60, 0.00, 0),    # plants (Hydroponic Tower)
     "feHD_Concrete":  ((0.42, 0.41, 0.38), 0.90, 0.00, 0),    # platforms, pads, foundations (D14)
     "feHD_Ballast":   ((0.30, 0.28, 0.25), 0.95, 0.00, 0),    # track ballast (D14)
+    # scrapyard locomotive (2026-11-28); textured with CC0 Poly Haven sets in F:\IA\saida\texturas\ph_*
+    "feHD_Tread":     ((0.30, 0.29, 0.27), 0.50, 0.80, 0),    # diamond tread plate (running boards, decks)
+    "feHD_Corrugated": ((0.35, 0.18, 0.09), 0.80, 0.40, 0),   # rusty corrugated iron (cab roof)
+    "feHD_ScrapRed":  ((0.55, 0.22, 0.12), 0.75, 0.20, 0),    # rust-streaked red paint (salvaged plates)
+    "feHD_ScrapYellow": ((0.62, 0.48, 0.12), 0.70, 0.20, 0),  # rusted yellow paint (plow, drums)
+    "feHD_Rubber":    ((0.04, 0.04, 0.04), 0.90, 0.00, 0),    # tyres, belts, hoses
 }
 MI = {n: i for i, n in enumerate(MATS)}
 (IRON, CAST, STEEL, RUST, PAINT, HAZ, BRICK, SOOT, SAND, BRASS, COPPER, WOOD, GLASS, IN, OUT,
- MOLTEN, LIQUID, GAS, GLOW, RED, LEATHER, LEAF, CONCRETE, BALLAST) = range(len(MATS))
+ MOLTEN, LIQUID, GAS, GLOW, RED, LEATHER, LEAF, CONCRETE, BALLAST,
+ TREAD, CORRUG, SCRAPRED, SCRAPYEL, RUBBER) = range(len(MATS))
 
 AXIS = {"Z": Matrix.Identity(4), "Y": Matrix.Rotation(math.pi / 2, 4, "X"), "X": Matrix.Rotation(math.pi / 2, 4, "Y")}
 
@@ -5474,8 +5481,14 @@ def wheelset(name, y, r, objs, spokes=0, pins=None, x_wheel=RAIL_C):
     cyl(w, 0.06, 2 * x_wheel + 0.10, (0, 0, 0), "X", STEEL, segs=14)
     for sx in (-1, 1):
         x = sx * x_wheel
-        cyl(w, r, 0.12, (x, 0, 0), "X", STEEL, segs=36)                                # tread
-        cyl(w, r + 0.03, 0.025, (x - sx * 0.055, 0, 0), "X", STEEL, segs=36)           # flange (inside)
+        if spokes:                                                                     # tread: an open tyre (spokes show)
+            ring(w, r, r - 0.07, 0.12, (x, 0, 0), "X", STEEL, segs=36)
+        else:
+            cyl(w, r, 0.12, (x, 0, 0), "X", STEEL, segs=36)                            # tread
+        if spokes:
+            ring(w, r + 0.03, r - 0.05, 0.025, (x - sx * 0.055, 0, 0), "X", STEEL, segs=36)  # flange (inside)
+        else:
+            cyl(w, r + 0.03, 0.025, (x - sx * 0.055, 0, 0), "X", STEEL, segs=36)       # flange (inside)
         if spokes:
             ring(w, r - 0.01, r - 0.09, 0.13, (x, 0, 0), "X", CAST, segs=36)
             cyl(w, 0.13, 0.15, (x, 0, 0), "X", CAST, segs=20)
@@ -5545,107 +5558,723 @@ def underframe(b, L, z=1.02, axles=()):
             box(b, (0.04, 0.04, 0.40), (sx * 1.15, -L / 2 + 1.0 + k * (L - 2.0) / 3, z - 0.30), IRON)
 
 
+def shell_y(bm, r_in, r_out, y0, y1, a0, a1, mat, zc, xc=0.0, n=24):
+    """A curved sheet round the Y axis (centre xc, zc): radii r_in..r_out, y0..y1, angles a0..a1 (degrees, 0 = +X,
+    90 = up). Lagging sheets, splashers, patches on round shells."""
+    rings_ = []
+    for k in range(n + 1):
+        th = math.radians(a0 + (a1 - a0) * k / n)
+        c, s = math.cos(th), math.sin(th)
+        rings_.append([bm.verts.new((xc + r * c, y, zc + r * s)) for r, y in ((r_out, y0), (r_out, y1), (r_in, y1), (r_in, y0))])
+    faces = []
+    for k in range(n):
+        A, B = rings_[k], rings_[k + 1]
+        for i in range(4):
+            j = (i + 1) % 4
+            faces.append(bm.faces.new((A[i], B[i], B[j], A[j])))
+    faces.append(bm.faces.new(tuple(reversed(rings_[0]))))
+    faces.append(bm.faces.new(tuple(rings_[-1])))
+    for f in faces:
+        f.material_index = mat
+
+
+def torus(bm, R, r, loc, axis, mat, seg=24, sides=8):
+    """A torus (tyres, hose coils) round `axis` through loc."""
+    vs = []
+    for i in range(seg):
+        a = 2 * math.pi * i / seg
+        row = []
+        for j in range(sides):
+            b_ = 2 * math.pi * j / sides
+            rr = R + r * math.cos(b_)
+            row.append(bm.verts.new((rr * math.cos(a), rr * math.sin(a), r * math.sin(b_))))
+        vs.append(row)
+    for i in range(seg):
+        for j in range(sides):
+            a, b_ = vs[i], vs[(i + 1) % seg]
+            bm.faces.new((a[j], b_[j], b_[(j + 1) % sides], a[(j + 1) % sides]))
+    _fin(bm, mat, Matrix.Translation(loc) @ AXIS[axis], [v for row in vs for v in row])
+
+
+def corrugated(bm, x0, x1, y0, y1, z0, z1, mat, pitch=0.068, amp=0.014, t=0.004):
+    """A corrugated iron sheet: ridges along Y, sloping from z0 at x0 to z1 at x1 (both faces, closed edges)."""
+    n = max(4, int(abs(x1 - x0) / pitch * 6))
+    top, bot = [], []
+    for i in range(n + 1):
+        u = i / n
+        x = x0 + (x1 - x0) * u
+        z = z0 + (z1 - z0) * u + amp * math.sin(2 * math.pi * abs(x - x0) / pitch)
+        top.append((bm.verts.new((x, y0, z)), bm.verts.new((x, y1, z))))
+        bot.append((bm.verts.new((x, y0, z - t)), bm.verts.new((x, y1, z - t))))
+    fs = []
+    for i in range(n):
+        a, b_ = top[i], top[i + 1]
+        fs.append(bm.faces.new((a[0], b_[0], b_[1], a[1])))
+        a, b_ = bot[i], bot[i + 1]
+        fs.append(bm.faces.new((a[1], b_[1], b_[0], a[0])))
+        fs.append(bm.faces.new((top[i][0], bot[i][0], bot[i + 1][0], top[i + 1][0])))
+        fs.append(bm.faces.new((top[i + 1][1], bot[i + 1][1], bot[i][1], top[i][1])))
+    fs.append(bm.faces.new((top[0][0], top[0][1], bot[0][1], bot[0][0])))
+    fs.append(bm.faces.new((bot[-1][0], bot[-1][1], top[-1][1], top[-1][0])))
+    for f in fs:
+        f.material_index = mat
+
+
+def helix(bm, a, b, R, turns, mat, w=0.008, per_turn=10):
+    """Barbed wire coil (thin beams on a helix along a..b) with barbs."""
+    a, b = Vector(a), Vector(b)
+    d = b - a
+    ax = d.normalized()
+    u = ax.orthogonal().normalized()
+    v = ax.cross(u)
+    n = int(turns * per_turn)
+    pts = []
+    for k in range(n + 1):
+        th = 2 * math.pi * turns * k / n
+        pts.append(a + d * (k / n) + (u * math.cos(th) + v * math.sin(th)) * R)
+    for k in range(n):
+        beam(bm, pts[k], pts[k + 1], w, w, mat)
+        if k % 3 == 0:                                                                  # barbs
+            p = pts[k]
+            box(bm, (0.035, 0.006, 0.006), p, mat, (u + ax).to_track_quat("X", "Z").to_matrix().to_4x4())
+
+
+def spike(bm, base, tip, r, mat):
+    base, tip = Vector(base), Vector(tip)
+    d = tip - base
+    res = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=6, radius1=r, radius2=0.002,
+                                depth=d.length, calc_uvs=True)
+    _fin(bm, mat, Matrix.Translation((base + tip) / 2) @ d.to_track_quat("Z", "Y").to_matrix().to_4x4(), res["verts"])
+
+
+def weld(bm, a, b, mat=RUST, w=0.014):
+    """A weld bead (a thin rough seam) along a..b."""
+    beam(bm, a, b, w, w, mat)
+
+
+def handwheel(bm, loc, axis, r=0.07, mat=RED):
+    ring(bm, r, r - 0.014, 0.016, loc, axis, mat, segs=14)
+    off = {"X": Vector((1, 0, 0)), "Y": Vector((0, 1, 0)), "Z": Vector((0, 0, 1))}[axis]
+    for k in range(3):
+        a_ = 2 * math.pi * k / 3
+        if axis == "Z":
+            e = Vector((math.cos(a_), math.sin(a_), 0))
+        elif axis == "Y":
+            e = Vector((math.cos(a_), 0, math.sin(a_)))
+        else:
+            e = Vector((0, math.cos(a_), math.sin(a_)))
+        beam(bm, Vector(loc), Vector(loc) + e * (r - 0.01), 0.010, 0.010, mat)
+    cyl(bm, 0.016, 0.03, Vector(loc) - off * 0.012, axis, STEEL, segs=8)
+
+
+def drum(bm, loc, axis, mat, r=0.27, h=0.86):
+    """A 200 l oil drum: shell, two rolling hoops, chimes, bung."""
+    c = Vector(loc)
+    off = {"X": Vector((1, 0, 0)), "Y": Vector((0, 1, 0)), "Z": Vector((0, 0, 1))}[axis]
+    cyl(bm, r, h, c, axis, mat, segs=24)
+    for s in (-1, 1):
+        ring(bm, r + 0.008, r - 0.02, 0.025, c + off * s * (h / 2 - 0.012), axis, mat, segs=24)    # chimes
+        ring(bm, r + 0.012, r - 0.004, 0.03, c + off * s * h * 0.17, axis, mat, segs=24)         # hoops
+    cyl(bm, 0.03, 0.02, c + off * (h / 2 + 0.006) + Vector((0, 0, 0)) + (Vector((0, 0, r * 0.6)) if axis != "Z" else Vector((r * 0.6, 0, 0))), axis, STEEL, segs=8)
+
+
+def jerrycan(bm, loc, mat, rz=0.0):
+    c = Vector(loc)
+    R = Matrix.Rotation(rz, 4, "Z")
+    box(bm, (0.17, 0.35, 0.47), c, mat, R)
+    for dz in (-0.12, 0.0, 0.12):
+        box(bm, (0.18, 0.30, 0.02), c + R.to_3x3() @ Vector((0, 0, dz)), mat, R)                  # pressed ribs
+    box(bm, (0.04, 0.16, 0.05), c + R.to_3x3() @ Vector((0, -0.06, 0.26)), STEEL, R)             # handles
+    cyl(bm, 0.025, 0.06, c + R.to_3x3() @ Vector((0, 0.12, 0.26)), "Z", STEEL, segs=8)          # spout
+
+
+def sandbag(bm, loc, rz, mat=SAND):
+    cyl(bm, 0.13, 0.46, Vector(loc), "Y", mat, segs=10,
+        rot=Matrix.Rotation(rz, 4, "Z") @ Matrix.Diagonal((1.0, 1.0, 0.55, 1.0)))
+
+
 def model_loco_car():
-    """Locomotive (8 m): a tank engine. Smokebox with chimney (FeFx_Smoke_1) and lamp, boiler with the steam dome
-    and safety valves, side water tanks, the cab, the coal bunker; pony truck, three coupled driving axles and a
-    trailing axle (FeSpin_r*: TrainView turns them with the distance run); outside cylinders with crossheads
-    (FeTrainCross_n), main rods (FeTrainMain_n) and coupling rods (FeTrainCouple_n) driven from the crank pins
-    (FeTrainPin_n) of the middle driver, quartered at 90 degrees (left at front dead centre, right at the top)."""
+    """Locomotive (8 m), remade 2026-11-28 as a scrapyard tank engine: a survivors' machine patched from salvage, not
+    a factory product. V plough of welded plate with spikes, truck headlamps and a searchlight, stovepipe chimney with
+    a spark-arrester cage, boiler with missing lagging (bare rusted barrel, rivet seams, welded patches), outside
+    steam pipes; left side: an exposed auxiliary engine (finned cylinders, push rods, flywheel FeSpin) driving a dynamo
+    by belt, lashed oil drums; right side: a patched water tank, an exposed air pump and an open gear pair (FeSpin,
+    opposite senses); cab of mismatched plates with barred windows, corrugated iron roof, barbed wire, a three-bell
+    whistle; bunker with a scrap cage, tyres, jerry cans.
+
+    Code contract kept from the first model (TrainView.cs / TrainCarVisual): length 8 m (front = -Y), origin at the
+    rail top; cab y 1.30..3.05 with the floor at 1.45 (driver's seat 2.2 m behind the middle); pony truck, three
+    coupled drivers (r 0.70) and a trailing axle as FeSpin_r*; outside cylinders, crossheads FeTrainCross_n, main rods
+    FeTrainMain_n, coupling rods FeTrainCouple_n and crank pins FeTrainPin_n (side 1 = +X at front dead centre, side 2 =
+    -X at the top); FeFx_Smoke_1 on the chimney, FeFx_Steam_1/2 at the cylinder drain cocks. Extra FeSpin parts stay
+    more than 1.1 m from every crank pin (TrainCarVisual pairs each pin with the nearest FeSpin)."""
+    import random
+    rnd = random.Random(1428)
     objs = []
     b = bmesh.new()
     L = 8.0
     RD, RP = 0.70, 0.40
     AX = (-0.90, 0.55, 2.00)                    # driving axles
-    ZB = 2.05                                   # boiler centre
-    for sx in (-1, 1):                                                                  # main frames
-        box(b, (0.06, 7.2, 0.50), (sx * 0.62, -0.15, 0.85), IRON)
+    ZB, RB = 2.05, 0.72                         # boiler centre and barrel radius
+    CY0, CY1 = 1.30, 3.05                       # cab
+    ZR = 1.18                                   # running boards
+
+    # ---------------------------------------------------------------- frames, springs, brakes
+    for sx in (-1, 1):
+        x = sx * 0.62
+        box(b, (0.06, 7.3, 0.50), (x, -0.12, 0.85), IRON)
+        for z in (0.62, 1.08):
+            rivets(b, (x + sx * 0.034, -3.6, z), (x + sx * 0.034, 3.3, z), 34, axis="X")
+        for y0, y1 in ((-2.05, -1.55), (-0.25, 0.0), (1.05, 1.45), (2.65, 2.95)):       # lightening holes
+            box(b, (0.065, y1 - y0, 0.20), (x, (y0 + y1) / 2, 0.86), SOOT)
         for y in AX:
-            box(b, (0.08, 0.30, 0.16), (sx * 0.62, y, RD), CAST)                        # horn blocks
-    car_ends(b, L, z=1.00)
-    # pilot (cow catcher)
-    for k in range(9):
-        x = -0.9 + k * 0.225
-        beam(b, (x * 0.6, -3.95, 0.12), (x, -3.70, 0.80), 0.04, 0.04, IRON)
-    box(b, (2.0, 0.06, 0.06), (0, -3.92, 0.14), IRON)
-    # running boards, splashers over the drivers
-    for sx in (-1, 1):
-        box(b, (0.36, 4.9, 0.04), (sx * 1.07, -1.05, 1.18), IRON)
-        box(b, (0.04, 4.9, 0.10), (sx * 1.25, -1.05, 1.22), IRON)
-    # smokebox, boiler, firebox, domes, chimney
-    cyl(b, 0.76, 1.05, (0, -2.85, ZB), "Y", SOOT, segs=36)
-    cyl(b, 0.70, 0.06, (0, -3.40, ZB), "Y", SOOT, segs=36)                             # smokebox door
-    cyl(b, 0.08, 0.08, (0, -3.46, ZB), "Y", STEEL, segs=12)
+            box(b, (0.10, 0.32, 0.18), (x, y, RD), CAST)                                # horn blocks / axle boxes
+            box(b, (0.14, 0.26, 0.16), (x + sx * 0.03, y, RD - 0.02), IRON)
+            for k in range(6):                                                          # leaf springs, exposed
+                box(b, (0.09, 0.80 - k * 0.11, 0.022), (x + sx * 0.10, y, 1.14 + k * 0.024), STEEL)
+            box(b, (0.11, 0.08, 0.20), (x + sx * 0.10, y, 1.20), CAST)                  # spring buckle
+            for dy in (-0.42, 0.42):
+                beam(b, (x + sx * 0.10, y + dy, 1.14), (x + sx * 0.10, y + dy * 1.05, 1.02), 0.03, 0.03, STEEL)
+            # brake block hanging behind each driver, pull rods along the wheels
+            bx = sx * RAIL_C
+            beam(b, (bx, y + 0.55, 1.05), (bx, y + RD + 0.04, 0.55), 0.04, 0.05, IRON)
+            box(b, (0.10, 0.10, 0.42), (bx, y + RD + 0.06, 0.52), CAST,
+                Matrix.Rotation(math.radians(-12), 4, "X"))
+        beam(b, (sx * RAIL_C, AX[0] + RD + 0.05, 0.32), (sx * RAIL_C, AX[2] + RD + 0.05, 0.32), 0.035, 0.035, IRON)
+        for y in AX:                                                                     # sand pipes
+            pipe_run(b, [(sx * 0.55, y - 0.60, 1.10), (sx * 0.62, y - 0.75, 0.55), (sx * RAIL_C, y - 0.62, 0.18)],
+                     r=0.016, mat=IRON, elbows=False)
+    for y in (-3.2, -1.25, 0.05, 1.25, 3.2):
+        box(b, (1.18, 0.10, 0.12), (0, y, 1.04), IRON)                                  # frame stretchers
+    # ash pan with a glow under the firebox, between the frames
+    box(b, (1.10, 1.10, 0.25), (0, 1.25, 1.05), RUST)
+    box(b, (0.80, 0.04, 0.10), (0, 0.69, 1.00), GLOW)
+
+    # ---------------------------------------------------------------- front: buffer beam, plough, lamps
+    yb = -3.62
+    box(b, (2.50, 0.10, 0.34), (0, yb, 1.02), SCRAPYEL)                                 # I-beam web
+    for z in (0.84, 1.20):
+        box(b, (2.52, 0.24, 0.04), (0, yb, z), IRON)                                    # flanges
+    hazard(b, 2.3, (0, yb - 0.06, 1.02), along="X", h=0.20, n=10, t=0.012)
+    for x in (-1.15, -0.55, 0.55, 1.15):
+        weld(b, (x, yb - 0.07, 0.86), (x, yb - 0.07, 1.18))
+    # left: a real buffer; right: two tyres bolted on as a bumper
+    cyl(b, 0.07, 0.28, (-0.85, yb - 0.19, 1.02), "Y", STEEL, segs=14)
+    cyl(b, 0.17, 0.04, (-0.85, yb - 0.33, 1.02), "Y", STEEL, segs=18)
+    cyl(b, 0.10, 0.10, (-0.85, yb - 0.10, 1.02), "Y", CAST, segs=14)
     for k in range(2):
-        box(b, (0.70, 0.04, 0.04), (0, -3.45, ZB + 0.18 - k * 0.36), STEEL)            # door straps
-    cyl(b, 0.74, 3.95, (0, -0.35, ZB), "Y", PAINT, segs=36)
-    for y in (-2.0, -1.0, 0.0, 1.0):
-        cyl(b, 0.75, 0.05, (0, y, ZB), "Y", BRASS, segs=36)                            # boiler bands
-    cyl(b, 0.20, 0.55, (0, -2.95, ZB + 0.95), "Z", SOOT, segs=20)                      # chimney
-    cyl(b, 0.27, 0.12, (0, -2.95, ZB + 1.29), "Z", SOOT, segs=20, r2=0.22)
-    cyl(b, 0.30, 0.10, (0, -2.95, ZB + 0.72), "Z", SOOT, segs=20, r2=0.20)
-    cyl(b, 0.28, 0.45, (0, -0.85, ZB + 0.80), "Z", BRASS, segs=24, r2=0.22)            # steam dome
-    cyl(b, 0.20, 0.25, (0, -1.80, ZB + 0.80), "Z", PAINT, segs=20, r2=0.15)            # sand dome
+        torus(b, 0.20, 0.075, (0.85, yb - 0.10 - k * 0.15, 1.02), "Y", RUBBER, seg=22, sides=8)
+    cyl(b, 0.04, 0.40, (0.85, yb - 0.18, 1.02), "Y", STEEL, segs=8)
+    box(b, (0.10, 0.30, 0.08), (0, yb - 0.18, 0.92), IRON)                              # coupler hook
+    cyl(b, 0.05, 0.10, (0, yb - 0.30, 0.92), "Z", IRON, segs=10)
+    # V plough: two welded plates meeting at the tip, ribs of old rail, spikes along the top, a steel lip
+    tip = Vector((0, -4.00, 0))
+    for sx in (-1, 1):
+        end = Vector((sx * 1.22, -3.66, 0))
+        d = end - tip
+        mid = (tip + end) / 2
+        R = Matrix.Rotation(math.atan2(d.y, d.x), 4, "Z")
+        box(b, (d.length, 0.04, 0.70), (mid.x, mid.y, 0.48), SCRAPYEL, R)
+        box(b, (d.length, 0.05, 0.05), (mid.x, mid.y, 0.12), STEEL, R)                  # cutting lip
+        box(b, (d.length, 0.06, 0.04), (mid.x, mid.y, 0.83), IRON, R)                   # top edge
+        nrm = Vector((-d.y, d.x, 0)).normalized() * (-1 if sx > 0 else 1)               # outward (forward)
+        for k in range(4):
+            p = tip + d * ((k + 0.6) / 4.4)
+            beam(b, p + nrm * 0.03 + Vector((0, 0, 0.16)), p + nrm * 0.03 + Vector((0, 0, 0.80)), 0.05, 0.035, RUST)
+            spike(b, p + Vector((0, 0, 0.84)), p + nrm * 0.20 + Vector((0, 0, 0.90)), 0.025, STEEL)
+        for k in range(3):                                                               # braces back to the beam
+            p = tip + d * ((k + 1) / 4)
+            beam(b, p + Vector((0, 0.02, 0.5)), (p.x * 0.8, yb + 0.04, 0.90), 0.04, 0.04, IRON)
+        for k in range(3):                                                               # weld seams on the plate
+            p0 = tip + d * (0.15 + 0.3 * k)
+            weld(b, p0 + nrm * 0.022 + Vector((0, 0, 0.18)), p0 + nrm * 0.022 + Vector((0, 0, 0.78)))
+    box(b, (0.08, 0.10, 0.74), (0, -3.99, 0.48), STEEL)                                 # tip bar
+    spike(b, (0, -4.0, 0.86), (0, -4.25, 0.92), 0.03, STEEL)
+    hazard(b, 0.9, (0, -3.86, 0.70), along="X", h=0.08, n=5, t=0.01)
+    # deck, sandbags, truck headlamps
+    box(b, (2.4, 0.46, 0.03), (0, -3.42, 1.22), TREAD)
+    for k, (x, y, rz) in enumerate(((-0.95, -3.48, 0.1), (-0.95, -3.40, -0.05), (-0.62, -3.45, 0.2))):
+        sandbag(b, (x, y, 1.30 + (0.10 if k == 2 else 0)), rz + math.pi / 2)
+    for sx in (-1, 1):
+        c = Vector((sx * 0.62, -3.55, 1.36))
+        box(b, (0.04, 0.10, 0.14), c + Vector((0, 0.03, -0.07)), IRON)                  # bracket
+        cyl(b, 0.11, 0.14, c, "Y", STEEL, segs=18)                                      # chrome bucket
+        ring(b, 0.115, 0.095, 0.03, c + Vector((0, -0.07, 0)), "Y", STEEL, segs=18)
+        cyl(b, 0.095, 0.02, c + Vector((0, -0.075, 0)), "Y", GLASS, segs=18)
+        for k in range(3):
+            box(b, (0.19, 0.006, 0.006), c + Vector((0, -0.09, -0.05 + k * 0.05)), IRON)  # guard bars
+    # ---------------------------------------------------------------- smokebox, door, saddle, searchlight
+    ys0, ys1 = -3.38, -2.30
+    cyl(b, 0.76, ys1 - ys0, (0, (ys0 + ys1) / 2, ZB), "Y", SOOT, segs=40)
+    for y in (ys0 + 0.06, ys1 - 0.05):
+        ring(b, 0.775, 0.70, 0.04, (0, y, ZB), "Y", IRON, segs=40)
+        bolt_circle(b, 28, 0.765, (0, y, ZB), "Y", r=0.012, d=0.05)
+    ring(b, 0.72, 0.62, 0.05, (0, ys0 - 0.02, ZB), "Y", SOOT, segs=36)
+    cyl(b, 0.66, 0.05, (0, ys0 - 0.04, ZB), "Y", SOOT, segs=36, r2=0.60)               # dished door
+    cyl(b, 0.09, 0.08, (0, ys0 - 0.09, ZB), "Y", STEEL, segs=12)
+    for a_ in range(0, 360, 45):                                                        # door dogs
+        t = math.radians(a_ + 22.5)
+        p = Vector((math.cos(t) * 0.69, ys0 - 0.07, ZB + math.sin(t) * 0.69))
+        box(b, (0.05, 0.06, 0.10), p, IRON, Matrix.Rotation(-t, 4, "Y"))
+    beam(b, (-0.08, ys0 - 0.10, ZB), (-0.40, ys0 - 0.12, ZB - 0.25), 0.03, 0.03, STEEL)  # handle cross
+    beam(b, (0.08, ys0 - 0.10, ZB), (0.40, ys0 - 0.12, ZB - 0.25), 0.03, 0.03, STEEL)
+    for dz in (0.30, -0.30):
+        box(b, (0.95, 0.03, 0.05), (-0.25, ys0 - 0.075, ZB + dz), IRON)                 # hinge straps
+    # a salvaged armour plate welded across the lower door, with a hand-painted hazard band
+    box(b, (0.95, 0.03, 0.42), (0.18, ys0 - 0.12, ZB - 0.42), SCRAPRED, Matrix.Rotation(math.radians(4), 4, "Y"))
+    for x in (-0.25, 0.60):
+        weld(b, (x, ys0 - 0.14, ZB - 0.62), (x, ys0 - 0.14, ZB - 0.22))
+    hazard(b, 0.8, (0.18, ys0 - 0.14, ZB - 0.30), along="X", h=0.06, n=6, t=0.008)
+    rivets(b, (-0.25, ys0 - 0.14, ZB - 0.58), (0.62, ys0 - 0.14, ZB - 0.58), 9)
+    box(b, (1.60, 0.90, 0.46), (0, -2.62, 1.20), CAST)                                  # saddle
+    # searchlight on the smokebox front
+    sl = Vector((0, -3.22, ZB + 0.95))
+    cyl(b, 0.08, 0.12, (0, -3.10, ZB + 0.78), "Z", IRON, segs=10)
+    box(b, (0.42, 0.06, 0.05), (0, -3.20, ZB + 0.85), IRON)
+    for sx in (-1, 1):
+        box(b, (0.03, 0.06, 0.20), (sx * 0.20, -3.20, ZB + 0.93), IRON)
+    cyl(b, 0.17, 0.32, sl, "Y", IRON, segs=24, r2=0.14)
+    ring(b, 0.18, 0.15, 0.04, sl + Vector((0, -0.16, 0)), "Y", STEEL, segs=24)
+    cyl(b, 0.15, 0.02, sl + Vector((0, -0.17, 0)), "Y", GLASS, segs=24)
+    for k in range(5):
+        ring(b, 0.165, 0.15, 0.012, sl + Vector((0, -0.10 + k * 0.05, 0)), "Y", IRON, segs=20)  # cooling fins
+    # ---------------------------------------------------------------- chimney: stovepipe + spark arrester cage
+    yc = -2.80
+    cyl(b, 0.33, 0.12, (0, yc, ZB + 0.80), "Z", SOOT, segs=24, r2=0.22)
+    cyl(b, 0.19, 0.75, (0, yc, ZB + 1.22), "Z", RUST, segs=20)
+    for k in range(4):
+        ring(b, 0.205, 0.18, 0.03, (0, yc, ZB + 0.92 + k * 0.19), "Z", IRON, segs=20)
+    box(b, (0.16, 0.02, 0.22), (0.10, yc - 0.18, ZB + 1.25), SCRAPRED, Matrix.Rotation(math.radians(8), 4, "Y"))  # patch
+    zc0, zc1 = ZB + 1.58, ZB + 1.98
+    ring(b, 0.22, 0.17, 0.04, (0, yc, zc0), "Z", IRON, segs=20)
+    ring(b, 0.26, 0.21, 0.03, (0, yc, zc1), "Z", IRON, segs=20)
+    for k in range(12):
+        t = 2 * math.pi * k / 12
+        pts = [Vector((math.cos(t) * r, yc + math.sin(t) * r, z)) for r, z in
+               ((0.20, zc0), (0.30, (zc0 + zc1) / 2), (0.235, zc1))]
+        beam(b, pts[0], pts[1], 0.012, 0.012, STEEL)
+        beam(b, pts[1], pts[2], 0.012, 0.012, STEEL)
+    ring(b, 0.31, 0.29, 0.02, (0, yc, (zc0 + zc1) / 2), "Z", STEEL, segs=24)
+    for k in range(5):                                                                  # mesh lid
+        o = -0.16 + k * 0.08
+        box(b, (0.42, 0.008, 0.008), (0, yc + o, zc1 + 0.02), STEEL)
+        box(b, (0.008, 0.42, 0.008), (o, yc, zc1 + 0.02), STEEL)
+    objs.append(empty("FeFx_Smoke_1", (0, yc, zc1 + 0.05), 0.2))
+    # ---------------------------------------------------------------- boiler: bare barrel, patchy lagging, domes
+    yb0, yb1 = -2.30, CY0
+    cyl(b, RB, yb1 - yb0, (0, (yb0 + yb1) / 2, ZB), "Y", RUST, segs=40)
+    for y in (-1.70, -0.55, 0.55):                                                      # barrel seams, riveted
+        ring(b, RB + 0.008, RB - 0.01, 0.05, (0, y, ZB), "Y", RUST, segs=40)
+        for k in range(32):
+            t = 2 * math.pi * k / 32
+            cyl(b, 0.012, 0.016, (math.cos(t) * (RB + 0.012), y, ZB + math.sin(t) * (RB + 0.012)), "Y", IRON, segs=6)
+    # lagging: sheets with gaps (missing panels show the rusted barrel)
+    sheets = [(-2.25, -1.75, [(0, 360)]), (-1.68, -1.10, [(-40, 120), (160, 250)]),
+              (-1.05, -0.60, [(0, 360)]), (-0.50, 0.10, [(30, 200), (240, 320)]),
+              (0.15, 0.62, [(-30, 75), (110, 260)]), (0.68, 1.26, [(0, 360)])]
+    for y0, y1, arcs in sheets:
+        for a0, a1 in arcs:
+            shell_y(b, RB + 0.012, RB + 0.030, y0, y1, a0, a1, PAINT, ZB, n=max(6, int((a1 - a0) / 9)))
+    for y in (-1.10, -0.55, 0.10, 0.62):                                                # bands with bolted joints
+        ring(b, RB + 0.040, RB + 0.022, 0.035, (0, y, ZB), "Y", IRON, segs=40)
+        box(b, (0.05, 0.05, 0.08), (0.0, y, ZB - RB - 0.05), IRON)
+    for (y, a, mat) in ((-1.35, 140, SCRAPRED), (-0.25, 60, SCRAPYEL), (0.40, 150, SCRAPRED)):  # welded patches
+        shell_y(b, RB + 0.03, RB + 0.042, y - 0.17, y + 0.17, a - 18, a + 18, mat, ZB, n=6)
+        for dy in (-0.17, 0.17):
+            t0, t1 = math.radians(a - 18), math.radians(a + 18)
+            weld(b, (math.cos(t0) * (RB + 0.045), y + dy, ZB + math.sin(t0) * (RB + 0.045)),
+                 (math.cos(t1) * (RB + 0.045), y + dy, ZB + math.sin(t1) * (RB + 0.045)), w=0.012)
+    # steam dome (dented brass, a welded cap) and a square welded sand box
+    cyl(b, 0.36, 0.10, (0, -0.85, ZB + RB - 0.02), "Z", PAINT, segs=24, r2=0.30)
+    cyl(b, 0.28, 0.40, (0, -0.85, ZB + RB + 0.24), "Z", BRASS, segs=24, r2=0.26)
+    cyl(b, 0.27, 0.10, (0, -0.85, ZB + RB + 0.48), "Z", SCRAPRED, segs=12, r2=0.18)
+    bolt_circle(b, 10, 0.24, (0, -0.85, ZB + RB + 0.45), "Z", r=0.014, d=0.04)
+    box(b, (0.42, 0.40, 0.30), (0, -1.75, ZB + RB + 0.12), IRON)
+    box(b, (0.46, 0.44, 0.03), (0, -1.75, ZB + RB + 0.29), TREAD, Matrix.Rotation(math.radians(6), 4, "X"))
+    for x in (-0.21, 0.21):
+        weld(b, (x, -1.95, ZB + RB), (x, -1.95, ZB + RB + 0.26))
+    # turbo-generator on the boiler top (headlamp power) with its exhaust
+    tg = Vector((0, -2.25, ZB + RB + 0.16))
+    box(b, (0.30, 0.25, 0.10), tg + Vector((0, 0, -0.10)), IRON)
+    cyl(b, 0.12, 0.30, tg, "X", CAST, segs=18)
+    for k in range(6):
+        ring(b, 0.135, 0.115, 0.012, tg + Vector((-0.12 + k * 0.048, 0, 0)), "X", CAST, segs=18)
+    pipe_run(b, [tg + Vector((0.15, 0, 0.05)), tg + Vector((0.22, 0, 0.30)), tg + Vector((0.22, 0.08, 0.42))], r=0.025, mat=RUST)
+    # safety valves with an exhaust funnel, and the three-bell whistle on the cab roof
     for x in (-0.10, 0.10):
-        cyl(b, 0.05, 0.30, (x, 0.95, ZB + 0.85), "Z", BRASS, segs=10)                  # safety valves
-    cyl(b, 0.035, 0.25, (0.25, 1.55, 3.48), "Z", BRASS, segs=10)                       # whistle
+        cyl(b, 0.05, 0.30, (x, 0.95, ZB + RB + 0.12), "Z", BRASS, segs=10)
+        cyl(b, 0.07, 0.04, (x, 0.95, ZB + RB + 0.28), "Z", BRASS, segs=10)
+    cyl(b, 0.16, 0.10, (0, 0.95, ZB + RB - 0.02), "Z", CAST, segs=16)
+    objs.append(empty("FeFx_Steam_3", (0, 0.95, ZB + RB + 0.32), 0.08))
+    # outside steam pipes, smokebox -> valve chests
     for sx in (-1, 1):
-        beam(b, (sx * 0.62, -3.3, ZB + 0.35), (sx * 0.62, 1.2, ZB + 0.35), 0.02, 0.02, BRASS)  # handrails
-    box(b, (0.22, 0.20, 0.22), (0, -3.50, ZB + 0.86), SOOT)                            # head lamp
-    cyl(b, 0.08, 0.04, (0, -3.61, ZB + 0.86), "Y", GLASS, segs=14)
+        pipe_run(b, [(sx * 0.60, -2.55, ZB + 0.15), (sx * 0.86, -2.58, 1.45), (sx * 1.02, -2.60, RD + 0.42)],
+                 r=0.075, mat=SOOT)
+        flange(b, (sx * 1.02, -2.60, RD + 0.43), "Z", r=0.11, bolts=6)
+    # copper injector pipes and clack valves, steam manifold valves
     for sx in (-1, 1):
-        box(b, (0.16, 0.14, 0.18), (sx * 0.85, -3.70, 1.33), SOOT)                     # buffer-beam lamps
-        cyl(b, 0.05, 0.03, (sx * 0.85, -3.78, 1.33), "Y", RED, segs=12)
-    # side tanks
+        pipe_run(b, [(sx * 0.62, CY0 + 0.05, 1.62), (sx * 0.80, 0.8, 1.55), (sx * 0.80, -1.45, 1.55),
+                     (sx * 0.70, -1.55, ZB - 0.15)], r=0.024, mat=COPPER)
+        cyl(b, 0.06, 0.12, (sx * 0.70, -1.55, ZB - 0.10), "X", BRASS, segs=12)          # clack valve
+    for sx in (-1, 1):                                                                  # handrails on stanchions
+        beam(b, (sx * 0.82, -3.2, ZB + 0.42), (sx * 0.82, 1.20, ZB + 0.42), 0.022, 0.022, STEEL)
+        for y in (-3.1, -1.6, -0.1, 1.1):
+            beam(b, (sx * 0.66, y, ZB + 0.38), (sx * 0.82, y, ZB + 0.42), 0.015, 0.015, IRON)
+
+    # ---------------------------------------------------------------- running boards and splashers
     for sx in (-1, 1):
-        plate(b, (0.44, 2.9, 1.25), (sx * 1.04, -0.15, 1.83), PAINT, "+X" if sx > 0 else "-X", n=8)
-        box(b, (0.46, 2.92, 0.05), (sx * 1.04, -0.15, 2.48), IRON)
-        cyl(b, 0.10, 0.08, (sx * 1.04, -1.2, 2.52), "Z", BRASS, segs=12)               # filler
-        box(b, (0.02, 1.2, 0.32), (sx * 1.255, -0.15, 1.95), BRASS)                    # number plate
-    # cab + bunker
-    CY0, CY1 = 1.30, 3.05
+        box(b, (0.36, 4.85, 0.035), (sx * 1.07, -1.05, ZR), TREAD)
+        box(b, (0.035, 4.85, 0.09), (sx * 1.25, -1.05, ZR - 0.03), IRON)
+        rivets(b, (sx * 1.27, -3.4, ZR - 0.03), (sx * 1.27, 1.3, ZR - 0.03), 26, axis="X")
+    # splashers as arcs round X over each driver (built in the Y-Z plane)
     for sx in (-1, 1):
-        box(b, (0.06, CY1 - CY0, 1.0), (sx * 1.25, (CY0 + CY1) / 2, 1.70), PAINT)
-        box(b, (0.06, 0.35, 1.2), (sx * 1.25, CY0 + 0.175, 2.80), PAINT)
-        box(b, (0.06, 0.35, 1.2), (sx * 1.25, CY1 - 0.175, 2.80), PAINT)
-        cyl(b, 0.02, 1.0, (sx * 1.20, CY0 + 0.55, 1.75), "Z", BRASS, segs=8)           # grab rails
-    box(b, (2.5, 0.08, 2.20), (0, CY0, 2.30), PAINT)                                   # cab front (spectacle plate)
-    for sx in (-1, 1):
-        cyl(b, 0.18, 0.09, (sx * 0.65, CY0 - 0.01, 2.95), "Y", GLASS, segs=18)
-        ring(b, 0.21, 0.17, 0.10, (sx * 0.65, CY0 - 0.01, 2.95), "Y", BRASS, segs=18)
-    box(b, (2.62, CY1 - CY0 + 0.30, 0.08), (0, (CY0 + CY1) / 2, 3.42), SOOT)           # roof
-    box(b, (2.30, CY1 - CY0, 0.10), (0, (CY0 + CY1) / 2, 3.50), SOOT)
-    box(b, (2.4, CY1 - CY0 - 0.1, 0.06), (0, (CY0 + CY1) / 2, 1.45), WOOD)            # cab floor (over the drivers)
-    box(b, (1.2, 0.5, 0.9), (0, CY0 + 0.25, 1.65), CAST)                               # firebox back plate
-    box(b, (0.40, 0.04, 0.32), (0, CY0 + 0.51, 1.55), GLOW)                            # fire door glow
-    gauge(objs, b, (0.45, CY0 + 0.52, 2.55), "FeTrainGauge", r=0.08)
-    plate(b, (2.4, 0.85, 1.35), (0, 3.50, 1.85), PAINT, "+Y", n=6)                     # bunker
-    box(b, (2.2, 0.72, 0.12), (0, 3.50, 2.52), SOOT)                                   # coal
-    cyl(b, 0.34, 0.22, (0, 3.50, 2.66), "Z", SOOT, segs=9, r2=0.12)
-    # cylinders, slide bars, valve chests
+        for y in AX:
+            pts = []
+            for k in range(13):
+                t = math.radians(15 + 150 * k / 12)
+                pts.append((y - math.cos(t) * (RD + 0.08), RD + math.sin(t) * (RD + 0.08)))
+            for (y0, z0), (y1, z1) in zip(pts, pts[1:]):
+                beam(b, (sx * RAIL_C, y0, z0), (sx * RAIL_C, y1, z1), 0.17, 0.025,
+                     SCRAPRED if (y == AX[1] and sx > 0) else PAINT)
+    # ---------------------------------------------------------------- left side: exposed auxiliary engine
+    ex = -1.00
+    ey = -1.25
+    box(b, (0.30, 0.70, 0.05), (ex, ey, ZR + 0.04), IRON)                               # skid
+    box(b, (0.26, 0.46, 0.28), (ex, ey, ZR + 0.21), CAST)                               # crankcase
+    box(b, (0.27, 0.30, 0.12), (ex - 0.005, ey, ZR + 0.20), SOOT)                       # open inspection window
+    for k in range(3):
+        box(b, (0.272, 0.025, 0.11), (ex - 0.006, ey - 0.10 + k * 0.10, ZR + 0.20), STEEL)  # crank webs seen inside
+    for dy in (-0.12, 0.12):                                                            # two finned cylinders
+        c = Vector((ex, ey + dy, ZR + 0.52))
+        cyl(b, 0.085, 0.34, c, "Z", CAST, segs=16)
+        for k in range(7):
+            cyl(b, 0.115, 0.012, c + Vector((0, 0, -0.14 + k * 0.045)), "Z", CAST, segs=16)
+        box(b, (0.22, 0.20, 0.08), c + Vector((0, 0, 0.21)), CAST)                      # head
+        bolt_circle(b, 4, 0.08, c + Vector((0, 0, 0.255)), "Z", STEEL, r=0.010, d=0.03)
+        for sx2 in (-1, 1):                                                             # rockers + springs
+            box(b, (0.16, 0.025, 0.025), c + Vector((0, sx2 * 0.05, 0.29)), STEEL,
+                Matrix.Rotation(math.radians(10 * sx2), 4, "Y"))
+            cyl(b, 0.014, 0.05, c + Vector((0.05, sx2 * 0.05, 0.27)), "Z", STEEL, segs=6)
+        for sx2 in (-1, 1):                                                             # push rods (exposed)
+            beam(b, (ex - 0.13, ey + dy + sx2 * 0.04, ZR + 0.30), c + Vector((-0.08, sx2 * 0.04, 0.29)), 0.012, 0.012, STEEL)
+        cyl(b, 0.012, 0.06, c + Vector((-0.11, 0, 0.18)), "X", BRASS, segs=6)          # spark plug
+        pipe_run(b, [c + Vector((-0.11, 0, 0.18)), (ex - 0.20, ey + dy, ZR + 0.50), (ex - 0.10, ey + 0.30, ZR + 0.25)],
+                 r=0.006, mat=RUBBER, elbows=False)                                     # plug leads
+    pipe_run(b, [(ex + 0.12, ey - 0.12, ZR + 0.65), (ex + 0.20, ey, ZR + 0.66), (ex + 0.20, ey + 0.10, ZR + 0.90),
+                 (ex + 0.12, ey + 0.10, ZR + 1.25)], r=0.03, mat=RUST)                  # exhaust stack
+    pipe_run(b, [(ex + 0.12, ey + 0.12, ZR + 0.65), (ex + 0.20, ey, ZR + 0.66)], r=0.03, mat=RUST, elbows=False)
+    cyl(b, 0.05, 0.03, (ex + 0.12, ey + 0.10, ZR + 1.27), "Z", RUST, segs=10)          # rain flap
+    box(b, (0.11, 0.11, 0.008), (ex + 0.12, ey + 0.08, ZR + 1.30), RUST, Matrix.Rotation(math.radians(-35), 4, "X"))
+    objs.append(empty("FeFx_Smoke_2", (ex + 0.12, ey + 0.10, ZR + 1.32), 0.08))
+    box(b, (0.16, 0.20, 0.16), (ex + 0.05, ey + 0.40, ZR + 0.12), SCRAPYEL)            # fuel tank (jerry-rigged)
+    pipe_run(b, [(ex + 0.05, ey + 0.30, ZR + 0.10), (ex - 0.02, ey + 0.20, ZR + 0.15)], r=0.008, mat=RUBBER, elbows=False)
+    # flywheel on the crankshaft end, belt to a dynamo further back
+    fw = Vector((-1.20, ey, ZR + 0.24))
+    fb = bmesh.new()
+    ring(fb, 0.20, 0.165, 0.07, (0, 0, 0), "X", CAST, segs=32)
+    cyl(fb, 0.05, 0.10, (0, 0, 0), "X", STEEL, segs=12)
+    for k in range(6):
+        a_ = 2 * math.pi * k / 6
+        box(fb, (0.04, 0.03, 0.15), (0, math.cos(a_) * 0.10, math.sin(a_) * 0.10), CAST, Matrix.Rotation(a_ - math.pi / 2, 4, "X"))
+    box(fb, (0.075, 0.035, 0.035), (0, 0, 0.18), HAZ)                                   # paint mark: the turn shows
+    objs.append(to_object_axis(fb, "FeSpin_r0.20_AuxFlywheel", tuple(fw), ACROSS, bevel=0.002))
+    dy_ = Vector((-1.20, -0.55, ZR + 0.24))
+    db = bmesh.new()
+    cyl(db, 0.07, 0.07, (0, 0, 0), "X", CAST, segs=16)
+    ring(db, 0.075, 0.06, 0.05, (0, 0, 0), "X", STEEL, segs=16)
+    box(db, (0.075, 0.02, 0.03), (0, 0, 0.06), HAZ)
+    objs.append(to_object_axis(db, "FeSpin_r0.07_AuxDynamoPulley", tuple(dy_), ACROSS, bevel=0.001))
+    for s in (-1, 1):                                                                   # belt (two straight runs)
+        beam(b, (-1.20, ey + 0.02, ZR + 0.24 + s * 0.205), (-1.20, -0.55, ZR + 0.24 + s * 0.08), 0.06, 0.01, RUBBER)
+    cyl(b, 0.13, 0.36, (-0.98, -0.55, ZR + 0.24), "X", PAINT, segs=20)                 # dynamo
+    for k in range(8):
+        box(b, (0.30, 0.012, 0.03), (-0.98, -0.55 + math.cos(k * 0.785) * 0.135, ZR + 0.24 + math.sin(k * 0.785) * 0.135),
+            PAINT, Matrix.Rotation(k * 0.785, 4, "X"))
+    box(b, (0.10, 0.10, 0.08), (-0.98, -0.55, ZR + 0.40), IRON)                        # terminal box
+    pipe_run(b, [(-0.98, -0.50, ZR + 0.44), (-0.95, -0.2, ZR + 0.55), (-0.85, 0.5, ZR + 0.80), (-0.85, CY0, ZR + 1.0)],
+             r=0.012, mat=RUBBER, elbows=False)                                         # cable to the cab
+    box(b, (0.30, 0.35, 0.04), (-0.98, -0.55, ZR + 0.06), IRON)
+    # lashed oil drums (water reserve) and a jerry can rack
+    drum(b, (-1.02, 0.72, ZR + 0.30), "Y", SCRAPYEL, r=0.27, h=0.86)
+    drum(b, (-1.02, -0.05, ZR + 0.30), "Y", SCRAPRED, r=0.27, h=0.62)
+    for y in (0.20, 0.95):                                                              # straps
+        ring(b, 0.285, 0.27, 0.04, (-1.02, y, ZR + 0.30), "Y", IRON, segs=24)
+    for y in (-0.38, 1.18):
+        box(b, (0.04, 0.04, 0.55), (-1.25, y, ZR + 0.28), IRON)                         # stakes
+    pipe_run(b, [(-1.02, 1.16, ZR + 0.45), (-0.95, 1.25, ZR + 0.60), (-0.70, CY0 - 0.02, ZR + 0.40)], r=0.022, mat=RUBBER, elbows=False)
+
+    # ---------------------------------------------------------------- right side: patched tank, air pump, gears
+    tx0, tx1, ty0, ty1, tz0, tz1 = 0.84, 1.26, -0.45, CY0 - 0.04, ZR + 0.02, 2.30
+    box(b, (tx1 - tx0, ty1 - ty0, tz1 - tz0), ((tx0 + tx1) / 2, (ty0 + ty1) / 2, (tz0 + tz1) / 2), PAINT)
+    pl = [(ty0 + 0.05, 0.55, 1.30, 2.10, SCRAPRED), (0.30, ty1 - 0.08, 1.55, 2.25, SCRAPYEL), (0.35, 0.95, 1.22, 1.50, PAINT)]
+    for y0, y1, z0, z1, mat in pl:
+        box(b, (0.02, y1 - y0, z1 - z0), (tx1 + 0.012, (y0 + y1) / 2, (z0 + z1) / 2), mat)
+        for z in (z0 + 0.025, z1 - 0.025):
+            rivets(b, (tx1 + 0.024, y0 + 0.02, z), (tx1 + 0.024, y1 - 0.02, z), max(3, int((y1 - y0) / 0.08)), axis="X")
+        for y in (y0, y1):
+            weld(b, (tx1 + 0.022, y, z0), (tx1 + 0.022, y, z1), w=0.012)
+    box(b, (tx1 - tx0 + 0.04, ty1 - ty0 + 0.04, 0.04), ((tx0 + tx1) / 2, (ty0 + ty1) / 2, tz1 + 0.01), IRON)
+    cyl(b, 0.11, 0.10, (1.05, 0.0, tz1 + 0.07), "Z", BRASS, segs=14)                  # filler
+    handwheel(b, (1.05, 0.0, tz1 + 0.13), "Z", r=0.06, mat=IRON)
+    # water level sight glass
+    for z in (1.30, 2.18):
+        box(b, (0.05, 0.05, 0.05), (tx1 + 0.04, ty0 + 0.25, z), BRASS)
+    cyl(b, 0.018, 0.86, (tx1 + 0.05, ty0 + 0.25, 1.74), "Z", GLASS, segs=8)
+    # stencil number plate, hand-cut
+    box(b, (0.015, 0.50, 0.22), (tx1 + 0.03, 0.70, 1.85), SCRAPYEL)
+    hazard(b, 0.50, (tx1 + 0.04, 0.70, 1.76), along="Y", h=0.04, n=5, t=0.008)
+    # air pump (two cylinders stacked, piston rod exposed between them) on the front of the board
+    ap = Vector((1.06, -1.30, 0))
+    cyl(b, 0.13, 0.36, ap + Vector((0, 0, ZR + 0.24)), "Z", CAST, segs=20)            # air cylinder
+    cyl(b, 0.10, 0.32, ap + Vector((0, 0, ZR + 0.80)), "Z", CAST, segs=20)            # steam cylinder
+    for z in (ZR + 0.06, ZR + 0.42, ZR + 0.64, ZR + 0.96):
+        cyl(b, 0.15 if z < 0.5 + ZR else 0.12, 0.03, ap + Vector((0, 0, z)), "Z", IRON, segs=20)
+    for k in range(4):                                                                  # tie bolts, exposed rod
+        t = math.pi / 4 + k * math.pi / 2
+        beam(b, ap + Vector((math.cos(t) * 0.11, math.sin(t) * 0.11, ZR + 0.42)),
+             ap + Vector((math.cos(t) * 0.09, math.sin(t) * 0.09, ZR + 0.64)), 0.014, 0.014, STEEL)
+    cyl(b, 0.025, 0.22, ap + Vector((0, 0, ZR + 0.53)), "Z", STEEL, segs=10)
+    cyl(b, 0.05, 0.10, ap + Vector((0, 0, ZR + 1.02)), "Z", BRASS, segs=10)          # governor
+    pipe_run(b, [ap + Vector((0, 0, ZR + 1.06)), ap + Vector((-0.25, 0.0, ZR + 1.15)), (0.55, -1.25, ZB + 0.30)],
+             r=0.022, mat=COPPER)
+    pipe_run(b, [ap + Vector((0.10, 0.05, ZR + 0.15)), ap + Vector((0.18, 0.4, ZR + 0.12)), (1.05, ty0 + 0.05, ZR + 0.15)],
+             r=0.025, mat=IRON)
+    # open gear pair (fan / pump drive): big and small gear, opposite senses, outboard on a bracket
+    box(b, (0.06, 0.62, 0.32), (1.13, -0.83, ZR + 0.26), IRON)                         # bracket plate
+    for y in (-0.98, -0.68):
+        cyl(b, 0.035, 0.12, (1.18, y, ZR + 0.32), "X", STEEL, segs=10)                 # studs
+    g1 = bmesh.new()
+    gear(g1, 0.18, 0.05, 24, (0, 0, 0), "X", CAST, tooth=0.03)
+    cyl(g1, 0.05, 0.08, (0, 0, 0), "X", STEEL, segs=12)
+    for k in range(4):
+        a_ = math.pi / 4 + k * math.pi / 2
+        box(g1, (0.055, 0.06, 0.06), (0, math.cos(a_) * 0.10, math.sin(a_) * 0.10), SOOT)  # lightening holes
+    box(g1, (0.056, 0.02, 0.05), (0, 0, 0.14), HAZ)
+    objs.append(to_object_axis(g1, "FeSpin_r0.20_GearBig", (1.22, -0.98, ZR + 0.32), ACROSS, bevel=0.001))
+    g2 = bmesh.new()
+    gear(g2, 0.085, 0.06, 12, (0, 0, 0), "X", STEEL, tooth=0.03)
+    cyl(g2, 0.03, 0.09, (0, 0, 0), "X", STEEL, segs=10)
+    box(g2, (0.062, 0.015, 0.03), (0, 0, 0.06), HAZ)
+    # mirrored axis (local Y onto -X): TrainCarVisual turns it the other way, as a meshing gear must
+    objs.append(to_object_axis(g2, "FeSpin_r0.10_GearSmall", (1.22, -0.68, ZR + 0.32), (0, 0, math.pi / 2), bevel=0.001))
+    # mechanical lubricator box with its oil lines to the cylinders
+    box(b, (0.22, 0.30, 0.20), (1.05, -2.15, ZR + 0.12), SCRAPRED)
+    for k in range(4):
+        pipe_run(b, [(0.98 + k * 0.04, -2.30, ZR + 0.10), (1.00 + k * 0.03, -2.45, ZR - 0.10), (1.02, -2.55, RD + 0.25)],
+                 r=0.006, mat=COPPER, elbows=False)
+
+    # ---------------------------------------------------------------- cylinders, valve chests, motion brackets
     for sx in (-1, 1):
         x = sx * 1.02
-        cyl(b, 0.19, 0.70, (x, -2.60, RD), "Y", CAST, segs=24)
-        cyl(b, 0.21, 0.05, (x, -2.95, RD), "Y", CAST, segs=24)
-        cyl(b, 0.21, 0.05, (x, -2.25, RD), "Y", CAST, segs=24)
-        box(b, (0.22, 0.70, 0.22), (x, -2.60, RD + 0.30), CAST)                        # valve chest
+        cyl(b, 0.19, 0.70, (x, -2.60, RD), "Y", CAST, segs=28)
+        for y in (-2.95, -2.25):
+            cyl(b, 0.215, 0.05, (x, y, RD), "Y", CAST, segs=28)
+            bolt_circle(b, 12, 0.19, (x, y + (-0.03 if y < -2.5 else 0.03), RD), "Y", STEEL, r=0.012, d=0.03)
+        box(b, (0.24, 0.72, 0.22), (x, -2.60, RD + 0.30), CAST)                        # valve chest
+        rivets(b, (x + sx * 0.125, -2.92, RD + 0.38), (x + sx * 0.125, -2.28, RD + 0.38), 8, axis="X")
+        cyl(b, 0.06, 0.12, (x, -2.20, RD + 0.30), "Y", STEEL, segs=12)                 # valve spindle gland
         box(b, (0.30, 0.30, 0.10), (sx * 0.80, -2.60, RD + 0.15), IRON)                # to the frame
         for dz in (-0.09, 0.09):
             box(b, (0.05, 1.15, 0.03), (sx * 1.00, -1.65, RD + dz), STEEL)             # slide bars
-        box(b, (0.10, 0.10, 0.30), (sx * 1.00, -1.05, RD), IRON)                       # motion bracket
+        box(b, (0.10, 0.10, 0.34), (sx * 1.00, -1.05, RD + 0.05), IRON)                # motion bracket
+        beam(b, (sx * 0.65, -1.05, 1.05), (sx * 1.00, -1.05, RD + 0.20), 0.06, 0.06, IRON)
+        # Walschaerts gear (static): expansion link, radius rod to the valve spindle, reach rod to the cab
+        c = Vector((sx * 1.06, -1.05, RD + 0.38))
+        for dz in (-0.10, 0.10):
+            box(b, (0.03, 0.05, 0.12), c + Vector((0, 0.012 * dz / 0.1, dz)), STEEL,
+                Matrix.Rotation(math.radians(-8 * dz / 0.1), 4, "X"))
+        cyl(b, 0.03, 0.06, c, "X", STEEL, segs=10)
+        beam(b, c + Vector((0, -0.02, 0.0)), (sx * 1.04, -2.14, RD + 0.30), 0.035, 0.03, STEEL)
+        beam(b, c + Vector((0, 0, 0.14)), (sx * 0.98, CY0 + 0.10, 1.62), 0.025, 0.025, STEEL)
         cyl(b, 0.03, 0.10, (x, -2.90, RD - 0.22), "Z", STEEL, segs=8)                  # drain cocks
-    objs.append(empty("FeFx_Smoke_1", (0, -2.95, ZB + 1.36), 0.2))
+        objs.append(empty("FeFx_Steam_%d" % (1 if sx > 0 else 2), (x, -2.90, RD - 0.30), 0.1))
+
+    # ---------------------------------------------------------------- cab: salvaged plates, bars, corrugated roof
     for sx in (-1, 1):
-        objs.append(empty("FeFx_Steam_%d" % (1 if sx > 0 else 2), (sx * 1.02, -2.90, RD - 0.30), 0.1))
+        xw = sx * 1.25
+        # lower wall: three mismatched plates, overlapping, riveted and welded
+        segs_ = [(CY0, 1.78, SCRAPRED, 0.0), (1.70, 2.20, PAINT, 0.012), (2.55, CY1, SCRAPYEL, 0.006)]
+        for y0, y1, mat, o in segs_:
+            box(b, (0.05, y1 - y0, 0.95), (xw + sx * o, (y0 + y1) / 2, 1.68), mat)
+            for z in (1.24, 2.12):
+                rivets(b, (xw + sx * (o + 0.028), y0 + 0.02, z), (xw + sx * (o + 0.028), y1 - 0.02, z),
+                       max(3, int((y1 - y0) / 0.07)), axis="X")
+            weld(b, (xw + sx * (o + 0.026), y1, 1.22), (xw + sx * (o + 0.026), y1, 2.14), w=0.012)
+        # door gap (2.20 .. 2.55) with a chain across it
+        for k in range(8):
+            cyl(b, 0.016, 0.03, (xw, 2.22 + k * 0.045, 1.95 - 0.06 * math.sin(math.pi * k / 7)), "Y" if k % 2 else "Z", STEEL, segs=6)
+        # corner posts and the window bars (welded rebar)
+        for y in (CY0 + 0.03, 2.20, 2.55, CY1 - 0.03):
+            box(b, (0.07, 0.07, 1.30), (xw, y, 2.80), IRON)
+        box(b, (0.07, CY1 - CY0, 0.07), (xw, (CY0 + CY1) / 2, 2.18), IRON)
+        for y0, y1 in ((CY0 + 0.06, 2.17), (2.58, CY1 - 0.06)):
+            n = int((y1 - y0) / 0.13)
+            for k in range(n):
+                y = y0 + (k + 0.5) * (y1 - y0) / n
+                beam(b, (xw, y, 2.22), (xw + sx * 0.01 * (k % 2), y, 3.40), 0.018, 0.018, RUST)
+            box(b, (0.03, y1 - y0, 0.03), (xw, (y0 + y1) / 2, 2.80), RUST)
+        # an armour shutter hinged open over the front window
+        box(b, (0.03, 0.62, 0.50), (xw + sx * 0.08, 1.75, 3.00), SCRAPRED, Matrix.Rotation(sx * math.radians(25), 4, "Y"))
+        cyl(b, 0.016, 0.85, (xw + sx * 0.06, 2.20, 1.65), "Z", BRASS, segs=8)          # grab iron by the door
+        for z in (0.30, 0.60):                                                          # steps under the door
+            box(b, (0.30, 0.34, 0.03), (sx * 1.18, 2.38, z + 0.30), TREAD)
+            beam(b, (sx * 1.30, 2.22, z + 0.30), (sx * 1.30, 2.22, 1.18), 0.03, 0.03, IRON)
+            beam(b, (sx * 1.30, 2.54, z + 0.30), (sx * 1.30, 2.54, 1.18), 0.03, 0.03, IRON)
+    # front (spectacle plate) with round windows behind welded mesh
+    box(b, (2.50, 0.06, 2.10), (0, CY0, 2.30), PAINT)
+    for (x, z, mat) in ((0.75, 1.45, SCRAPYEL), (-0.70, 2.15, SCRAPRED)):
+        box(b, (0.55, 0.02, 0.40), (x, CY0 - 0.04, z + 0.25), mat)
+        rivets(b, (x - 0.26, CY0 - 0.055, z + 0.43), (x + 0.26, CY0 - 0.055, z + 0.43), 6)
+    for sx in (-1, 1):
+        c = Vector((sx * 0.65, CY0 - 0.01, 2.95))
+        cyl(b, 0.19, 0.08, c, "Y", GLASS, segs=20)
+        ring(b, 0.23, 0.18, 0.10, c, "Y", BRASS, segs=20)
+        for k in range(-2, 3):
+            box(b, (0.008, 0.01, 0.38), c + Vector((k * 0.07, -0.06, 0)), STEEL)
+            box(b, (0.38, 0.01, 0.008), c + Vector((0, -0.06, k * 0.07)), STEEL)
+    # back wall with a barred window
+    box(b, (2.50, 0.06, 1.05), (0, CY1, 1.72), SCRAPRED)
+    for sx in (-1, 1):
+        box(b, (0.55, 0.06, 1.15), (sx * 0.98, CY1, 2.82), PAINT)
+    box(b, (2.50, 0.06, 0.20), (0, CY1, 3.32), IRON)
+    for k in range(9):
+        beam(b, (-0.62 + k * 0.155, CY1, 2.25), (-0.62 + k * 0.155, CY1, 3.25), 0.018, 0.018, RUST)
+    # roof: two corrugated sheets on a ridge, rafters below, a lookout hatch, barbed wire along the eaves
+    for y in (CY0 - 0.05, (CY0 + CY1) / 2, CY1 + 0.05):
+        box(b, (2.56, 0.06, 0.06), (0, y, 3.40), IRON)
+    corrugated(b, 0.0, -1.42, CY0 - 0.22, CY1 + 0.22, 3.50, 3.40, CORRUG)
+    corrugated(b, 0.0, 1.42, CY0 - 0.22, 1.95, 3.50, 3.40, CORRUG)
+    corrugated(b, 0.0, 1.42, 1.90, CY1 + 0.22, 3.505, 3.405, CORRUG)                   # a second, overlapping sheet
+    box(b, (0.10, CY1 - CY0 + 0.46, 0.04), (0, (CY0 + CY1) / 2, 3.53), IRON)           # ridge cap
+    box(b, (0.55, 0.55, 0.08), (-0.55, 2.55, 3.55), SCRAPYEL)                           # hatch frame
+    box(b, (0.55, 0.04, 0.55), (-0.55, 2.84, 3.82), SCRAPYEL, Matrix.Rotation(math.radians(-20), 4, "X"))
+    for sx in (-1, 1):
+        for y in (CY0 - 0.1, (CY0 + CY1) / 2, CY1 + 0.1):
+            beam(b, (sx * 1.30, y, 3.40), (sx * 1.33, y, 3.62), 0.02, 0.02, IRON)
+        helix(b, (sx * 1.31, CY0 - 0.10, 3.58), (sx * 1.31, CY1 + 0.10, 3.58), 0.06, 14, STEEL, w=0.007)
+    # three-bell whistle on the roof front, its pull rod into the cab
+    wh = Vector((0.35, CY0 + 0.12, 3.50))
+    cyl(b, 0.03, 0.18, wh + Vector((0, 0, 0.09)), "Z", BRASS, segs=10)
+    for k, (dx, h) in enumerate(((-0.08, 0.30), (0.0, 0.40), (0.08, 0.24))):
+        cyl(b, 0.045, h, wh + Vector((dx, 0, 0.20 + h / 2)), "Z", BRASS, segs=12)
+        cyl(b, 0.05, 0.02, wh + Vector((dx, 0, 0.20 + h)), "Z", BRASS, segs=12)
+    box(b, (0.24, 0.10, 0.05), wh + Vector((0, 0, 0.19)), BRASS)
+    beam(b, wh + Vector((0.08, 0, 0.22)), wh + Vector((0.25, 0.10, 0.20)), 0.012, 0.012, STEEL)  # lever
+    # roof searchlight looking back and a whip antenna
+    rs = Vector((0.70, 2.70, 3.70))
+    cyl(b, 0.05, 0.16, rs + Vector((0, 0, -0.12)), "Z", IRON, segs=8)
+    cyl(b, 0.13, 0.24, rs, "Y", IRON, segs=18, r2=0.11)
+    cyl(b, 0.11, 0.02, rs + Vector((0, 0.12, 0)), "Y", GLASS, segs=18)
+    beam(b, (-1.1, CY1 - 0.05, 3.45), (-1.1, CY1 - 0.05, 4.4), 0.012, 0.012, STEEL)
+    box(b, (0.20, 0.01, 0.01), (-1.1, CY1 - 0.05, 4.2), STEEL)
+    # cab inside: floor, backhead, gauges, glasses, regulator, reverser, valves, seat, shovel
+    box(b, (2.40, CY1 - CY0 - 0.06, 0.06), (0, (CY0 + CY1) / 2, 1.45), WOOD)
+    box(b, (1.25, 0.48, 1.00), (0, CY0 + 0.27, 1.95), CAST)                              # firebox backhead
+    for k in range(5):
+        rivets(b, (-0.58, CY0 + 0.52, 1.52 + k * 0.22), (0.58, CY0 + 0.52, 1.52 + k * 0.22), 10)
+    box(b, (0.46, 0.04, 0.34), (0, CY0 + 0.52, 1.72), IRON)                               # fire door frame
+    box(b, (0.38, 0.05, 0.26), (0, CY0 + 0.53, 1.72), GLOW)                               # the fire through it
+    for k in range(4):
+        box(b, (0.008, 0.05, 0.26), (-0.12 + k * 0.08, CY0 + 0.545, 1.72), SOOT)        # fire door slats
+    for k, x in enumerate((-0.42, -0.16, 0.16, 0.42)):                                   # gauges facing the crew
+        c = Vector((x, CY0 + 0.52, 2.62 + (0.06 if k % 2 else 0)))
+        cyl(b, 0.075, 0.03, c, "Y", BRASS, segs=18)
+        cyl(b, 0.064, 0.032, c + Vector((0, 0.003, 0)), "Y", GLASS, segs=18)
+        box(b, (0.006, 0.004, 0.055), c + Vector((0.01, 0.02, 0.01)), OUT, Matrix.Rotation(math.radians(30 + 25 * k), 4, "Y"))
+    for x in (-0.30, 0.30):                                                              # water gauge glasses
+        for z in (1.98, 2.36):
+            box(b, (0.06, 0.08, 0.05), (x, CY0 + 0.55, z), BRASS)
+        cyl(b, 0.016, 0.36, (x, CY0 + 0.57, 2.17), "Z", GLASS, segs=8)
+    for k, x in enumerate((-0.45, -0.25, 0.25, 0.45)):                                   # injector / blower valves
+        cyl(b, 0.025, 0.10, (x, CY0 + 0.40, 2.50), "Z", BRASS, segs=8)
+        handwheel(b, (x, CY0 + 0.44, 2.56), "Y", r=0.055)
+    box(b, (0.90, 0.10, 0.08), (0, CY0 + 0.35, 2.50), BRASS)                            # steam manifold
+    beam(b, (-0.05, CY0 + 0.55, 2.42), (0.55, CY0 + 0.78, 2.42), 0.03, 0.03, STEEL)      # regulator handle
+    cyl(b, 0.04, 0.08, (-0.05, CY0 + 0.54, 2.42), "Y", STEEL, segs=10)
+    box(b, (0.16, 0.16, 0.80), (-0.85, CY0 + 0.65, 1.85), CAST)                          # reverser stand (left)
+    handwheel(b, (-0.85, CY0 + 0.65, 2.28), "Z", r=0.12, mat=RED)
+    beam(b, (0.55, 2.10, 1.48), (0.62, 2.0, 2.15), 0.04, 0.04, STEEL)                    # brake lever + valve
+    box(b, (0.14, 0.14, 0.12), (0.62, 2.0, 2.18), BRASS)
+    # a salvaged car seat for the fireman, crates, shovel, oil can, lantern
+    box(b, (0.48, 0.45, 0.12), (0.78, 2.75, 1.84), LEATHER)
+    box(b, (0.48, 0.10, 0.55), (0.78, 2.97, 2.12), LEATHER, Matrix.Rotation(math.radians(-10), 4, "X"))
+    box(b, (0.40, 0.40, 0.34), (0.78, 2.75, 1.63), WOOD)
+    beam(b, (-0.95, 2.95, 1.50), (-0.85, 2.85, 2.40), 0.035, 0.035, WOOD)               # shovel
+    box(b, (0.24, 0.30, 0.03), (-0.96, 2.97, 1.50), STEEL, Matrix.Rotation(math.radians(70), 4, "X"))
+    cyl(b, 0.06, 0.14, (-0.70, 1.95, 1.55), "Z", COPPER, segs=10, r2=0.04)             # oil can
+    cyl(b, 0.07, 0.16, (1.10, 2.10, 2.75), "Z", GLASS, segs=10)                        # lantern
+    cyl(b, 0.08, 0.04, (1.10, 2.10, 2.86), "Z", IRON, segs=10)
+
+    # ---------------------------------------------------------------- bunker: coal, scrap cage, tyres, cans
+    by0, by1 = CY1, 3.92
+    box(b, (2.42, by1 - by0, 1.10), (0, (by0 + by1) / 2, 1.75), PAINT)
+    box(b, (2.44, 0.05, 1.12), (0, by1, 1.75), SCRAPYEL)
+    rivets(b, (-1.18, by1 + 0.03, 2.27), (1.18, by1 + 0.03, 2.27), 16)
+    rivets(b, (-1.18, by1 + 0.03, 1.23), (1.18, by1 + 0.03, 1.23), 16)
+    for sx in (-1, 1):
+        box(b, (0.02, 0.45, 0.50), (sx * 1.225, 3.45, 1.70), SCRAPRED)
+        weld(b, (sx * 1.235, 3.23, 1.45), (sx * 1.235, 3.23, 1.95), w=0.012)
+    for k in range(8):                                                                   # scrap cage above the bunker
+        y = by0 + 0.06 + k * (by1 - by0 - 0.12) / 7
+        for sx in (-1, 1):
+            beam(b, (sx * 1.20, y, 2.30), (sx * 1.20, y, 2.80), 0.02, 0.02, RUST)
+    for k in range(9):
+        x = -1.15 + k * 0.2875
+        beam(b, (x, by1, 2.30), (x, by1, 2.80), 0.02, 0.02, RUST)
+    for z in (2.55, 2.80):
+        for sx in (-1, 1):
+            box(b, (0.03, by1 - by0, 0.03), (sx * 1.20, (by0 + by1) / 2, z), IRON)
+        box(b, (2.40, 0.03, 0.03), (0, by1, z), IRON)
+    box(b, (2.30, by1 - by0 - 0.08, 0.10), (0, (by0 + by1) / 2, 2.28), SOOT)            # coal heap
+    for k in range(70):
+        x = rnd.uniform(-1.05, 1.05)
+        y = rnd.uniform(by0 + 0.12, by1 - 0.10)
+        h = 0.35 * (1 - (abs(x) / 1.15) ** 2) * (1 - (abs(y - 3.48) / 0.6) ** 2)
+        s = rnd.uniform(0.07, 0.15)
+        box(b, (s, s * rnd.uniform(0.7, 1.3), s * 0.8), (x, y, 2.33 + max(0.0, h) * rnd.uniform(0.6, 1.0)), SOOT,
+            Matrix.Rotation(rnd.uniform(0, 3), 4, Vector((rnd.random(), rnd.random(), rnd.random() + 0.1)).normalized()))
+    # rear: ladder, lamp, hanging tyre, jerry can rack, tool box
+    for x in (0.55, 0.85):
+        beam(b, (x, by1 + 0.06, 0.95), (x, by1 + 0.06, 2.80), 0.03, 0.03, IRON)
+    for k in range(7):
+        box(b, (0.30, 0.025, 0.025), (0.70, by1 + 0.06, 1.05 + k * 0.25), STEEL)
+    torus(b, 0.32, 0.10, (-0.55, by1 + 0.13, 1.85), "Y", RUBBER, seg=24, sides=8)
+    cyl(b, 0.04, 0.20, (-0.55, by1 + 0.08, 2.16), "Y", STEEL, segs=8)
+    jerrycan(b, (1.10, by1 + 0.13, 1.42), SCRAPRED, rz=math.pi / 2)
+    jerrycan(b, (1.10, by1 + 0.13, 1.92), PAINT, rz=math.pi / 2)
+    box(b, (0.06, 0.06, 0.95), (1.24, by1 + 0.10, 1.65), IRON)
+    box(b, (0.22, 0.14, 0.18), (0.0, by1 + 0.10, 2.45), SOOT)                            # rear lamp
+    cyl(b, 0.06, 0.03, (0.0, by1 + 0.18, 2.45), "Y", RED, segs=12)
+    # rear buffer beam, buffers, coupler
+    ye = 3.60
+    box(b, (2.40, 0.16, 0.30), (0, ye, 1.02), SCRAPRED)
+    hazard(b, 2.2, (0, ye + 0.085, 1.02), along="X", h=0.16, n=10, t=0.01)
+    for sx in (-1, 1):
+        cyl(b, 0.07, 0.28, (sx * 0.85, ye + 0.20, 1.02), "Y", STEEL, segs=14)
+        cyl(b, 0.17, 0.04, (sx * 0.85, ye + 0.33, 1.02), "Y", STEEL, segs=18)
+        cyl(b, 0.10, 0.10, (sx * 0.85, ye + 0.10, 1.02), "Y", CAST, segs=14)
+    box(b, (0.10, 0.30, 0.08), (0, ye + 0.18, 0.97), IRON)
+    cyl(b, 0.05, 0.10, (0, ye + 0.30, 0.97), "Z", IRON, segs=10)
+    # pony truck and trailing axle frames
+    for sx in (-1, 1):
+        box(b, (0.08, 0.60, 0.12), (sx * 0.95, -2.85, RP + 0.10), CAST)
+        box(b, (0.08, 0.60, 0.12), (sx * 0.95, 3.30, RP + 0.10), CAST)
+        for y in (-2.85, 3.30):
+            box(b, (0.14, 0.22, 0.20), (sx * 0.95, y, RP), IRON)
+            for k in range(4):
+                box(b, (0.10, 0.45 - k * 0.08, 0.02), (sx * 0.95, y, RP + 0.18 + k * 0.022), STEEL)
+
     objs.append(to_object(b, "feTrainLocoCar_Body", bevel=0.003))
-    # wheels
+
+    # ---------------------------------------------------------------- wheels
     wheelset("Pony", -2.85, RP, objs)
     wheelset("Trail", 3.30, RP, objs)
     for k, y in enumerate(AX):
         pins = [(0.88, 0, 0.10), (-0.88, 90, 0.10)]
         if k == 1:
             pins = [(0.94, 0, 0.22), (-0.94, 90, 0.22)]
-        wheelset("Drv%d" % (k + 1), y, RD, objs, spokes=12, pins=pins)
-    # rods: side 1 = Blender +X (pin at front dead centre), side 2 = Blender -X (pin at the top)
+        wheelset("Drv%d" % (k + 1), y, RD, objs, spokes=14, pins=pins)
+    # ---------------------------------------------------------------- rods (same geometry as the first model)
     LR = 2.0
     for n, sx, ang in ((1, 1, 0), (2, -1, 90)):
         a_ = math.radians(ang)
@@ -5654,21 +6283,30 @@ def model_loco_car():
         objs.append(empty("FeTrainPin_%d" % n, tuple(pin), 0.05))
         cr = Vector((sx * 1.00, pin.y - math.sqrt(LR * LR - (pin.z - RD) ** 2), RD))
         c = bmesh.new()                                                                 # crosshead + piston rod
-        box(c, (0.10, 0.20, 0.15), (0, 0, 0), STEEL)
-        cyl(c, 0.04, 0.10, (0, 0, 0), "X", CAST, segs=10)
-        cyl(c, 0.035, 0.70, (sx * 0.02, -0.45, 0), "Y", STEEL, segs=12)
+        box(c, (0.10, 0.22, 0.15), (0, 0, 0), STEEL)
+        for dz in (-0.09, 0.09):
+            box(c, (0.08, 0.26, 0.025), (0, 0, dz), CAST)                               # slippers on the bars
+        cyl(c, 0.04, 0.12, (0, 0, 0), "X", CAST, segs=10)
+        cyl(c, 0.035, 0.70, (sx * 0.02, -0.45, 0), "Y", STEEL, segs=14)
+        # combination lever and union link (move with the crosshead)
+        beam(c, (sx * 0.07, -0.05, -0.14), (sx * 0.07, -0.02, 0.32), 0.03, 0.025, STEEL)
+        beam(c, (sx * 0.06, -0.05, -0.14), (sx * 0.06, 0.05, -0.08), 0.025, 0.02, STEEL)
         objs.append(to_object(c, "FeTrainCross_%d" % n, location=tuple(cr), bevel=0.001))
-        m = bmesh.new()                                                                 # main rod
+        m = bmesh.new()                                                                 # main rod, fluted
         d = pin - cr
-        beam(m, (0, 0, 0), (0, d.y, d.z), 0.05, 0.09, STEEL)
-        cyl(m, 0.07, 0.06, (0, 0, 0), "X", STEEL, segs=12)
-        cyl(m, 0.09, 0.06, (0, d.y, d.z), "X", STEEL, segs=14)
+        beam(m, (0, 0, 0), (0, d.y, d.z), 0.05, 0.10, STEEL)
+        beam(m, (sx * 0.012, 0.08 * d.y / d.length, 0), (sx * 0.012, d.y * 0.94, d.z * 0.94), 0.03, 0.05, SOOT)
+        cyl(m, 0.075, 0.07, (0, 0, 0), "X", STEEL, segs=14)
+        cyl(m, 0.10, 0.07, (0, d.y, d.z), "X", STEEL, segs=16)
+        cyl(m, 0.03, 0.08, (0, d.y, d.z), "X", BRASS, segs=8)                           # oil cup
         objs.append(to_object(m, "FeTrainMain_%d" % n, location=tuple(cr + Vector((sx * 0.02, 0, 0))), bevel=0.001))
         cp = bmesh.new()                                                                # coupling rod over all three
         ys = [y + off.y for y in AX]
-        beam(cp, (0, ys[0] - pin.y, 0), (0, ys[2] - pin.y, 0), 0.04, 0.08, STEEL)
+        beam(cp, (0, ys[0] - pin.y, 0), (0, ys[2] - pin.y, 0), 0.045, 0.09, STEEL)
+        beam(cp, (sx * 0.01, ys[0] - pin.y + 0.1, 0), (sx * 0.01, ys[2] - pin.y - 0.1, 0), 0.03, 0.045, SOOT)
         for y in ys:
-            cyl(cp, 0.065, 0.05, (0, y - pin.y, 0), "X", STEEL, segs=12)
+            cyl(cp, 0.07, 0.055, (0, y - pin.y, 0), "X", STEEL, segs=14)
+            cyl(cp, 0.025, 0.07, (0, y - pin.y, 0.06), "Z", BRASS, segs=8)              # oil cups
         objs.append(to_object(cp, "FeTrainCouple_%d" % n, location=(sx * 0.88, pin.y, pin.z), bevel=0.001))
     return objs
 

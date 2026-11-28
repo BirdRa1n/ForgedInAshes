@@ -36,6 +36,8 @@ $refs = @(
     (Join-Path $managed 'UnityEngine.AnimationModule.dll'),
     (Join-Path $managed 'UnityEngine.PhysicsModule.dll'),
     (Join-Path $managed 'UnityEngine.ParticleSystemModule.dll'),   # FxVisual: steam / smoke / sparks
+    (Join-Path $managed 'UnityEngine.AudioModule.dll'),            # TrainSound: AudioSource on the locomotive
+    (Join-Path $managed 'UnityEngine.InputLegacyModule.dll'),      # TrainView: the whistle key (X)
     (Join-Path $managed 'UnityEngine.TextRenderingModule.dll'),    # Display Panel (TextMesh)
     (Join-Path $managed 'NGUI.dll'),
     (Join-Path $managed 'Unity.Addressables.dll'),   # DataLoader.LoadAsset overloads (TrainView: car prefabs)

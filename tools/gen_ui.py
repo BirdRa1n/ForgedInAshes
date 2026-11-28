@@ -123,6 +123,13 @@ train = frame('feTrain', 'FeTrain', W6, H6, 'ui_game_symbol_map_trader',
     + btn('feTPrev', 550, -600, 150, '&lt;&lt;') + '\n'
     + f'\t\t\t\t<label depth="4" pos="710,-606" width="200" height="32" justify="center" text="{{fepage}}" font_size="24" />\n'
     + btn('feTNext', 920, -600, 150, '&gt;&gt;') + '\n'
+    + f'\t\t\t\t<label depth="3" pos="550,-656" width="330" height="32" text="{{fespeedlbl}}" font_size="24" />\n'
+    + btn('feTSpdDn2', 880, -650, 70, '-50') + '\n'
+    + btn('feTSpdDn', 955, -650, 70, '-10') + '\n'
+    + f'\t\t\t\t<label depth="4" pos="1030,-656" width="160" height="32" justify="center" text="{{fespeed}}" font_size="26" />\n'
+    + btn('feTSpdUp', 1195, -650, 70, '+10') + '\n'
+    + btn('feTSpdUp2', 1270, -650, 70, '+50') + '\n'
+    + f'\t\t\t\t<label depth="3" pos="550,-700" width="{W6 - 570}" height="60" text="{{fespeedinfo}}" font_size="22" />\n'
     + bar(-CH6 + 52, [('feTRun', '{ferun}'), ('feTFuel', 'Abastecer (mão)'), ('feTClear', 'Limpar rota'), ('feTPick', 'Recolher trem'),
                       ('feTClose', 'Fechar')], W6))
 

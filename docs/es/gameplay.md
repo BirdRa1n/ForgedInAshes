@@ -272,6 +272,8 @@ Mantén E sobre una máquina gigante para encenderla o apagarla; mírala para ve
 
 **Trenes.** Coloca una **Locomotive** sobre una vía (o a hasta 4 m); coloca **vagones** a hasta 10 m para engancharlos: **Cargo** (40 espacios), **Tank** (20.000 L de un fluido), **Passenger** (míralo, E para viajar, E o salta para bajar). Mira la locomotora y pulsa E para el **Panel del Tren**: mapa de vías y estaciones, la ruta (clic en las estaciones para añadirlas, clic en la ruta para quitarlas), **Run / Stop**, repostar con lo que tienes en la mano, recoger el tren. Después el tren va solo de estación en estación, esperando 12 s en cada una.
 
+**Conducir.** E en la locomotora toma el puesto del maquinista: W acelera, S frena y da marcha atrás, espacio frena, A / D eligen el ramal en los próximos desvíos, **X toca el silbato** (la tecla de la bocina de los vehículos), agacharse abre el Panel del Tren, E baja. La máquina se oye al andar: un resoplido por cada cuarto de vuelta de las ruedas motrices, las ruedas sobre el riel, los frenos, la bomba de aire parada; en su ruta silba dos veces al salir de una estación. La **velocidad máxima** se elige en el Panel del Tren (10 a 200 km/h, 50 por defecto) y vale para el maquinista y el piloto automático; el gasto de combustible por km crece con el cuadrado de la velocidad (x2,2 a 100 km/h, x7 a 200 km/h), y el panel muestra cuántos km dura el combustible a bordo.
+
 ---
 
 [← Instalación](installation.md) · Siguiente: **[Solución de problemas →](troubleshooting.md)**

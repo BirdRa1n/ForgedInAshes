@@ -1568,3 +1568,84 @@ textura PBR (F:\IA, atlas 4096 nos grandes) e ícone.
   - Passageiro: E senta com a mesma visão externa; E ou pulo desce. Traduções novas EN/PT.
   - **Não verificado no jogo** (riscos: a animação de andar do jogador na cabine; a câmera de terceira pessoa pode
     bater em blocos; A/D só valem para desvios ainda a mais de ~2 m).
+
+## 2026-11-28 — Locomotiva refeita (pós-apocalíptica, peças expostas) e sons do trem
+
+Pedido: "remodelagem do 3d da locomotiva... extremamente detalhado, com peças de metal, texturas que deem reflexo,
+motores e partes expostas e com temática pós-apocalíptica... não pode ter aspecto de que foi construída em uma
+indústria... adicione som ao trem e o apito." Também: buscar texturas/recursos na internet e verificar o MCP do Blender.
+
+- **Blender MCP**: conectado (Blender 5.3.0 interativo, Python 3.13); usado para abrir o `_src.blend` e renderizar
+  vistas de conferência. Os modelos continuam gerados headless por `build_feHD.py` (o MCP só inspeciona).
+- **Recursos da internet** (créditos em `Art/feSounds/CREDITS.md`):
+  - Texturas PBR **CC0 do Poly Haven** (2K): green_metal_rust, rusty_painted_metal, rusty_metal_03, rust_coarse_01,
+    metal_plate (chapa xadrez), rusty_corrugated_iron, dark_wooden_planks. Convertidas para o formato do
+    texturizador em `F:\IA\saida\texturas\ph_*` (fora do repositório; só o atlas assado vai no mod).
+  - Sons **domínio público** do Wikimedia Commons: "Steam engine.ogg" (aradlaw; baforadas regulares de 0,27 s) e
+    "Parovoz sound.ogg" (Alex Alex Lep; apito de 3,4 s, tom em 484 Hz). Os arquivos "WWS" (CC BY 4.0) deram HTTP 429
+    e não foram usados. Freesound exige login: descartado.
+- **Modelo** (`model_loco_car`, mesmo contrato do código): locomotiva-tanque "ferro-velho": limpa-trilhos em V de
+  chapa soldada com nervuras de trilho velho e espetos, faróis de caminhão, holofote; chaminé de tubo com tela
+  corta-faíscas em gaiola; caixa de fumaça com chapa de blindagem soldada; caldeira com o revestimento faltando em
+  partes (barril enferrujado à mostra, costuras rebitadas, remendos soldados), domo de latão com tampa soldada,
+  caixa de areia soldada, turbo-gerador, canos de vapor externos e de cobre; **motor auxiliar exposto** à esquerda
+  (dois cilindros aletados, varetas e balancins à mostra, janela do cárter aberta, escapamento com aba) com **volante
+  que gira** (`FeSpin_r0.20_AuxFlywheel`) e **correia** para um dínamo (`FeSpin_r0.07_AuxDynamoPulley`), tambores de
+  óleo amarrados; à direita, tanque de água remendado com visor, **bomba de ar** com haste exposta e um **par de
+  engrenagens abertas** girando em sentidos opostos (`FeSpin_r0.20_GearBig` / `FeSpin_r0.10_GearSmall`, eixo
+  espelhado); molas de lâmina, sapatas e timoneria de freio, mecanismo Walschaerts (parte fixa) e alavanca de
+  combinação na cruzeta; cabine de chapas desencontradas, janelas com grade de vergalhão, persiana blindada, teto de
+  **zinco corrugado de verdade** (geometria), **arame farpado**, apito de 3 sinos, holofote traseiro, antena;
+  cabine por dentro (fornalha acesa, manômetros, visores de nível, regulador, reversor, banco de carro);
+  carvoeira com gaiola de sucata, pneu, galões, escada. Rodas motrizes agora **vazadas** (os raios aparecem; antes a
+  banda era um disco cheio — `wheelset` muda só com `spokes`). Materiais novos: `feHD_Tread`, `feHD_Corrugated`,
+  `feHD_ScrapRed`, `feHD_ScrapYellow`, `feHD_Rubber`. Aço com metal 1,0 e rugosidade x0,55 (reflexo nas bielas,
+  hastes, cromados); latão/cobre metálicos.
+  - Contrato conferido: 8 m, frente -Y, cabine y 1,30–3,05 com piso 1,45; rodas motrizes r 0,70; pinos, cruzetas e
+    bielas com a mesma geometria; `FeFx_Smoke_1` no topo da gaiola, `FeFx_Steam_1/2` nos purgadores; novos
+    `FeFx_Steam_3` (válvulas de segurança) e `FeFx_Smoke_2` (escape do motor auxiliar). Os `FeSpin` extras ficam a
+    mais de 1,1 m dos pinos (o `TrainCarVisual` liga cada pino ao `FeSpin` mais perto).
+  - 23 objetos, ~64 mil triângulos antes do texturizador. Config `F:\IA\fe_blender\configs\feTrainLocoCar.json`
+    (cópia da anterior em `.bak_v1`).
+- **Sons** (`Art/feSounds/make_train_sounds.py`, rodado no Blender por causa do `aud` que decodifica Ogg):
+  `fe_train_chuff_1..6` (baforadas recortadas), `fe_train_whistle` e `fe_train_toot` (apito), e sintetizados
+  `fe_train_roll_lp` (rodas e juntas do trilho), `fe_train_brake_lp` (chiado de freio), `fe_train_idle_lp` (fervura e
+  bomba de ar). `TrainSound.cs` (novo): uma baforada a cada 1/4 de volta das motrizes (1,10 m andados), só com vapor
+  aberto, mais forte acelerando; rolamento com tom e volume pela velocidade; freio; marcha lenta parada; **X = apito**
+  (`HonkHorn` dos veículos, padrão X em `PlayerActionsVehicle.CreateDefaultKeyboardBindings`, IL 3.4.0 b10, e a tecla
+  lida direto); no piloto automático apita duas vezes ao sair. Fontes = instâncias do
+  `@:Sounds/Prefabs/AudioSource_Vehicle.prefab` (mixer e distância do jogo, como `Audio.Manager.LoadAudio`), presas
+  ao modelo (o som anda com o trem), pausadas com o jogo. `build.ps1` referencia `UnityEngine.AudioModule` e
+  `UnityEngine.InputLegacyModule`. Tradução do prompt de direção (EN/PT) e docs EN/PT/ES (parágrafo "Dirigir").
+- Verificação: texturizador (OptiX, RTX 5070) 181 mil → **64 mil triângulos**, atlas 4096, 276 s; previews e vistas
+  do `_HD.blend` renderizadas pelo MCP (lados, motor auxiliar, rodas vazadas). FeBuild: os 9 `FeSpin` com eixo X,
+  `GearSmall` em -X (gira ao contrário do `GearBig`); 11 sons novos no pacote (854 MB). Ícone do kit refeito.
+  Validadores check_xpath 780/0, processes 243/0, phase3 23/23, coverage 0. DLL compilada e instalada (link).
+- **Não verificado no jogo.** Roteiro: colocar a locomotiva num trilho; olhar o modelo de perto (texturas, reflexo do
+  aço, ninguém flutuando/atravessado); E para dirigir, W: baforadas no ritmo das rodas e bielas, volante e
+  engrenagens girando, rodas no trilho; espaço com velocidade: chiado de freio; X: apito; parado: marcha lenta;
+  rota no piloto automático: dois toques ao sair da estação; volume das opções do jogo e pausa (ESC) cortam o som.
+  Riscos: o `AudioSource_Vehicle.prefab` pode ter distância curta (o código força ≥ 50 m, apito ≥ 120 m); a tecla X
+  lida direto pode conflitar com outro mod; caixas de colisão (`SolidBoxes`) não mudaram e o modelo cabe nelas
+  (o espeto do limpa-trilhos sai 0,25 m à frente).
+
+## 2026-11-28 — Velocidade máxima do trem no Painel (até 200 km/h) e consumo pela velocidade
+
+Pedido: "coloque no painel do trem a configuração de velocidade máxima. 200 km será o máximo e dependendo da
+velocidade mais combustível o trem irá consumir."
+
+- `Train.MaxKmh` (10–200 km/h, passos de 10, padrão 50 = os 14 m/s fixos de antes), salvo por trem na linha nova
+  `speed` do `ForgedInAshes_trains.txt` (saves antigos ficam com 50). Vale para o piloto automático (alvo de
+  cruzeiro) e para o maquinista (W acelera até o limite; baixar o limite andando freia até ele). `TrainSim.MaxSpeed`
+  saiu.
+- Consumo: `FuelPerMetre(t, v)` = taxa antiga × (0,6 + 0,4·(v/50 km/h)²), pela velocidade real: x0,66 a 20 km/h,
+  x1 a 50, x2,2 a 100, x4,2 a 150, x7 a 200 (por metro; por minuto a 200 km/h gasta ~28x o de 50).
+- Trilho à frente no modo manual: busca de max(60 m, 5 s de viagem) refeita a max(40 m, 3 s) do fim (a 200 km/h,
+  278 m), para o trem não bater no "fim de linha" provisório.
+- Painel (`gen_ui.py` → windows.xml): linha "Velocidade máxima:" com -50 / -10 / valor / +10 / +50 e o texto do
+  consumo àquela velocidade (por km, vezes o gasto a 50 km/h, quantos km o combustível a bordo dura). Traduções
+  `feTrainMaxSpeed` / `feTrainSpeedFuel` (EN/PT, gen_chain). Docs EN/PT/ES.
+- Verificação: validadores 780/0, 243/0, 23/23, 0; DLL compilada e instalada. **Não verificado no jogo.** Riscos:
+  aceleração continua 0,8 m/s² (0→200 km/h em ~70 s) e frenagem 1,2 m/s² (o piloto automático começa a frear
+  ~1,3 km antes da estação a 200 km/h); curvas de raio 4,5 m a 200 km/h ficam irreais; som do rolamento satura em
+  tom acima de ~150 km/h.
