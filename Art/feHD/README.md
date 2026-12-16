@@ -49,7 +49,16 @@ das flanges (0,5 m) e da calha.
 | material `feHD_Gas` | `FeGas.mat` (Standard fade) | — |
 | material `feHD_Glow` | `FeGlow.mat` (emissão) | aceso e piscando enquanto a fundição queima |
 | objeto `FePour_*` | escondido no prefab | aparece enquanto o metal escorre ali |
-| empty `FeFx_<tipo>_*` | `ParticleSystem` para cima, aparência pela tabela `FxLooks` do FeBuild: `Fire` (chama, `FeFlame.mat`), `Splash` (respingo de metal), `Sparks`, `Smoke`, `Dust` (poeira), `SteamVent` (pluma forte), `Steam` | `Play`/`Stop` conforme o estado (`SteamVent` pelo `SteamVent.cs`) |
+| objeto `FeFlow_*` com `feHD_Molten` | — | metal **só enquanto corre** (canal e bicas da fundição): quente durante o vazamento, cria casca e esfria em ~4 s depois (sem "rio de lava") |
+| empty `FeFx_<tipo>_*` | `ParticleSystem` para cima, aparência pela tabela `FxLooks` do FeBuild: `Fire` (chama + **luz pontual** que pisca), `Splash` (gotas de metal), `Sparks` (faíscas do vazamento de ferro/aço), `Smoke` (fumaça de carvão, escura que clareia), `Dust` (poeira), `SteamVent` (jato de escape), `Steam` (dreno) | `Play`/`Stop` conforme o estado (`SteamVent` pelo `SteamVent.cs`) |
+
+Física dos efeitos (2026-12-16): o vapor é **invisível na saída** e só fica branco alguns centímetros depois, onde
+condensa (campo `Gap` da `FxLooks`), e some em 1–2 s; um jato perde velocidade no ar (`Damp`). O brilho do metal
+segue a temperatura de vazamento: aço ~1600 °C quase branco, ferro ~1350 °C amarelo-laranja, latão ~1000 °C
+laranja; chumbo (~350–450 °C) fica abaixo do ponto de Draper (~525 °C) e **não brilha** — é prata espelhada, sem
+faíscas nem gotas incandescentes. Faíscas só saem do ferro e do aço sendo vazados. O jogo base não tem efeito de
+vapor nem de metal fundido (tem fogo/fumaça: `p_forge`, `p_campfire`, `p_smokePlume`...), por isso os efeitos são
+do mod.
 | objeto `FeWorkSpin_[x<m>]_*` | — | gira no +Z local enquanto a máquina de processo trabalha (sem eixo de torque) |
 | objeto `FeSurface_r<faixa>[_Spin]_*` (pivô no nível VAZIO) | — | sobe até `<faixa>` m com o buffer de fluido; `_Spin` gira devagar trabalhando; cor do líquido por máquina (mosto, calda, água de lavagem) |
 | objeto `FeNeedle_*` | — | ponteiro de manômetro (270°): condensadora = entrada de vapor (`CondenserVisual`); outras = pressão trabalhando |

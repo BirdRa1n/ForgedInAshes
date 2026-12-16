@@ -1,0 +1,183 @@
+{
+ "block": "feSteamEngine",
+ "triangles": 121104,
+ "parts": {
+  "feSteamEngine_Base": {
+   "tris": 99912,
+   "materials": [
+    "feHD3_PaintBlack",
+    "feHD2_BlackOxide",
+    "feHD3_Lagging",
+    "feHD2_SteelBlued",
+    "feHD2_Brass",
+    "feHD2_CastIron",
+    "feHD_Glow",
+    "feHD_Liquid",
+    "feHD3_Dial",
+    "feHD2_SteelMachined",
+    "feHD3_Soot",
+    "feHD2_Bronze",
+    "feHD3_PaintGreen",
+    "feHD2_PaintOxide",
+    "feHD3_Copper",
+    "feHD3_Coal",
+    "feHD2_WoodGrip",
+    "feHD2_BrassEtched"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeConrod_1": {
+   "tris": 1856,
+   "materials": [
+    "feHD2_SteelMachined",
+    "feHD2_BlackOxide"
+   ],
+   "pivot": [
+    0.0,
+    -0.48,
+    0.9053
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeConrod_2": {
+   "tris": 1856,
+   "materials": [
+    "feHD2_SteelMachined",
+    "feHD2_BlackOxide"
+   ],
+   "pivot": [
+    0.0,
+    -0.92,
+    1.03
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCrankPin_1": {
+   "type": "EMPTY"
+  },
+  "FeCrankPin_2": {
+   "type": "EMPTY"
+  },
+  "FeCrosshead_1": {
+   "tris": 548,
+   "materials": [
+    "feHD2_SteelMachined",
+    "feHD2_SteelBlued"
+   ],
+   "pivot": [
+    0.0,
+    -0.48,
+    0.9053
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCrosshead_2": {
+   "tris": 548,
+   "materials": [
+    "feHD2_SteelMachined",
+    "feHD2_SteelBlued"
+   ],
+   "pivot": [
+    0.0,
+    -0.92,
+    1.03
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFx_Fire_1": {
+   "type": "EMPTY"
+  },
+  "FeFx_Smoke_1": {
+   "type": "EMPTY"
+  },
+  "FeFx_Steam_1": {
+   "type": "EMPTY"
+  },
+  "FeFx_Steam_2": {
+   "type": "EMPTY"
+  },
+  "FeFx_SteamVent_1": {
+   "type": "EMPTY"
+  },
+  "FeNeedle_Steam": {
+   "tris": 48,
+   "materials": [
+    "feHD2_MarkRed",
+    "feHD2_BlackOxide"
+   ],
+   "pivot": [
+    -1.4685,
+    0.56,
+    1.18
+   ],
+   "rot": [
+    -0.0,
+    -0.0,
+    90.0
+   ]
+  },
+  "FeSpin_SteamFlywheel": {
+   "tris": 14872,
+   "materials": [
+    "feHD2_SteelMachined",
+    "feHD2_BlackOxide",
+    "feHD2_SteelBlued",
+    "feHD2_CastIron"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeWorkSpin_x2_Governor": {
+   "tris": 1464,
+   "materials": [
+    "feHD2_SteelMachined",
+    "feHD2_SpringSteel",
+    "feHD2_Brass"
+   ],
+   "pivot": [
+    0.2,
+    -0.33,
+    1.72
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_power.py"
+}

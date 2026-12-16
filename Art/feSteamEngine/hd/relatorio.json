@@ -1,16 +1,160 @@
 {
- "nome": "feSteamEngine",
- "config": "F:\\IA\\fe_blender\\configs\\feSteamEngine.json",
- "triangulos_antes": 25240,
- "triangulos_depois": 9256,
- "atlas": 2048,
- "arquivos": [
-  "feSteamEngine_Albedo.png",
-  "feSteamEngine_Normal.png",
-  "feSteamEngine_MetallicSmoothness.png",
-  "feSteamEngine_Roughness.png",
-  "feSteamEngine_HD.fbx",
-  "feSteamEngine_HD.blend"
- ],
- "segundos": 35.1
+ "block": "feSteamEngine",
+ "source": "Art/feHD2/build_feHD2.py + bake_feHD2.py",
+ "triangles": 22828,
+ "atlas": 4096,
+ "bake_samples": 48,
+ "parts": {
+  "feSteamEngine_Base": {
+   "tris": 18948,
+   "materials": [
+    "feSteamEngine_HD",
+    "feHD_Glow",
+    "feHD_Liquid"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeConrod_1": {
+   "tris": 352,
+   "materials": [
+    "feSteamEngine_HD"
+   ],
+   "pivot": [
+    0.0,
+    -0.48,
+    0.9053
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeConrod_2": {
+   "tris": 352,
+   "materials": [
+    "feSteamEngine_HD"
+   ],
+   "pivot": [
+    0.0,
+    -0.92,
+    1.03
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCrankPin_1": {
+   "type": "EMPTY"
+  },
+  "FeCrankPin_2": {
+   "type": "EMPTY"
+  },
+  "FeCrosshead_1": {
+   "tris": 84,
+   "materials": [
+    "feSteamEngine_HD"
+   ],
+   "pivot": [
+    0.0,
+    -0.48,
+    0.9053
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCrosshead_2": {
+   "tris": 84,
+   "materials": [
+    "feSteamEngine_HD"
+   ],
+   "pivot": [
+    0.0,
+    -0.92,
+    1.03
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFx_Fire_1": {
+   "type": "EMPTY"
+  },
+  "FeFx_Smoke_1": {
+   "type": "EMPTY"
+  },
+  "FeFx_Steam_1": {
+   "type": "EMPTY"
+  },
+  "FeFx_Steam_2": {
+   "type": "EMPTY"
+  },
+  "FeFx_SteamVent_1": {
+   "type": "EMPTY"
+  },
+  "FeNeedle_Steam": {
+   "tris": 40,
+   "materials": [
+    "feSteamEngine_HD"
+   ],
+   "pivot": [
+    -1.4685,
+    0.56,
+    1.18
+   ],
+   "rot": [
+    -0.0,
+    -0.0,
+    90.0
+   ]
+  },
+  "FeSpin_SteamFlywheel": {
+   "tris": 2704,
+   "materials": [
+    "feSteamEngine_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeWorkSpin_x2_Governor": {
+   "tris": 264,
+   "materials": [
+    "feSteamEngine_HD"
+   ],
+   "pivot": [
+    0.2,
+    -0.33,
+    1.72
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
 }

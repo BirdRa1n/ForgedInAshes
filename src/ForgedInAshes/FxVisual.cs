@@ -85,6 +85,14 @@ namespace ForgedInAshes
         // state (goals set every 0.25 s, eased every frame)
         string metal = "", fluid = "";
         float heat, heatGoal, castHeat, castHeatGoal, glowNow, glowGoal, scroll, flowSpeed;
+        // FeFlow_* renderers (2026-12-16, the Foundry's launder and spouts): molten metal that is only there while it
+        // runs; when the pour stops it skins over and cools in a few seconds (no glowing "lava moat")
+        readonly List<Slot> flowSlots = new List<Slot>();
+        float flowHeat, flowHeatGoal;
+        // point lights on the FeFx_Fire emitters (FeBuild): lit and flickering with the fire
+        readonly List<Light> fireLights = new List<Light>();
+        readonly List<float> fireLights0 = new List<float>();
+        float fireNow;
         bool pouring, steaming, smoking, sparking, burning, dusting;
         float next;
 
@@ -135,11 +143,12 @@ namespace ForgedInAshes
             engine = SteamEngine.Is(b) || TorqueEngine.IsEngine(b);   // fuel engines: fire, glow, smoke too
             fuelGen = !engine && b is BlockPowerSource && FuelGenerator.FuelItem(b) != null;   // Coal Generator
             lastE = lastB = lastLiquid = Color.clear;                 // pooled models: re-send everything once
-            lastCast = lastGlow = -1f;
+            lastCast = lastGlow = lastFlow = -1f;
             far = false;
             nextFar = 0f;
             mpb = mpb ?? new MaterialPropertyBlock();
-            molten.Clear(); liquid.Clear(); glow.Clear(); pours.Clear();
+            molten.Clear(); liquid.Clear(); glow.Clear(); pours.Clear(); flowSlots.Clear();
+            fireLights.Clear(); fireLights0.Clear(); fireNow = 0f; flowHeat = flowHeatGoal = 0f;
             steam.Clear(); smoke.Clear(); sparks.Clear(); fire.Clear(); splash.Clear(); dust.Clear();
             drip.Clear(); spray.Clear(); bubbles.Clear(); workSpins.Clear(); surfaces.Clear();
             needles.Clear(); needles0.Clear(); pressure = 0f;
@@ -156,7 +165,11 @@ namespace ForgedInAshes
                 {
                     if (ms[i] == null) continue;
                     Slot s = new Slot { R = r, Index = i };
-                    if (ms[i].name.StartsWith("FeMolten")) molten.Add(s);
+                    if (ms[i].name.StartsWith("FeMolten"))
+                    {
+                        if (r.name.StartsWith("FeFlow", System.StringComparison.Ordinal)) flowSlots.Add(s);
+                        else molten.Add(s);
+                    }
                     else if (ms[i].name.StartsWith("FeLiquid")) liquid.Add(s);
                     else if (ms[i].name.StartsWith("FeGlow")) glow.Add(s);
                 }
@@ -226,6 +239,13 @@ namespace ForgedInAshes
                 else if (n.StartsWith("FeFx_Bubbles", System.StringComparison.Ordinal)) bubbles.Add(ps);
                 else steam.Add(ps);
             }
+            foreach (Light l in GetComponentsInChildren<Light>(true))
+                if (l.name.StartsWith("FeFx_Fire", System.StringComparison.Ordinal))
+                {
+                    fireLights.Add(l);
+                    fireLights0.Add(l.intensity);
+                    l.enabled = false;
+                }
             heat = castHeat = glowNow = 0f;
             pouring = steaming = smoking = sparking = burning = dusting = false;
             leverNow = leverGoal = 0f;
@@ -241,22 +261,31 @@ namespace ForgedInAshes
 
         // ------------------------------------------------------------ colours
         /// <summary>Emission colour of a molten metal at full heat (linear, HDR).</summary>
+        /// <summary>Glow of the metal at its pouring temperature (2026-12-16, by black-body colour): steel ~1600 C
+        /// yellow-white, cast iron ~1350 C yellow-orange, brass ~1000 C orange; lead pours at ~350-450 C, under the
+        /// Draper point (~525 C) where metal starts to glow at all, so molten lead does not glow: it is a mirror.</summary>
         static Color MetalGlow(string m)
         {
             switch (m)
             {
-                case Fluids.MoltenSteel: return new Color(1.0f, 0.62f, 0.28f) * 5.5f;
-                case Fluids.MoltenBrass: return new Color(1.0f, 0.58f, 0.16f) * 3.5f;
-                case Fluids.MoltenLead: return new Color(0.9f, 0.45f, 0.22f) * 0.9f;   // ~330 C: barely glows
-                default: return new Color(1.0f, 0.36f, 0.07f) * 4.5f;                  // iron
+                case Fluids.MoltenSteel: return new Color(1.0f, 0.80f, 0.55f) * 6.5f;
+                case Fluids.MoltenBrass: return new Color(1.0f, 0.45f, 0.12f) * 2.8f;
+                case Fluids.MoltenLead: return Color.black;
+                default: return new Color(1.0f, 0.62f, 0.30f) * 5.0f;                  // iron
             }
         }
 
-        /// <summary>Surface colour of the metal (cold crust / shiny lead).</summary>
+        static bool Sparky(string m)
+        {
+            return m != Fluids.MoltenBrass && m != Fluids.MoltenLead && m.Length > 0;
+        }
+
+        /// <summary>Surface colour of the metal: the cold crust, or molten (white under the glow; lead: bright
+        /// silver, its glow is none).</summary>
         static Color MetalBase(string m, float h)
         {
-            Color cold = m == Fluids.MoltenLead ? new Color(0.75f, 0.76f, 0.80f)
-                       : (m == Fluids.MoltenBrass ? new Color(0.62f, 0.48f, 0.22f) : new Color(0.42f, 0.42f, 0.44f));
+            if (m == Fluids.MoltenLead) return Color.Lerp(new Color(0.42f, 0.43f, 0.46f), new Color(0.86f, 0.87f, 0.90f), h);
+            Color cold = m == Fluids.MoltenBrass ? new Color(0.62f, 0.48f, 0.22f) : new Color(0.42f, 0.42f, 0.44f);
             return Color.Lerp(cold, Color.white, h);
         }
 
@@ -297,7 +326,7 @@ namespace ForgedInAshes
             BlockValue bv = world.GetBlock(pos);
             Vector3i owner = Fluids.ParentOf(world, pos, bv);
             FluidState s = FluidStore.Get(owner);
-            heatGoal = 0f; glowGoal = 0f; flowSpeed = 0f;
+            heatGoal = 0f; glowGoal = 0f; flowSpeed = 0f; flowHeatGoal = 0f;
             pouring = steaming = smoking = sparking = burning = dusting = false;
             working = dripping = false;
             needleGoal = -1f;
@@ -330,6 +359,7 @@ namespace ForgedInAshes
                 // the exhaust plume over the outlet belongs to SteamVent (FeFx_SteamVent_*)
                 bool run = TorqueEngine.IsRunning(world, owner);
                 burning = smoking = steaming = run;
+                working = run;                                            // governor (FeWorkSpin), steam gauge
                 glowGoal = run ? 1f : 0f;
                 fluid = Fluids.Water;                                     // the Gas Engine's cooling hopper
                 Show();
@@ -360,13 +390,18 @@ namespace ForgedInAshes
                     if (s.Fluid.Length > 0) metal = s.Fluid;
                     bool full = s.Amount > 0.01f;
                     bool out_ = s.LastFlow > 0.1f;
-                    heatGoal = out_ ? 1f : (full ? (lit ? 0.85f : 0.45f) : 0f);
+                    // the pool in the crucible: at pouring heat while the furnace burns, cooling (and skinning
+                    // over) when it goes out; the launder (FeFlow_*) is hot only while metal runs in it
+                    heatGoal = full ? (lit ? 1f : 0.45f) : (out_ ? 0.9f : 0f);
                     flowSpeed = out_ ? 0.3f : 0.03f;
                     glowGoal = lit ? 1f : 0f;
                     smoking = lit;
-                    sparking = lit && full;
                     burning = lit;
                     pouring = Pour(out_);
+                    flowHeatGoal = pouring ? 1f : 0f;
+                    // iron and steel throw sparks while they are poured (carbon burning off the stream); brass
+                    // fumes instead, lead is far too cold for either
+                    sparking = pouring && Sparky(metal);
                     break;
                 }
                 case FluidKind.Caster:
@@ -503,7 +538,7 @@ namespace ForgedInAshes
             Apply(smoke, smoking);
             Apply(sparks, sparking);
             Apply(fire, burning);
-            Apply(splash, pouring);
+            Apply(splash, pouring && metal != Fluids.MoltenLead);     // lead does not glow: no bright drops
             Apply(dust, dusting);
             Apply(drip, dripping);
             Apply(spray, working);
@@ -526,10 +561,11 @@ namespace ForgedInAshes
         bool far;
         float nextFar;
         Color lastE = Color.clear, lastB = Color.clear, lastLiquid = Color.clear;
-        float lastCast = -1f, lastGlow = -1f;
+        float lastCast = -1f, lastGlow = -1f, lastFlow = -1f;
 
         void StopAll()
         {
+            foreach (Light l in fireLights) if (l != null) l.enabled = false;
             Apply(steam, false); Apply(smoke, false); Apply(sparks, false); Apply(fire, false);
             Apply(splash, false); Apply(dust, false); Apply(drip, false); Apply(spray, false); Apply(bubbles, false);
         }
@@ -560,6 +596,24 @@ namespace ForgedInAshes
             castHeat = castHeatGoal > castHeat ? Mathf.MoveTowards(castHeat, castHeatGoal, 2f * dt)
                                                : Mathf.MoveTowards(castHeat, castHeatGoal, 0.5f * dt);
             glowNow = Mathf.MoveTowards(glowNow, glowGoal, dt);
+            // a thin stream skins over fast: ~4 s from running metal to a dark crust
+            flowHeat = flowHeatGoal > flowHeat ? Mathf.MoveTowards(flowHeat, flowHeatGoal, 3f * dt)
+                                               : Mathf.MoveTowards(flowHeat, flowHeatGoal, 0.25f * dt);
+            fireNow = Mathf.MoveTowards(fireNow, burning ? 1f : 0f, 0.7f * dt);
+            if (fireLights.Count > 0)
+            {
+                // coal fire: a slow breathing plus fast flicker
+                float fl = fireNow * (0.7f + 0.2f * Mathf.PerlinNoise(Time.time * 1.3f, pos.z * 0.31f)
+                                           + 0.1f * Mathf.PerlinNoise(Time.time * 9f, pos.x * 0.37f));
+                for (int i = 0; i < fireLights.Count; i++)
+                {
+                    Light l = fireLights[i];
+                    if (l == null) continue;
+                    bool on = fireNow > 0.01f;
+                    if (l.enabled != on) l.enabled = on;
+                    if (on) l.intensity = fireLights0[i] * fl;
+                }
+            }
             workSpeed = Mathf.MoveTowards(workSpeed, working ? 1f : 0f, 0.8f * dt);           // spins up / runs down
             if (grows.Count > 0)
             {
@@ -618,6 +672,14 @@ namespace ForgedInAshes
                     lastB = b;
                     foreach (Slot sl in molten) SetMolten(sl, e, b, st);
                 }
+            }
+            if (flowSlots.Count > 0 && (flowHeat > 0.001f || lastFlow != 0f))
+            {
+                lastFlow = flowHeat > 0.001f ? flowHeat : 0f;
+                Vector4 fst = new Vector4(1f, 1f, 0f, scroll * 3f);
+                Color fe = Heated(metal, flowHeat);
+                Color fb = MetalBase(metal, flowHeat);
+                foreach (Slot sl in flowSlots) SetMolten(sl, fe, fb, fst);
             }
             if (castMetal != null && (castHeat != lastCast || castHeat > 0.001f))
             {

@@ -1717,3 +1717,66 @@ Manivela de Torque).
   243/0, 23/23, cobertura ok.
 - **Não verificado no jogo.** Conferir: giro das peças, alavanca da embreagem (±35° no X local), lado da manivela
   (frente) e da saída (atrás), colisão, e se a engrenagem enterra 2,4 cm no piso (ver `PLANO_ARTE_HQ.md`).
+
+## 2026-12-16 — Segundo lote HQ: Motor a Vapor, canos, motores, dínamos, Inversor e Fundição; efeitos realistas
+
+Pedido: refazer o Motor a Vapor, o Cano, os Motores Elétricos, os Dínamos, o Inversor de Giro e a Fundição, e
+revisar o fogo, o vapor e o metal fundido ("larva") da fundição para ficarem realistas; ver se os efeitos do jogo
+servem.
+
+- **Pesquisa.** O jogo carrega ~270 prefabs de partícula do grupo Addressables `particleeffects`
+  (`ParticleEffect.LoadResources`; blocos usam `ParticleName`/`ParticleOffset`): há fogo e fumaça (`p_forge`,
+  `p_campfire`, `p_barrelFire`, `p_smokePlume`, `p_hotembers`...) mas **nenhum de vapor nem de metal fundido**.
+  Ficam os efeitos do mod, ajustados à física: o vapor é invisível na saída e só fica branco onde condensa, alguns
+  cm depois, e some em 1–2 s; metal só brilha acima do ponto de Draper (~525 °C) — chumbo (~350–450 °C) não
+  brilha; fundições pequenas usam cadinho que vaza por bica, sem canal de metal exposto ao redor do forno.
+- **Modelos** (`Art/feHD2/build_power.py`, novo; usa os helpers do `build_feHD2.py`):
+  - Cano: cruzeta de aço fundido com 4 visores (`feHD_Liquid`) e braços com solda e flange de pescoço bolteado.
+    Cano AP: linha de vapor isolada (lã sob chapa de alumínio, cintas, faixa vermelha), flanges pesados, cruzeta
+    forjada.
+  - Motores Elétricos 1 e 2: motores de indução fechados com aletas, tampa do ventilador com grade (ventoinha gira
+    com o eixo), caixa de ligação, prensa-cabo, isolador de porcelana no `WireOffset`, trilhos tensores. Motor 3:
+    motor grande + acoplamento com protetor + redutor helicoidal (1,05 → 0,5 m) + painel de partida (amperímetro,
+    voltímetro, botoeiras, chave geral), eletrocalha e isoladores.
+  - Dínamo: DC aberto de 4 polos com comutador de 24 lâminas e porta-escovas à vista, placa de bornes com 2
+    isoladores. Dínamo Industrial: multiplicador de velocidade, gerador com janelas de ventilação, excitatriz com
+    comutador aberto (`FeSpin_Dynamo2Rotor`), quadro de ardósia (3 medidores, chaves-faca, fusíveis, reostato de
+    campo) e barramentos de cobre até os isoladores.
+  - Inversor de Giro: caixa de engrenagens cônicas reversora — coroa de entrada e de saída no mesmo eixo, a
+    intermediária no eixo lateral engrena com as duas (por isso a saída gira ao contrário). Janela com tela.
+  - Motor a Vapor: caldeira tipo locomotiva (fornalha com porta aberta e brasa, visores de nível, manômetro com
+    ponteiro, válvulas de segurança, apito, domo; caixa de fumaça e chaminé com tela), motor vertical de 2
+    cilindros com cruzetas/bielas/manivelas a 90° (resolvidas pelo `KineticSpinner`), volante, regulador de
+    esferas (`FeWorkSpin_x2_Governor`), tanque de água com visor, carvoeira. O escape vai para a chaminé (tiragem):
+    sem cano na porta de vapor do topo, a pluma sai da chaminé; com cano, a válvula de desvio manda o escape pela
+    linha (flange de saída no centro do topo e flange de entrada de água no centro de baixo, onde ficam as portas).
+  - Fundição: fornalha de tijolo refratário com estrutura de aço e tirantes, porta com frestas acesas, cinzeiro
+    soprado pelo ventilador (`FeSpin_x3_Blower`, agora em cima da fornalha), chaminé de tijolo com registro;
+    câmara do forno com cadinho de grafite (tampa meio aberta mostrando o banho, `feHD_Molten`), vareta-tampão com
+    alavanca e bica no fundo; o jorro (`FePour_Foundry`) cai numa calha refratária coberta na altura das bicas
+    (0,45 m) que leva às saídas de cada face. **Sem o "fosso de lava"**: o metal na calha e nas bicas
+    (`FeFlow_Launder`) só aparece quente enquanto corre.
+- **Efeitos** (`FeBuild.cs` `FxLooks`, `FxVisual.cs`): campos novos `Gap` (vapor transparente no começo), `Damp`
+  (arrasto do ar), cor ao longo da vida (fumaça de carvão escura que clareia, faíscas que esfriam para vermelho) e
+  luz pontual no `FeFx_Fire` (o `FxVisual` acende e faz piscar com o fogo; apaga longe). Cor do metal pela
+  temperatura de vazamento: aço quase branco, ferro amarelo-laranja, latão laranja, chumbo sem brilho (prata).
+  Faíscas só no vazamento de ferro/aço; sem gotas incandescentes de chumbo. Objetos `FeFlow_*` = metal só enquanto
+  corre (esfria em ~4 s). O motor agora liga `working` (regulador gira, manômetro sobe). Ícones e GLB escondem
+  `FeFlow_*`.
+- `bake_feHD2.py`: importa o `build_power.py` e mantém os materiais de efeito (`feHD_Molten/Liquid/Gas/Glow`)
+  como slots extras na malha de jogo (o resto vai para o atlas `<b>_HD`). Atlas 2K para os canos, 4K para o resto.
+- Triângulos no jogo (antes → agora): Cano 2.404 → 7.248 (um cano reto mostra só núcleo + 2 braços ≈ 3,9 mil;
+  as porcas das flanges dos canos ficaram sem arruela e sem ponta de parafuso porque o cano é colocado às
+  centenas), Cano AP 3.184 → 8.556, Motor 1.840 → 8.332, Motor 2 2.040 → 8.672, Motor Industrial 3.812 → 13.444,
+  Dínamo 1.712 → 8.712, Dínamo Industrial 3.488 → 15.304, Inversor 3.468 → 11.944, Motor a Vapor 9.256 →
+  22.828, Fundição 4.820 → 6.628. Atlas 2K (canos) e 4K (o resto).
+- `fe.bat modelos` (só os 10): bundle ok, **1.098,5 MB** (era 942,8 MB; os atlas 4K pesam). Log do Unity: "HD
+  model" nos 10, nenhum "unknown effect"; peças que giram achadas (`FeSpin_InverterIdler` +Z → eixo lateral,
+  `FeSpinIn/Out_Inverter`, `FeSpin_SteamFlywheel`, `FeSpin_Motor1/2/3Out/3Fan`, `FeSpin_DynamoArmature`,
+  `FeSpin_Dynamo2In/Rotor`). Ícones refeitos (10) e copiados para o site; GLB dos 10 (477 KB a 1,27 MB)
+  publicados no S3 (`feM_Foundry.glb` público: HTTP 200). `assets.py push`: 120 blobs / 361,6 MB; `verify` 1.573
+  blobs, 0 problema. DLL compila (`build.ps1`). Validadores: 780/0, 243/0, 23/23, cobertura ok. `npm run build` ok.
+- **Não verificado no jogo.** Conferir: luz do fogo (o bloco não tem `LightLOD` do jogo; ver custo e se pisca),
+  pluma de vapor com o vão transparente, cor do metal por tipo (chumbo prata sem brilho), calha da fundição só
+  quente durante o vazamento, regulador e ponteiro do Motor a Vapor girando, biela-manivela com a geometria nova,
+  ventoinha do Motor Industrial e rotor da excitatriz, colisão dos blocos grandes, e o peso do bundle.

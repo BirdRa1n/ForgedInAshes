@@ -1,0 +1,79 @@
+{
+ "block": "feSpinInverter",
+ "triangles": 68228,
+ "parts": {
+  "feSpinInverter_Base": {
+   "tris": 18360,
+   "materials": [
+    "feHD2_PaintGrey",
+    "feHD2_BlackOxide",
+    "feHD2_Brass",
+    "feHD2_SteelBlued",
+    "feHD3_Glass",
+    "feHD2_BrassEtched",
+    "feHD2_MarkRed"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_InverterIdler": {
+   "tris": 11272,
+   "materials": [
+    "feHD2_SteelMachined"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  "FeSpinIn_Inverter": {
+   "tris": 19296,
+   "materials": [
+    "feHD2_SteelMachined",
+    "feHD2_BlackOxide"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpinOut_Inverter": {
+   "tris": 19300,
+   "materials": [
+    "feHD2_SteelMachined",
+    "feHD2_BlackOxide"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_power.py"
+}

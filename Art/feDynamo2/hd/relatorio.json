@@ -1,16 +1,60 @@
 {
- "nome": "feDynamo2",
- "config": "F:\\IA\\fe_blender\\configs\\feDynamo2.json",
- "triangulos_antes": 9928,
- "triangulos_depois": 3488,
- "atlas": 2048,
- "arquivos": [
-  "feDynamo2_Albedo.png",
-  "feDynamo2_Normal.png",
-  "feDynamo2_MetallicSmoothness.png",
-  "feDynamo2_Roughness.png",
-  "feDynamo2_HD.fbx",
-  "feDynamo2_HD.blend"
- ],
- "segundos": 24.7
+ "block": "feDynamo2",
+ "source": "Art/feHD2/build_feHD2.py + bake_feHD2.py",
+ "triangles": 15304,
+ "atlas": 4096,
+ "bake_samples": 48,
+ "parts": {
+  "feDynamo2_Base": {
+   "tris": 12316,
+   "materials": [
+    "feDynamo2_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_Dynamo2In": {
+   "tris": 1660,
+   "materials": [
+    "feDynamo2_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_Dynamo2Rotor": {
+   "tris": 1328,
+   "materials": [
+    "feDynamo2_HD"
+   ],
+   "pivot": [
+    0.0,
+    1.2,
+    1.05
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "WireOffset": {
+   "type": "EMPTY"
+  }
+ }
 }

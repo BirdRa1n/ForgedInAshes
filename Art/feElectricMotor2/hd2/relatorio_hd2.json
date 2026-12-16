@@ -1,0 +1,53 @@
+{
+ "block": "feElectricMotor2",
+ "triangles": 47500,
+ "parts": {
+  "feElectricMotor2_Base": {
+   "tris": 29020,
+   "materials": [
+    "feHD3_PaintBlack",
+    "feHD2_SteelBlued",
+    "feHD2_BlackOxide",
+    "feHD3_PaintGrey",
+    "feHD3_Soot",
+    "feHD2_Brass",
+    "feHD3_Rubber",
+    "feHD3_PorcelainBrown",
+    "feHD2_BrassEtched"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_Motor2": {
+   "tris": 18480,
+   "materials": [
+    "feHD3_PaintBlack",
+    "feHD2_SteelMachined",
+    "feHD2_SteelBlued",
+    "feHD2_BlackOxide"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "WireOffset": {
+   "type": "EMPTY"
+  }
+ },
+ "builder": "Art/feHD2/build_power.py"
+}

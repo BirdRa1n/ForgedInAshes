@@ -27,12 +27,13 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import build_feHD2 as B  # noqa: E402
+import build_power  # noqa: E402,F401  (second batch: registers its builders and materials into B)
 
 ARGV = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-BLOCKS = [a for a in ARGV if a in B.ALL] or B.ALL
+BLOCKS = [a for a in ARGV if a in B.BUILDERS] or B.ALL
 SAMPLES = int(ARGV[ARGV.index("--samples") + 1]) if "--samples" in ARGV else 48
 RES_ARG = int(ARGV[ARGV.index("--res") + 1]) if "--res" in ARGV else 0
-RES = {"feShaft": 2048}          # everything else 4096
+RES = {"feShaft": 2048, "fePipe": 2048, "fePipeHP": 2048}          # everything else 4096
 GAME_SEG = 0.5
 
 
@@ -143,8 +144,13 @@ def gray_image(name, values, res):
     return img
 
 
+SPECIAL = ("feHD_Molten", "feHD_Liquid", "feHD_Gas", "feHD_Glow")
+
+
 def game_material(blk, hd, mesh_objs):
-    """The single material FeBuild swaps for the atlas: '<block>_HD' (also used by the icon and GLB exporters)."""
+    """The atlas material FeBuild swaps: '<block>_HD' (also used by the icon and GLB exporters). Faces with an effect
+    material (feHD_Molten / Liquid / Gas / Glow: FeBuild swaps them for the effect shaders that FxVisual drives) keep
+    it in an extra slot."""
     mat = bpy.data.materials.new(blk + "_HD")
     mat.use_nodes = True
     nt = mat.node_tree
@@ -171,10 +177,21 @@ def game_material(blk, hd, mesh_objs):
     nt.links.new(nrm.outputs["Color"], nm.inputs["Color"])
     nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
     for o in mesh_objs:
+        names = [m.name if m else "" for m in o.data.materials]
+        keep = {}
+        for i, n in enumerate(names):
+            if n.startswith(SPECIAL):
+                keep[i] = bpy.data.materials[n]
+        idx = [p.material_index for p in o.data.polygons]
         o.data.materials.clear()
         o.data.materials.append(mat)
-        for p in o.data.polygons:
-            p.material_index = 0
+        slot = {}
+        for i, m in keep.items():
+            if m.name not in [x.name for x in o.data.materials]:
+                o.data.materials.append(m)
+            slot[i] = [x.name for x in o.data.materials].index(m.name)
+        for p, i in zip(o.data.polygons, idx):
+            p.material_index = slot.get(i, 0)
     return mat
 
 

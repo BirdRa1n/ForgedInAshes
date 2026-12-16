@@ -1,16 +1,89 @@
 {
- "nome": "feM_Foundry",
- "config": "F:\\IA\\fe_blender\\configs\\feM_Foundry.json",
- "triangulos_antes": 14180,
- "triangulos_depois": 4820,
- "atlas": 2048,
- "arquivos": [
-  "feM_Foundry_Albedo.png",
-  "feM_Foundry_Normal.png",
-  "feM_Foundry_MetallicSmoothness.png",
-  "feM_Foundry_Roughness.png",
-  "feM_Foundry_HD.fbx",
-  "feM_Foundry_HD.blend"
- ],
- "segundos": 20.2
+ "block": "feM_Foundry",
+ "source": "Art/feHD2/build_feHD2.py + bake_feHD2.py",
+ "triangles": 6628,
+ "atlas": 4096,
+ "bake_samples": 48,
+ "parts": {
+  "feM_Foundry_Base": {
+   "tris": 6304,
+   "materials": [
+    "feM_Foundry_HD",
+    "feHD_Glow",
+    "feHD_Molten"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_Launder": {
+   "tris": 96,
+   "materials": [
+    "feM_Foundry_HD",
+    "feHD_Molten"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFx_Fire_1": {
+   "type": "EMPTY"
+  },
+  "FeFx_Smoke_1": {
+   "type": "EMPTY"
+  },
+  "FeFx_Sparks_1": {
+   "type": "EMPTY"
+  },
+  "FeFx_Splash_1": {
+   "type": "EMPTY"
+  },
+  "FePour_Foundry": {
+   "tris": 28,
+   "materials": [
+    "feM_Foundry_HD",
+    "feHD_Molten"
+   ],
+   "pivot": [
+    -0.48,
+    -0.3,
+    0.62
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x3_Blower": {
+   "tris": 200,
+   "materials": [
+    "feM_Foundry_HD"
+   ],
+   "pivot": [
+    0.24,
+    0.27,
+    1.32
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  }
+ }
 }

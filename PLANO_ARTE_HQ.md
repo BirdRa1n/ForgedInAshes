@@ -85,3 +85,7 @@ Feito em 2026-12-16 (itens 1, 2 e 4, sem o teste no jogo): `Art/feHD2/bake_feHD2
    ícones novos, GLB do site, `python tools/assets.py push`.
 5. Próximo lote de 5: Caixa de Velocidade, Inversor de Giro, Regulador de Torque, Medidor de Torque, Motor a Vapor
    (este mantém receita e papel de motor simples — só a arte).
+
+Segundo lote feito em 2026-12-16 (`Art/feHD2/build_power.py`): Motor a Vapor, Cano, Cano de Alta Pressão, os três
+Motores Elétricos, os dois Dínamos, Inversor de Giro e Fundição, com os efeitos de fogo, vapor e metal revistos
+(ver `Art/feHD/README.md`). Faltam deste plano: Caixa de Velocidade, Regulador de Torque, Medidor de Torque.

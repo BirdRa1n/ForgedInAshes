@@ -21,7 +21,7 @@ BLOCKS = {
     "feTrainLocoCar": ["feTrainLoco"], "feWagonCargoCar": ["feWagonCargo"], "feWagonTankCar": ["feWagonTank"],
     "feWagonPassengerCar": ["feWagonPassenger"],
 }
-HIDE = ("fePreview", "FePour", "FeFx", "FeDuctSide", "FeDuctHatch", "FeDuctBoot", "FeDuctRamp", "FeDuctCapF", "FeCurve",
+HIDE = ("fePreview", "FePour", "FeFlow", "FeFx", "FeDuctSide", "FeDuctHatch", "FeDuctBoot", "FeDuctRamp", "FeDuctCapF", "FeCurve",
         "FeJunction", "FeMerge", "FeBeltChute", "FeFunnelSpoutDuct", "FeLevelGas", "FeReach")
 HIDE_EXACT = ("FeFunnelSpout",)
 

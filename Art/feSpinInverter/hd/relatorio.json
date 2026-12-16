@@ -1,16 +1,73 @@
 {
- "nome": "feSpinInverter",
- "config": "F:\\IA\\fe_blender\\configs\\feSpinInverter.json",
- "triangulos_antes": 9372,
- "triangulos_depois": 3468,
- "atlas": 1024,
- "arquivos": [
-  "feSpinInverter_Albedo.png",
-  "feSpinInverter_Normal.png",
-  "feSpinInverter_MetallicSmoothness.png",
-  "feSpinInverter_Roughness.png",
-  "feSpinInverter_HD.fbx",
-  "feSpinInverter_HD.blend"
- ],
- "segundos": 18.9
+ "block": "feSpinInverter",
+ "source": "Art/feHD2/build_feHD2.py + bake_feHD2.py",
+ "triangles": 11944,
+ "atlas": 4096,
+ "bake_samples": 48,
+ "parts": {
+  "feSpinInverter_Base": {
+   "tris": 3544,
+   "materials": [
+    "feSpinInverter_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_InverterIdler": {
+   "tris": 1800,
+   "materials": [
+    "feSpinInverter_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  "FeSpinIn_Inverter": {
+   "tris": 3300,
+   "materials": [
+    "feSpinInverter_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpinOut_Inverter": {
+   "tris": 3300,
+   "materials": [
+    "feSpinInverter_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
 }

@@ -1,16 +1,60 @@
 {
- "nome": "feElectricMotor3",
- "config": "F:\\IA\\fe_blender\\configs\\feElectricMotor3.json",
- "triangulos_antes": 11124,
- "triangulos_depois": 3812,
- "atlas": 2048,
- "arquivos": [
-  "feElectricMotor3_Albedo.png",
-  "feElectricMotor3_Normal.png",
-  "feElectricMotor3_MetallicSmoothness.png",
-  "feElectricMotor3_Roughness.png",
-  "feElectricMotor3_HD.fbx",
-  "feElectricMotor3_HD.blend"
- ],
- "segundos": 24.8
+ "block": "feElectricMotor3",
+ "source": "Art/feHD2/build_feHD2.py + bake_feHD2.py",
+ "triangles": 13444,
+ "atlas": 4096,
+ "bake_samples": 48,
+ "parts": {
+  "feElectricMotor3_Base": {
+   "tris": 11608,
+   "materials": [
+    "feElectricMotor3_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_Motor3Fan": {
+   "tris": 176,
+   "materials": [
+    "feElectricMotor3_HD"
+   ],
+   "pivot": [
+    0.0,
+    1.12,
+    1.05
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_Motor3Out": {
+   "tris": 1660,
+   "materials": [
+    "feElectricMotor3_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "WireOffset": {
+   "type": "EMPTY"
+  }
+ }
 }

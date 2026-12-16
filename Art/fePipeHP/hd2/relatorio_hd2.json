@@ -1,0 +1,147 @@
+{
+ "block": "fePipeHP",
+ "triangles": 68268,
+ "parts": {
+  "fePipeHP_Base": {
+   "type": "EMPTY"
+  },
+  "FeArm_NX": {
+   "tris": 10856,
+   "materials": [
+    "feHD2_SteelBlued",
+    "feHD3_Cladding",
+    "feHD2_BlackOxide",
+    "feHD2_MarkRed",
+    "feHD2_SteelMachined"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeArm_NY": {
+   "tris": 10856,
+   "materials": [
+    "feHD2_SteelBlued",
+    "feHD3_Cladding",
+    "feHD2_BlackOxide",
+    "feHD2_MarkRed",
+    "feHD2_SteelMachined"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeArm_NZ": {
+   "tris": 10856,
+   "materials": [
+    "feHD2_SteelBlued",
+    "feHD3_Cladding",
+    "feHD2_BlackOxide",
+    "feHD2_MarkRed",
+    "feHD2_SteelMachined"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeArm_PX": {
+   "tris": 10856,
+   "materials": [
+    "feHD2_SteelBlued",
+    "feHD3_Cladding",
+    "feHD2_BlackOxide",
+    "feHD2_MarkRed",
+    "feHD2_SteelMachined"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeArm_PY": {
+   "tris": 10856,
+   "materials": [
+    "feHD2_SteelBlued",
+    "feHD3_Cladding",
+    "feHD2_BlackOxide",
+    "feHD2_MarkRed",
+    "feHD2_SteelMachined"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeArm_PZ": {
+   "tris": 10856,
+   "materials": [
+    "feHD2_SteelBlued",
+    "feHD3_Cladding",
+    "feHD2_BlackOxide",
+    "feHD2_MarkRed",
+    "feHD2_SteelMachined"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "fePipe_Core": {
+   "tris": 3132,
+   "materials": [
+    "feHD2_SteelBlued",
+    "feHD2_BrassEtched"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_power.py"
+}

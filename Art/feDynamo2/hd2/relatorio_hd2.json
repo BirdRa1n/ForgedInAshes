@@ -1,0 +1,76 @@
+{
+ "block": "feDynamo2",
+ "triangles": 90248,
+ "parts": {
+  "feDynamo2_Base": {
+   "tris": 71396,
+   "materials": [
+    "feHD3_PaintBlack",
+    "feHD2_BlackOxide",
+    "feHD3_PaintGreen",
+    "feHD3_Soot",
+    "feHD2_Brass",
+    "feHD2_BrassEtched",
+    "feHD2_SteelBlued",
+    "feHD3_Slate",
+    "feHD2_SpringSteel",
+    "feHD3_Copper",
+    "feHD3_Dial",
+    "feHD3_PorcelainBrown",
+    "feHD3_Glass",
+    "feHD2_Hazard"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_Dynamo2In": {
+   "tris": 8940,
+   "materials": [
+    "feHD2_SteelMachined",
+    "feHD2_BlackOxide"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_Dynamo2Rotor": {
+   "tris": 9912,
+   "materials": [
+    "feHD2_SteelBlued",
+    "feHD3_Winding",
+    "feHD3_Slate",
+    "feHD3_Copper",
+    "feHD2_SteelMachined"
+   ],
+   "pivot": [
+    0.0,
+    1.2,
+    1.05
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "WireOffset": {
+   "type": "EMPTY"
+  }
+ },
+ "builder": "Art/feHD2/build_power.py"
+}

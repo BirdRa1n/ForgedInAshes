@@ -1,0 +1,97 @@
+{
+ "block": "feM_Foundry",
+ "triangles": 35492,
+ "parts": {
+  "feM_Foundry_Base": {
+   "tris": 33792,
+   "materials": [
+    "feHD3_PaintBlack",
+    "feHD2_BlackOxide",
+    "feHD2_SteelBlued",
+    "feHD3_Castable",
+    "feHD3_Firebrick",
+    "feHD2_CastIron",
+    "feHD_Glow",
+    "feHD3_BrickRed",
+    "feHD3_Soot",
+    "feHD3_ClayGraphite",
+    "feHD_Molten",
+    "feHD2_WoodGrip",
+    "feHD3_PaintGreen",
+    "feHD2_Hazard"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_Launder": {
+   "tris": 96,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFx_Fire_1": {
+   "type": "EMPTY"
+  },
+  "FeFx_Smoke_1": {
+   "type": "EMPTY"
+  },
+  "FeFx_Sparks_1": {
+   "type": "EMPTY"
+  },
+  "FeFx_Splash_1": {
+   "type": "EMPTY"
+  },
+  "FePour_Foundry": {
+   "tris": 44,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    -0.48,
+    -0.3,
+    0.62
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x3_Blower": {
+   "tris": 1560,
+   "materials": [
+    "feHD2_SteelBlued",
+    "feHD2_CastIron"
+   ],
+   "pivot": [
+    0.24,
+    0.27,
+    1.32
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_power.py"
+}

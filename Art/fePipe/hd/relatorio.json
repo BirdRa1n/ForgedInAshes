@@ -1,16 +1,125 @@
 {
- "nome": "fePipe",
- "config": "F:\\IA\\fe_blender\\configs\\fePipe.json",
- "triangulos_antes": 6196,
- "triangulos_depois": 2404,
- "atlas": 1024,
- "arquivos": [
-  "fePipe_Albedo.png",
-  "fePipe_Normal.png",
-  "fePipe_MetallicSmoothness.png",
-  "fePipe_Roughness.png",
-  "fePipe_HD.fbx",
-  "fePipe_HD.blend"
- ],
- "segundos": 24.2
+ "block": "fePipe",
+ "source": "Art/feHD2/build_feHD2.py + bake_feHD2.py",
+ "triangles": 7248,
+ "atlas": 2048,
+ "bake_samples": 48,
+ "parts": {
+  "fePipe_Base": {
+   "type": "EMPTY"
+  },
+  "FeArm_NX": {
+   "tris": 824,
+   "materials": [
+    "fePipe_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeArm_NY": {
+   "tris": 824,
+   "materials": [
+    "fePipe_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeArm_NZ": {
+   "tris": 824,
+   "materials": [
+    "fePipe_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeArm_PX": {
+   "tris": 824,
+   "materials": [
+    "fePipe_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeArm_PY": {
+   "tris": 824,
+   "materials": [
+    "fePipe_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeArm_PZ": {
+   "tris": 824,
+   "materials": [
+    "fePipe_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "fePipe_Core": {
+   "tris": 2304,
+   "materials": [
+    "fePipe_HD",
+    "feHD_Liquid"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
 }

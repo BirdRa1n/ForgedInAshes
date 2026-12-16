@@ -1,0 +1,143 @@
+{
+ "block": "fePipe",
+ "triangles": 61160,
+ "parts": {
+  "fePipe_Base": {
+   "type": "EMPTY"
+  },
+  "FeArm_NX": {
+   "tris": 8176,
+   "materials": [
+    "feHD2_PaintGrey",
+    "feHD2_SteelBlued",
+    "feHD2_BlackOxide",
+    "feHD3_Rubber"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeArm_NY": {
+   "tris": 8176,
+   "materials": [
+    "feHD2_PaintGrey",
+    "feHD2_SteelBlued",
+    "feHD2_BlackOxide",
+    "feHD3_Rubber"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeArm_NZ": {
+   "tris": 8176,
+   "materials": [
+    "feHD2_PaintGrey",
+    "feHD2_SteelBlued",
+    "feHD2_BlackOxide",
+    "feHD3_Rubber"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeArm_PX": {
+   "tris": 8176,
+   "materials": [
+    "feHD2_PaintGrey",
+    "feHD2_SteelBlued",
+    "feHD2_BlackOxide",
+    "feHD3_Rubber"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeArm_PY": {
+   "tris": 8176,
+   "materials": [
+    "feHD2_PaintGrey",
+    "feHD2_SteelBlued",
+    "feHD2_BlackOxide",
+    "feHD3_Rubber"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeArm_PZ": {
+   "tris": 8176,
+   "materials": [
+    "feHD2_PaintGrey",
+    "feHD2_SteelBlued",
+    "feHD2_BlackOxide",
+    "feHD3_Rubber"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "fePipe_Core": {
+   "tris": 12104,
+   "materials": [
+    "feHD2_CastIron",
+    "feHD2_SteelBlued",
+    "feHD_Liquid",
+    "feHD2_BlackOxide"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_power.py"
+}

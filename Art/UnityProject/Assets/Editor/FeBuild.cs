@@ -289,24 +289,34 @@ public static class FeBuild
         public string Prefix; public bool Additive, Stretch; public Material Mat;
         public float Life0, Life1, Speed0, Speed1, Size0, Size1, Grav, Rate, Angle, Radius, Grow; public int Max;
         public Color Col;
+        // realism (2026-12-16): Gap = fraction of the life a particle stays invisible (steam is clear where it leaves
+        // the nozzle and only turns white a little further on, where it condenses), Damp = drag (a jet slows down in
+        // air), ColA -> ColB = tint over the life (coal smoke thins out, sparks cool from yellow-white to red),
+        // Light* = a point light on the emitter (the fire lights its door and the floor; FxVisual flickers it)
+        public float Gap, Damp, LightRange, LightPower;
+        public Color ColA = Color.white, ColB = Color.white, LightCol = Color.white;
     }
 
     static Fx[] FxLooks() => new[]
     {
-        // fire inside a firebox: short, licking flames that stay under the lintel
+        // coal fire inside a firebox: short flames licking off the bed, under the lintel; the light flickers
         new Fx { Prefix = "FeFx_Fire", Additive = true, Mat = flame, Life0 = 0.25f, Life1 = 0.45f, Speed0 = 0.15f, Speed1 = 0.35f,
                  Size0 = 0.08f, Size1 = 0.16f, Grav = -0.15f, Rate = 26f, Angle = 8f, Radius = 0.14f, Grow = 0.4f, Max = 40,
-                 Col = new Color(1f, 0.75f, 0.45f, 0.9f) },
-        // hot metal hitting the mold / launder: few low, short sparks
-        new Fx { Prefix = "FeFx_Splash", Additive = true, Stretch = true, Mat = spark, Life0 = 0.2f, Life1 = 0.45f, Speed0 = 0.4f,
-                 Speed1 = 1.0f, Size0 = 0.012f, Size1 = 0.03f, Grav = 1.0f, Rate = 22f, Angle = 55f, Radius = 0.02f, Grow = 1f,
-                 Max = 30, Col = new Color(1f, 0.75f, 0.35f, 1f) },
-        new Fx { Prefix = "FeFx_Sparks", Additive = true, Stretch = true, Mat = spark, Life0 = 0.4f, Life1 = 0.9f, Speed0 = 1.0f,
-                 Speed1 = 2.2f, Size0 = 0.02f, Size1 = 0.05f, Grav = 0.6f, Rate = 18f, Angle = 25f, Radius = 0.08f, Grow = 1f,
-                 Max = 60, Col = new Color(1f, 0.7f, 0.3f, 1f) },
-        new Fx { Prefix = "FeFx_Smoke", Mat = smoke, Life0 = 2.2f, Life1 = 3.5f, Speed0 = 0.3f, Speed1 = 0.7f, Size0 = 0.3f,
-                 Size1 = 0.5f, Grav = -0.04f, Rate = 6f, Angle = 12f, Radius = 0.08f, Grow = 2.4f, Max = 40,
-                 Col = new Color(0.18f, 0.17f, 0.16f, 0.55f) },
+                 Col = new Color(1f, 0.72f, 0.40f, 0.9f), ColB = new Color(1f, 0.45f, 0.2f),
+                 LightRange = 2.4f, LightPower = 1.4f, LightCol = new Color(1f, 0.52f, 0.22f) },
+        // metal landing in the launder / mould: drops thrown up that fall back at once
+        new Fx { Prefix = "FeFx_Splash", Additive = true, Stretch = true, Mat = spark, Life0 = 0.2f, Life1 = 0.4f, Speed0 = 0.5f,
+                 Speed1 = 1.1f, Size0 = 0.012f, Size1 = 0.025f, Grav = 1.5f, Rate = 20f, Angle = 60f, Radius = 0.02f, Grow = 1f,
+                 Max = 30, Col = new Color(1f, 0.78f, 0.42f, 1f), ColB = new Color(1f, 0.45f, 0.15f) },
+        // iron / steel being poured throws sparks (carbon burning off the stream): fast, short streaks that arc down
+        // and cool from yellow-white to red
+        new Fx { Prefix = "FeFx_Sparks", Additive = true, Stretch = true, Mat = spark, Life0 = 0.3f, Life1 = 0.7f, Speed0 = 1.5f,
+                 Speed1 = 3.2f, Size0 = 0.008f, Size1 = 0.018f, Grav = 1.0f, Rate = 28f, Angle = 40f, Radius = 0.03f, Grow = 1f,
+                 Max = 60, Col = new Color(1f, 0.88f, 0.6f, 1f), ColB = new Color(1f, 0.35f, 0.08f) },
+        // coal smoke: dark and brown at the stack, rising slowly and spreading, paler as it thins out
+        new Fx { Prefix = "FeFx_Smoke", Mat = smoke, Life0 = 3.0f, Life1 = 5.0f, Speed0 = 0.4f, Speed1 = 0.8f, Size0 = 0.25f,
+                 Size1 = 0.4f, Grav = -0.05f, Rate = 6f, Angle = 10f, Radius = 0.08f, Grow = 3.5f, Max = 45, Damp = 0.04f,
+                 Col = new Color(0.30f, 0.28f, 0.26f, 0.6f), ColA = new Color(0.5f, 0.47f, 0.43f), ColB = Color.white },
         new Fx { Prefix = "FeFx_Dust", Mat = smoke, Life0 = 1.0f, Life1 = 1.8f, Speed0 = 0.1f, Speed1 = 0.3f, Size0 = 0.15f,
                  Size1 = 0.3f, Grav = -0.01f, Rate = 8f, Angle = 40f, Radius = 0.25f, Grow = 2f, Max = 30,
                  Col = new Color(0.55f, 0.50f, 0.42f, 0.35f) },
@@ -322,13 +332,15 @@ public static class FeBuild
         new Fx { Prefix = "FeFx_Bubbles", Mat = smoke, Life0 = 0.4f, Life1 = 0.9f, Speed0 = 0.03f, Speed1 = 0.10f,
                  Size0 = 0.02f, Size1 = 0.05f, Grav = -0.02f, Rate = 14f, Angle = 70f, Radius = 0.18f, Grow = 1.6f, Max = 24,
                  Col = new Color(0.85f, 0.82f, 0.70f, 0.45f) },
-        // exhaust steam of the engine: a strong white plume
-        new Fx { Prefix = "FeFx_SteamVent", Mat = smoke, Life0 = 1.6f, Life1 = 2.6f, Speed0 = 1.2f, Speed1 = 2.0f, Size0 = 0.25f,
-                 Size1 = 0.45f, Grav = -0.08f, Rate = 14f, Angle = 8f, Radius = 0.06f, Grow = 3f, Max = 60,
-                 Col = new Color(0.95f, 0.95f, 0.97f, 0.55f) },
-        new Fx { Prefix = "FeFx_Steam", Mat = smoke, Life0 = 1.8f, Life1 = 3.0f, Speed0 = 0.25f, Speed1 = 0.6f, Size0 = 0.2f,
-                 Size1 = 0.4f, Grav = -0.04f, Rate = 5f, Angle = 12f, Radius = 0.06f, Grow = 2.2f, Max = 40,
-                 Col = new Color(0.92f, 0.93f, 0.95f, 0.45f) },
+        // exhaust steam blasting up the chimney: a fast jet, clear for the first ~10 cm, then a white cloud that
+        // slows, billows and is gone in about two seconds (it evaporates again as it mixes with the air)
+        new Fx { Prefix = "FeFx_SteamVent", Mat = smoke, Life0 = 1.4f, Life1 = 2.2f, Speed0 = 2.2f, Speed1 = 3.2f, Size0 = 0.18f,
+                 Size1 = 0.3f, Grav = -0.12f, Rate = 18f, Angle = 7f, Radius = 0.05f, Grow = 5f, Max = 60, Gap = 0.05f,
+                 Damp = 0.1f, Col = new Color(0.96f, 0.96f, 0.97f, 0.6f) },
+        // drain cocks / leaks: a short hissing jet, clear at the nozzle, gone within a second
+        new Fx { Prefix = "FeFx_Steam", Mat = smoke, Life0 = 0.7f, Life1 = 1.2f, Speed0 = 0.9f, Speed1 = 1.6f, Size0 = 0.08f,
+                 Size1 = 0.15f, Grav = -0.15f, Rate = 10f, Angle = 12f, Radius = 0.02f, Grow = 4f, Max = 30, Gap = 0.08f,
+                 Damp = 0.15f, Col = new Color(0.95f, 0.95f, 0.97f, 0.5f) },
     };
 
     /// <summary>FeFx_* empties become particle systems (look by name prefix, see FxLooks). They do not play on their
@@ -366,9 +378,28 @@ public static class FeBuild
             var col = ps.colorOverLifetime;
             col.enabled = true;
             var g = new Gradient();
-            g.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
-                      new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.12f), new GradientAlphaKey(0f, 1f) });
+            var alpha = fx.Gap > 0f
+                ? new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(0f, fx.Gap), new GradientAlphaKey(1f, fx.Gap + 0.12f),
+                          new GradientAlphaKey(0f, 1f) }
+                : new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.12f), new GradientAlphaKey(0f, 1f) };
+            g.SetKeys(new[] { new GradientColorKey(fx.ColA, 0f), new GradientColorKey(fx.ColB, 1f) }, alpha);
             col.color = g;
+            var lv = ps.limitVelocityOverLifetime;
+            lv.enabled = fx.Damp > 0f;
+            lv.limit = new ParticleSystem.MinMaxCurve(0.15f);
+            lv.dampen = fx.Damp;
+            var li = t.GetComponent<Light>();
+            if (fx.LightRange > 0f)
+            {
+                if (li == null) li = t.gameObject.AddComponent<Light>();
+                li.type = LightType.Point;
+                li.range = fx.LightRange;
+                li.intensity = fx.LightPower;
+                li.color = fx.LightCol;
+                li.shadows = LightShadows.None;
+                li.enabled = false;            // FxVisual turns it on with the fire
+            }
+            else if (li != null) UnityEngine.Object.DestroyImmediate(li);
             var size = ps.sizeOverLifetime;
             size.enabled = fx.Grow != 1f;
             size.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, fx.Grow < 1f ? 1f : 0.5f, 1f, fx.Grow));
