@@ -253,6 +253,10 @@ def main():
             referenced.add(p["mold"])
     mod_names = {n for n in props_by if n and n.startswith("fe")}
     models_dir = PUB / "models"
+    try:  # GLBs live in S3 (tools/assets.py): the lock lists them even when they were not pulled
+        locked = json.loads((fe.REPO / "assets.lock.json").read_text(encoding="utf-8"))["files"]
+    except (OSError, ValueError, KeyError):
+        locked = {}
     (PUB / "icons").mkdir(parents=True, exist_ok=True)
     out_items = {}
     for n in sorted(mod_names | referenced):
@@ -264,7 +268,8 @@ def main():
         model = None
         if is_block and is_mod:
             m = re.search(r"\?(\w+)Prefab", p.get("Model", ""))
-            if m and (models_dir / f"{m.group(1)}.glb").exists():
+            if m and ((models_dir / f"{m.group(1)}.glb").exists()
+                      or f"site/public/models/{m.group(1)}.glb" in locked):
                 model = m.group(1)
         icon = None
         if is_mod:

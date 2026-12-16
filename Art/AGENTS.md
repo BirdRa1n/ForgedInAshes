@@ -4,6 +4,10 @@ Read the [root AGENTS.md](../AGENTS.md) first.
 
 ## Layout
 
+The binaries in this folder (`*.png`, `*.blend`, `*.fbx`, `*.glb`, `*.wav`, ...) are **not in git**: they live in S3
+and are listed in `assets.lock.json`. Run `python tools/assets.py pull` first and `python tools/assets.py push` after
+changing art, then commit the lock ([docs/en/assets.md](../docs/en/assets.md)).
+
 - `Art/<block>/hd/<block>_HD.blend` — the textured model the game uses; `<block>_HD.fbx` is exported from it.
 - `Art/<block>/hd/<block>_src.blend` — geometry source; the texturing step regenerates `_HD.blend` from it.
 - `Art/feHD/`, `Art/feKinetic/`, `Art/feConveyor/` — model builders and icon renderers (Blender Python).

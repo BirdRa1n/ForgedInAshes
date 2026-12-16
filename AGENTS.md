@@ -43,10 +43,13 @@ from Blender models (`Art/`), and a tutorial website generated from the mod data
 | Localization | Every new key gets `english` and `brazilian` columns in `Mods/ForgedInAshes/Config/Localization.csv`. |
 | Saves | Per-world state goes through `ForgedInAshesMod.SaveFile(name)`. |
 | Game folder | Ask before changing anything in the game folder other than the mod link made by `tools/install.ps1`. |
+| Art binaries in S3 | Textures, `.blend`, FBX/GLB and sounds are not in git ([docs/en/assets.md](docs/en/assets.md)): `python tools/assets.py pull` before working on art, `push` after, and commit `assets.lock.json`. Never commit `credentials-s3-*.json`. |
 
 ## Commands
 
 ```powershell
+python tools\assets.py pull                           # download textures / models / sounds from S3 (fresh clone)
+python tools\assets.py push                           # upload changed art + update assets.lock.json (credentials)
 fe.bat estado                                         # what is out of date (read only)
 fe.bat mod                                            # validate + compile DLL + link into the game (game closed!)
 fe.bat tudo                                           # models -> icons -> mod

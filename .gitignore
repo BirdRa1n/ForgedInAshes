@@ -63,3 +63,25 @@ Mods/ForgedInAshes/Resources/*.manifest
 # sound clips copied from Art/feSounds by FeBuild.SyncSounds
 Art/UnityProject/Assets/Sounds/
 Art/UnityProject/Assets/Sounds.meta
+
+# Binary art assets live in S3, not in git (2026-12-16): textures, Blender files, models and sounds.
+# git keeps assets.lock.json (sha256 of each file); `python tools/assets.py pull` downloads them. See docs/en/assets.md.
+# The patterns mirror "include" in tools/assets.json.
+Art/**/*.png
+Art/**/*.jpg
+Art/**/*.jpeg
+Art/**/*.tga
+Art/**/*.exr
+Art/**/*.tif
+Art/**/*.blend
+Art/**/*.fbx
+Art/**/*.obj
+Art/**/*.glb
+Art/**/*.wav
+Art/**/*.ogg
+site/public/models/*.glb
+# temporary files written by tools/assets.py pull
+**/.assets-*
+
+# S3 credentials (tools/assets.py push): NEVER commit
+credentials-s3-*.json

@@ -20,6 +20,8 @@
   5. site     Site de tutoriais (site/): exporta em GLB os modelos HD mais novos que o GLB do site
               (tools/blender_export_glb.py), regenera site/public/data/mod.json e os ícones (tools/gen_site.py) e
               compila o site (npm run build em site/; a Vercel faz o mesmo no deploy).
+  6. assets   Texturas, modelos e sons ficam no S3, não no git (tools/assets.py, docs/pt-BR/assets.md):
+              baixa o que falta (pull). -Enviar sobe o que mudou e atualiza assets.lock.json (precisa das credenciais).
   0. estado   Só mostra o que está desatualizado (não muda nada).
 
   Sem parâmetros abre um menu. -Modelos limita aos nomes dados; -Forcar refaz mesmo sem mudança;
@@ -33,11 +35,12 @@
   powershell -ExecutionPolicy Bypass -File tools\fe.ps1 mod -Copiar
 #>
 param(
-    [Parameter(Position = 0)][ValidateSet('', 'estado', 'modelos', 'icones', 'mod', 'tudo', 'site')][string]$Acao = '',
+    [Parameter(Position = 0)][ValidateSet('', 'estado', 'modelos', 'icones', 'mod', 'tudo', 'site', 'assets')][string]$Acao = '',
     [string[]]$Modelos = @(),
     [switch]$Forcar,
     [switch]$Copiar,
-    [switch]$Simular
+    [switch]$Simular,
+    [switch]$Enviar
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
@@ -272,6 +275,11 @@ function Fazer-Site {
         $code = Rodar $Blender (@('-b', '--factory-startup', '--python', (Q (Join-Path $PSScriptRoot 'blender_export_glb.py')), '--', (Q $glbDir)) + $lista) $log
         if ($code -ne 0) { Aviso "GLB: FALHOU (log: $log)"; return @('site glb') }
         Ok ("{0} modelo(s) GLB" -f $lista.Count)
+        if (Test-Path (Join-Path $repo 'credentials-s3-ForgedInAshes.json')) {
+            & $Python (Join-Path $PSScriptRoot 'assets.py') push --only 'site/public/models/*.glb' | Select-Object -Last 3 | Out-Host
+            if ($LASTEXITCODE -ne 0) { Aviso 'GLB: envio ao S3 FALHOU (python tools\assets.py site)' }
+            else { Ok 'GLB publicados no S3 (commite o assets.lock.json)' }
+        } else { Aviso 'GLB não enviados ao S3 (sem credentials-s3-ForgedInAshes.json): o site publicado não os verá' }
     }
     if ($Simular) { Info '(simulação) python tools\gen_site.py'; Info '(simulação) npm run build (site)'; return @() }
     $out = & $Python (Join-Path $PSScriptRoot 'gen_site.py') 2>&1
@@ -288,6 +296,16 @@ function Fazer-Site {
     return @()
 }
 
+# ------------------------------------------------------------------ 6. assets (S3)
+function Fazer-Assets {
+    Titulo '6. Assets no S3 (texturas, modelos, sons)'
+    $py = Join-Path $PSScriptRoot 'assets.py'
+    if ($Simular) { & $Python $py status | Out-Host; if ($Enviar) { & $Python $py push --dry-run | Out-Host }; return @() }
+    if ($Enviar) { & $Python $py push | Out-Host } else { & $Python $py pull | Out-Host }
+    if ($LASTEXITCODE -ne 0) { Aviso 'assets.py FALHOU'; return @('assets') }
+    return @()
+}
+
 # ------------------------------------------------------------------ menu
 if ($Acao -eq '') {
     Write-Host ''
@@ -297,9 +315,10 @@ if ($Acao -eq '') {
     Write-Host '  3  Mod: validar, compilar a DLL e instalar no jogo'
     Write-Host '  4  Tudo (1 + 2 + 3)'
     Write-Host '  5  Site de tutoriais (GLB + dados + build)'
+    Write-Host '  6  Baixar texturas/modelos/sons do S3'
     Write-Host '  0  Só ver o que está desatualizado'
     $r = Read-Host 'Escolha'
-    $Acao = @{ '1' = 'modelos'; '2' = 'icones'; '3' = 'mod'; '4' = 'tudo'; '5' = 'site'; '0' = 'estado' }[$r]
+    $Acao = @{ '1' = 'modelos'; '2' = 'icones'; '3' = 'mod'; '4' = 'tudo'; '5' = 'site'; '6' = 'assets'; '0' = 'estado' }[$r]
     if (-not $Acao) { Write-Host 'Opção inválida'; exit 1 }
 }
 
@@ -312,6 +331,7 @@ switch ($Acao) {
     'mod' { $falhou += Fazer-Mod }
     'tudo' { $falhou += Fazer-Modelos; $falhou += Fazer-Icones; $falhou += Fazer-Mod }
     'site' { $falhou += Fazer-Site }
+    'assets' { $falhou += Fazer-Assets }
 }
 Write-Host ''
 $t = [int]((Get-Date) - $inicio).TotalSeconds

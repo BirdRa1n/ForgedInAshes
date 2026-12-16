@@ -1,0 +1,46 @@
+{
+ "block": "feCogwheel",
+ "triangles": 57364,
+ "parts": {
+  "feCogwheel_Base": {
+   "tris": 13376,
+   "materials": [
+    "feHD2_PaintGreen",
+    "feHD2_Bronze",
+    "feHD2_BlackOxide",
+    "feHD2_Brass"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_Cog": {
+   "tris": 43988,
+   "materials": [
+    "feHD2_CastIron",
+    "feHD2_PaintOxide",
+    "feHD2_SteelBlued",
+    "feHD2_BlackOxide",
+    "feHD2_SteelMachined"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_feHD2.py"
+}

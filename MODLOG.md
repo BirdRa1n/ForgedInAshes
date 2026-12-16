@@ -1649,3 +1649,43 @@ velocidade mais combustível o trem irá consumir."
   aceleração continua 0,8 m/s² (0→200 km/h em ~70 s) e frenagem 1,2 m/s² (o piloto automático começa a frear
   ~1,3 km antes da estação a 200 km/h); curvas de raio 4,5 m a 200 km/h ficam irreais; som do rolamento satura em
   tom acima de ~150 km/h.
+
+## 2026-12-16 — Arte no S3 (fora do git) e proposta HQ dos 5 blocos básicos de torque
+
+Pedido: tirar do repositório imagens, modelos 3D e texturas e colocá-los no S3 (`https://s3.birdra1n.com`, bucket
+`forgedinashes`), documentar como baixar, preparar o site; mapear fontes de texturas grátis; propor e modelar 5
+itens iniciais realistas, com mecânica funcional, no padrão do 7 Days to Die.
+
+- **S3**: `tools/assets.py` (+ `tools/assets.json`) — `status`, `pull` (sem credenciais, HTTPS público, confere
+  SHA-256, restaura a data de modificação para o `fe.bat modelos` não refazer nada por engano), `push` (boto3,
+  credenciais do `credentials-s3-ForgedInAshes.json`, ignorado pelo git; o `url` dele é `127.0.0.1:9000`, que daqui
+  não responde, então cai na URL pública), `site`, `verify`. Blobs endereçados pelo conteúdo
+  (`blobs/sha256/ab/<sha>`); o git guarda só `assets.lock.json`. Enviados 1.497 blobs / 1,6 GB (1.631 arquivos:
+  `Art/**` png/blend/fbx/wav + 110 GLB do site) em 69 s; `verify` 0 problema; teste de ida e volta de um PNG
+  idêntico byte a byte. Os 1.631 arquivos saíram do índice (`git rm --cached`, continuam no disco) e os padrões
+  foram para o `.gitignore`. Continuam no git: ícones do mod (`UIAtlases`, o jogo precisa), ícones do site (build
+  da Vercel), `docs/assets`, `.meta`/`.mat` do Unity. O histórico antigo do git (3,3 GB) **não** foi reescrito.
+- **Site**: `Model3D.jsx` carrega `https://s3.birdra1n.com/forgedinashes/site/models/<m>.glb` (`VITE_MODELS_URL`
+  troca a base). `gen_site.py` considera modelo também o GLB listado no lock (testado sem a pasta `models`: 110
+  modelos). `fe.bat site` publica os GLB no S3 depois de exportar; `fe.bat assets [-Enviar]`. Verificado no
+  navegador: a Turbina a Vapor da home carrega do S3 (HTTP 200, CORS ok via Cloudflare); `npm run build` ok.
+- **Docs**: `docs/{en,pt-BR,es}/assets.md` (índice e navegação), `AGENTS.md` (regra + comandos), `Art/AGENTS.md`,
+  `site/AGENTS.md`.
+- **Arte HQ**: `PLANO_ARTE_HQ.md` (padrão visual, fontes CC0 — ambientCG, Poly Haven, cgbookcase, ShareTextures,
+  3DTextures.me, TextureCan, Texture Ninja; Megascans/Fab só assado, nunca cru no bucket público — e a proposta).
+  `Art/feHD2/build_feHD2.py` gera por script, com materiais procedurais (tinta lascada, ferrugem nas frestas e
+  escorrida, poeira em cima, aço usinado, ferro fundido, latão, madeira): Eixo (acoplamentos de flange, mancal
+  bipartido em pedestal), Engrenagem (evolvente 25 dentes, 6 raios elípticos), Caixa de Transmissão (gaiola aberta
+  com cubo de 6 engrenagens cônicas a 45°), Embreagem (monodisco, platô com 9 molas, disco com amortecedores,
+  garfo, alavanca com quadrante), Manivela de Torque (volante, catraca + lingueta, punho de madeira). Contratos
+  mantidos (`FeSpin_*`, `FeSpinIn/Out_*`, `FeLever_Clutch`, `feCrank_Rotor`, eixo Y a 0,5 m, flange r 0,105).
+  Saída em `Art/<bloco>/hd2/` e `Art/feHD2/lineup.png` (no S3). Fonte high-poly: 26 mil (Eixo) a 160 mil
+  (Caixa de Transmissão) triângulos com chanfros. Os modelos do jogo (`hd/`) **não** foram trocados.
+- Validadores: 780/0, 243/0, 23/23, cobertura ok. **Não verificado no jogo** (os modelos novos ainda não foram
+  assados nem exportados). O `gen_site.py` mostrou desvio antigo no `mod.json` (blocos D14 apontando para GLB que
+  não existem): não commitado aqui.
+- **Segurança**: a política do bucket dava `PutObject`/`DeleteObject`/`ListBucket` para `*` (qualquer pessoa podia
+  apagar ou trocar arquivos). Com o aval do mantenedor ("Sim, só leitura"), a política pública ficou só com
+  `s3:GetObject` em `forgedinashes/*`. Testado: anônimo GET 200; PUT, DELETE e LIST 403; com as credenciais PUT,
+  LIST e DELETE ok; `verify` 1.520 blobs, 0 problema. Como listar agora exige credencial, o `push --dry-run`
+  passou a usar as credenciais para saber o que o bucket já tem.

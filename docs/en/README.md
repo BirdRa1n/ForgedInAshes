@@ -23,6 +23,7 @@ Welcome! This is the home of the ForgedInAshes documentation. Pick the guide tha
 | | Guide | Read it when… |
 |---|---|---|
 | 🛠️ | **[Development](development.md)** | you want to build the mod from source, change code, XML, models or the website |
+| 🗄️ | **[Art assets (S3)](assets.md)** | you need the textures, Blender files, models or sounds (they are not in git) |
 | 🤝 | **[Contributing](../../CONTRIBUTING.md)** | you want to open an issue or a pull request |
 
 ## Conventions used in these docs

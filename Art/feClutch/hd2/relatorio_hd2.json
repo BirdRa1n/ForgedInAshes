@@ -1,0 +1,92 @@
+{
+ "block": "feClutch",
+ "triangles": 119150,
+ "parts": {
+  "feClutch_Base": {
+   "tris": 20720,
+   "materials": [
+    "feHD2_PaintOxide",
+    "feHD2_Bronze",
+    "feHD2_Brass",
+    "feHD2_BlackOxide",
+    "feHD2_SteelBlued",
+    "feHD2_PaintGrey",
+    "feHD2_SteelMachined",
+    "feHD2_MarkGreen",
+    "feHD2_MarkRed",
+    "feHD2_BrassEtched"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeLever_Clutch": {
+   "tris": 1044,
+   "materials": [
+    "feHD2_SteelBlued",
+    "feHD2_Hazard",
+    "feHD2_WoodGrip",
+    "feHD2_BlackOxide"
+   ],
+   "pivot": [
+    0.345,
+    -0.112,
+    0.7
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpinIn_Clutch": {
+   "tris": 61170,
+   "materials": [
+    "feHD2_SteelMachined",
+    "feHD2_SteelBlued",
+    "feHD2_BlackOxide",
+    "feHD2_CastIron",
+    "feHD2_SpringSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpinOut_Clutch": {
+   "tris": 36216,
+   "materials": [
+    "feHD2_SteelMachined",
+    "feHD2_SteelBlued",
+    "feHD2_BlackOxide",
+    "feHD2_FrictionLining",
+    "feHD2_Brass",
+    "feHD2_SpringSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_feHD2.py"
+}

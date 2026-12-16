@@ -24,6 +24,7 @@ que quieres hacer.
 | | Guía | Léela cuando… |
 |---|---|---|
 | 🛠️ | **[Desarrollo](development.md)** | quieras compilar desde el código fuente o cambiar código, XML, modelos o el sitio |
+| 🗄️ | **[Archivos de arte (S3)](assets.md)** | necesites las texturas, los archivos de Blender, los modelos o los sonidos (no están en git) |
 | 🤝 | **[Cómo contribuir](../../CONTRIBUTING.md)** | quieras abrir un issue o un pull request (en inglés) |
 
 ## Convenciones de esta documentación

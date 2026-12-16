@@ -1,0 +1,130 @@
+{
+ "block": "feGearbox",
+ "triangles": 159512,
+ "parts": {
+  "feGearbox_Base": {
+   "tris": 33920,
+   "materials": [
+    "feHD2_PaintGreen",
+    "feHD2_Bronze",
+    "feHD2_BlackOxide",
+    "feHD2_Brass",
+    "feHD2_SteelBlued",
+    "feHD2_BrassEtched"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_Gearbox1": {
+   "tris": 20972,
+   "materials": [
+    "feHD2_SteelMachined",
+    "feHD2_BlackOxide"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_Gearbox2": {
+   "tris": 20892,
+   "materials": [
+    "feHD2_SteelMachined",
+    "feHD2_BlackOxide"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  "FeSpin_Gearbox3": {
+   "tris": 20972,
+   "materials": [
+    "feHD2_SteelMachined",
+    "feHD2_BlackOxide"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  "FeSpin_Gearbox4": {
+   "tris": 20892,
+   "materials": [
+    "feHD2_SteelMachined",
+    "feHD2_BlackOxide"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  "FeSpin_Gearbox5": {
+   "tris": 20972,
+   "materials": [
+    "feHD2_SteelMachined",
+    "feHD2_BlackOxide"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_Gearbox6": {
+   "tris": 20892,
+   "materials": [
+    "feHD2_SteelMachined",
+    "feHD2_BlackOxide"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    -90.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_feHD2.py"
+}

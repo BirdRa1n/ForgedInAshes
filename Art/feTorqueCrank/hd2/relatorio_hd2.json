@@ -1,0 +1,52 @@
+{
+ "block": "feTorqueCrank",
+ "triangles": 48720,
+ "parts": {
+  "feTorqueCrank_Base": {
+   "tris": 21012,
+   "materials": [
+    "feHD2_PaintGrey",
+    "feHD2_Hazard",
+    "feHD2_BlackOxide",
+    "feHD2_Bronze",
+    "feHD2_Brass",
+    "feHD2_SteelMachined",
+    "feHD2_SteelBlued",
+    "feHD2_SpringSteel",
+    "feHD2_BrassEtched"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "feCrank_Rotor": {
+   "tris": 27708,
+   "materials": [
+    "feHD2_SteelMachined",
+    "feHD2_SteelBlued",
+    "feHD2_BlackOxide",
+    "feHD2_CastIron",
+    "feHD2_WoodGrip",
+    "feHD2_Brass"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_feHD2.py"
+}

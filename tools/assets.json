@@ -1,0 +1,37 @@
+{
+  "_comment": "Binary assets kept in S3 instead of git. See docs/en/assets.md. Read by tools/assets.py.",
+  "public_url": "https://s3.birdra1n.com",
+  "bucket": "forgedinashes",
+  "blob_prefix": "blobs/sha256",
+  "site_models_prefix": "site/models",
+  "credentials_file": "credentials-s3-ForgedInAshes.json",
+  "lock_file": "assets.lock.json",
+  "include": [
+    "Art/**/*.png",
+    "Art/**/*.jpg",
+    "Art/**/*.jpeg",
+    "Art/**/*.tga",
+    "Art/**/*.exr",
+    "Art/**/*.tif",
+    "Art/**/*.blend",
+    "Art/**/*.fbx",
+    "Art/**/*.obj",
+    "Art/**/*.glb",
+    "Art/**/*.wav",
+    "Art/**/*.ogg",
+    "site/public/models/*.glb"
+  ],
+  "exclude": [
+    "Art/UnityProject/Library/**",
+    "Art/UnityProject/Temp/**",
+    "Art/UnityProject/Logs/**",
+    "Art/UnityProject/Build/**",
+    "Art/UnityProject/UserSettings/**",
+    "Art/UnityProject/Assets/Models/**",
+    "Art/UnityProject/Assets/Prefabs/**",
+    "Art/UnityProject/Assets/Sounds/**",
+    "Art/_textures/**",
+    "**/Untitled*.blend",
+    "**/*.blend1"
+  ]
+}

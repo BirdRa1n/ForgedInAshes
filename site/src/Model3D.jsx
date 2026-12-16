@@ -4,8 +4,12 @@ import { Suspense, useEffect } from "react";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls, useGLTF, Bounds, ContactShadows, Environment, Lightformer } from "@react-three/drei";
 
+// GLB files are not in git: they are published to S3 by `python tools/assets.py site` (fe.bat site does it).
+// VITE_MODELS_URL overrides the base, e.g. "/models" to test GLBs exported locally into site/public/models.
+const MODELS_URL = (import.meta.env.VITE_MODELS_URL || "https://s3.birdra1n.com/forgedinashes/site/models").replace(/\/$/, "");
+
 function Model({ name }) {
-  const { scene } = useGLTF(`/models/${name}.glb`);
+  const { scene } = useGLTF(`${MODELS_URL}/${name}.glb`);
   useEffect(() => {
     scene.traverse((o) => {
       if (o.isMesh) {

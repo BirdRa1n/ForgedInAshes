@@ -56,7 +56,7 @@ ForgedInAshes/
 │  └─ UIAtlases/ItemIconAtlas/  Iconos de inventario
 ├─ src/ForgedInAshes/           Código C# de ForgedInAshes.dll
 ├─ tools/                       Compilación, instalación, validadores, generadores
-├─ Art/                         Archivos de Blender (por bloque) y Art/UnityProject
+├─ Art/                         Archivos de Blender (por bloque) y Art/UnityProject — binarios en S3, ver assets.md
 ├─ site/                        Sitio de tutoriales (Vite + React + three.js)
 └─ docs/                        Documentación (en · pt-BR · es) y su arte
 ```
@@ -169,4 +169,4 @@ Publícalo en Vercel con la raíz del proyecto en `site` (compilación `npm run 
 
 ---
 
-[← Solución de problemas](troubleshooting.md) · [Cómo contribuir →](../../CONTRIBUTING.md)
+[← Solución de problemas](troubleshooting.md) · [Archivos de arte (S3) →](assets.md)

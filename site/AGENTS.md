@@ -13,8 +13,9 @@ set to `site` (`vercel.json`: build `npm run build`, output `dist`, SPA rewrite)
   item. Fix tutorial logic there, once, for every page.
 - Only the concept guides in `src/guides.js` are hand-written (Portuguese UI). `[[id]]` renders an item chip,
   `[[id|n]]` a chip with a quantity. Every referenced id must exist in the data.
-- 3D models are GLB files in `public/models` (from `tools/blender_export_glb.py`), loaded lazily by
-  `src/Model3D.jsx`. Avoid drei `<Html>` inside the canvas (it broke route changes with `removeChild` errors).
+- 3D models are GLB files exported to `public/models` (from `tools/blender_export_glb.py`), **not versioned**: they
+  are published to `https://s3.birdra1n.com/forgedinashes/site/models/` by `python tools/assets.py site` and loaded
+  from there, lazily, by `src/Model3D.jsx` (`VITE_MODELS_URL=/models` in `.env.local` to test local exports). Avoid drei `<Html>` inside the canvas (it broke route changes with `removeChild` errors).
 
 ## Commands
 

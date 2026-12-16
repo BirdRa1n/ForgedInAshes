@@ -1,0 +1,47 @@
+{
+ "block": "feShaft",
+ "triangles": 26392,
+ "parts": {
+  "feShaft_Base": {
+   "type": "EMPTY"
+  },
+  "feShaft_Bearing": {
+   "tris": 6688,
+   "materials": [
+    "feHD2_PaintGreen",
+    "feHD2_Bronze",
+    "feHD2_BlackOxide",
+    "feHD2_Brass"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_Shaft": {
+   "tris": 19704,
+   "materials": [
+    "feHD2_SteelMachined",
+    "feHD2_SteelBlued",
+    "feHD2_BlackOxide"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_feHD2.py"
+}
