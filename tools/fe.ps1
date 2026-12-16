@@ -54,9 +54,11 @@ $Blender = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
 $Unity = 'E:\UnityEditors\2022.3.62f2\Editor\Unity.exe'
 $Texturizar = 'F:\IA\fe_blender\texturizar_pbr.py'   # o que F:\IA\texturizar.bat roda
 $IaConfigs = 'F:\IA\fe_blender\configs'
-$Python = 'python'
+$Python = 'python'   # 'python' = the first python.exe that has lxml (Achar-Python); or put a full path here
 # modelo -> nome do ícone quando são diferentes (Art/feHD/render_icons_hd.py BLOCKS)
-$IconeDe = @{ 'feM_Foundry' = 'feFoundry'; 'feM_Lathe' = 'feLathe'; 'feM_Ammo' = 'feAmmoPress' }
+$IconeDe = @{ 'feM_Foundry' = 'feFoundry'; 'feM_Lathe' = 'feLathe'; 'feM_Ammo' = 'feAmmoPress'
+    'feTrainLocoCar' = 'feTrainLoco'; 'feWagonCargoCar' = 'feWagonCargo'; 'feWagonTankCar' = 'feWagonTank'
+    'feWagonPassengerCar' = 'feWagonPassenger' }
 $Folga = [TimeSpan]::FromSeconds(5)   # o texturizador salva o .blend segundos antes do FBX
 
 function Titulo([string]$t) { Write-Host ''; Write-Host "== $t" -ForegroundColor Cyan }
@@ -88,6 +90,35 @@ function Rodar([string]$exe, [string[]]$argumentos, [string]$log) {
 }
 
 function Q([string]$s) { return '"' + $s + '"' }
+
+# Python that has lxml (the validators need it). 'python' from PATH may be a newer install without it, so try every
+# python.exe on PATH and every one the py launcher knows, and keep the first that imports lxml.
+function Achar-Python {
+    $ErrorActionPreference = 'Continue'
+    $vistos = @()
+    $cands = @(Get-Command python -All -CommandType Application -ErrorAction SilentlyContinue | ForEach-Object { $_.Source })
+    if (Get-Command py -ErrorAction SilentlyContinue) {
+        $cands += @(& py -0p 2>$null | ForEach-Object { ($_ -replace '^\s*-V:\S+\s+(\*\s+)?', '').Trim() } |
+            Where-Object { $_ -like '*.exe' })
+    }
+    foreach ($c in $cands) {
+        if ($c -like '*\WindowsApps\*' -or $vistos -contains $c) { continue }   # skip the Microsoft Store stub
+        $vistos += $c
+        & $c -c 'import lxml' 2>$null | Out-Null
+        if ($LASTEXITCODE -eq 0) { return $c }
+    }
+    Aviso ('Nenhum Python com lxml (os validadores vão falhar). Instale com: python -m pip install lxml. Testados: ' +
+        ($vistos -join ', '))
+    return 'python'
+}
+if ($Python -eq 'python') { $Python = Achar-Python }
+
+# Run a Python script and return its output as text. Windows PowerShell turns each stderr line into an error record,
+# and with $ErrorActionPreference = 'Stop' the first one ("Traceback ...") aborts the whole tool and hides the message.
+function Rodar-Py {
+    $ErrorActionPreference = 'Continue'
+    return @(& $Python @args 2>&1 | ForEach-Object { "$_" })
+}
 
 function Jogo-Aberto { return [bool](Get-Process 7DaysToDie -ErrorAction SilentlyContinue) }
 
@@ -238,9 +269,10 @@ function Fazer-Icones {
 function Fazer-Mod {
     Titulo '3. Mod: validar, compilar, instalar'
     $falhas = @()
+    Info "Python: $Python"
     foreach ($v in 'check_xpath.py', 'check_processes.py', 'check_phase3.py', 'check_coverage.py') {
         if ($Simular) { Info "(simulação) python tools\$v"; continue }
-        $out = & $Python (Join-Path $PSScriptRoot $v) 2>&1
+        $out = Rodar-Py (Join-Path $PSScriptRoot $v)
         if ($LASTEXITCODE -ne 0) { Aviso "$($v): PROBLEMAS"; $out | Select-Object -Last 8 | ForEach-Object { Aviso ('  ' + $_) }; $falhas += $v }
         else { Ok ("$($v): " + ($out | Select-Object -Last 1)) }
     }
@@ -282,7 +314,7 @@ function Fazer-Site {
         } else { Aviso 'GLB não enviados ao S3 (sem credentials-s3-ForgedInAshes.json): o site publicado não os verá' }
     }
     if ($Simular) { Info '(simulação) python tools\gen_site.py'; Info '(simulação) npm run build (site)'; return @() }
-    $out = & $Python (Join-Path $PSScriptRoot 'gen_site.py') 2>&1
+    $out = Rodar-Py (Join-Path $PSScriptRoot 'gen_site.py')
     if ($LASTEXITCODE -ne 0) { Aviso 'gen_site.py FALHOU'; $out | Select-Object -Last 8 | ForEach-Object { Aviso ('  ' + $_) }; return @('site dados') }
     Ok ('dados: ' + ($out | Select-Object -Last 1))
     Push-Location $site

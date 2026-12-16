@@ -1828,3 +1828,19 @@ públicas de alta qualidade, sem nada flutuando e com movimento realista; docume
   `assets.py push`; `fe.bat modelos`, `icones` e `site` com `-Modelos feSteamEngine`. O bundle, o ícone e o GLB do site
   ainda são os do visual anterior.
 - **Não verificado no jogo.**
+
+## 2026-12-16 — fe.bat: validadores quebravam com "python.exe : Traceback" e ícones do trem re-renderizados sempre
+
+Pedido: `fe.bat` → 4 (tudo) parou no passo 3 com só `python.exe : Traceback (most recent call last):`.
+
+- **Causa:** o `python` achado no PATH era um Python 3.15 sem `lxml` (`ModuleNotFoundError` em `check_xpath.py`). O
+  Windows PowerShell 5.1 com `$ErrorActionPreference = 'Stop'` transforma a primeira linha de stderr de `2>&1` num erro
+  fatal, então a ferramenta abortava e escondia a mensagem.
+- **`tools/fe.ps1`:** `Achar-Python` escolhe o primeiro `python.exe` (PATH e `py -0p`, sem o atalho da Microsoft
+  Store) que importa `lxml`; `Rodar-Py` roda validadores e `gen_site.py` com stderr como texto, mostrando o erro real.
+  O passo 3 mostra qual Python usou.
+- **Ícones:** `$IconeDe` ganhou `feTrainLocoCar`→`feTrainLoco` e os 3 vagões (o `render_icons_hd.py` já fazia esse
+  mapa); antes o passo 2 procurava `feTrainLocoCar.png`, que não existe, e re-renderizava os 4 a cada execução.
+- **Verificado:** com o 3.15 na frente do PATH, escolheu o 3.12 e os 4 validadores passaram (780/0, 243/0, 23/23,
+  cobertura 0); forçando o 3.15 aparece `No module named 'lxml'` sem abortar; `fe.bat estado` mostra "Ícones: em dia".
+  O `fe.bat mod` completo (compilar e instalar) não foi rodado aqui.
