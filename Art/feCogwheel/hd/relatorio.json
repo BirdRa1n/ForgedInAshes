@@ -1,16 +1,41 @@
 {
- "nome": "feCogwheel",
- "config": "F:\\IA\\fe_blender\\configs\\feCogwheel.json",
- "triangulos_antes": 4012,
- "triangulos_depois": 1452,
- "atlas": 1024,
- "arquivos": [
-  "feCogwheel_Albedo.png",
-  "feCogwheel_Normal.png",
-  "feCogwheel_MetallicSmoothness.png",
-  "feCogwheel_Roughness.png",
-  "feCogwheel_HD.fbx",
-  "feCogwheel_HD.blend"
- ],
- "segundos": 24.5
+ "block": "feCogwheel",
+ "source": "Art/feHD2/build_feHD2.py + bake_feHD2.py",
+ "triangles": 10060,
+ "atlas": 4096,
+ "bake_samples": 48,
+ "parts": {
+  "feCogwheel_Base": {
+   "tris": 2336,
+   "materials": [
+    "feCogwheel_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_Cog": {
+   "tris": 7724,
+   "materials": [
+    "feCogwheel_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
 }

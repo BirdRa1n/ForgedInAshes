@@ -1,0 +1,279 @@
+"""Bakes the feHD2 proposal into the game models: Art/<block>/hd/<block>_HD.blend + _HD.fbx + PBR atlas.
+
+For every block, build_feHD2.py is run twice in the same scene:
+- high: full segments, bevel modifiers, procedural materials (what the previews show);
+- game: half the segments on round parts, fewer points on the gear flanks, no bevels (5-30k triangles).
+The game meshes get one shared UV atlas and every map is baked from the high mesh onto them (selected to active):
+Albedo (diffuse colour), Roughness, Metal (metallic routed through an emission shader) and a tangent-space Normal
+(the bevels and the material bumps). Ambient occlusion inside the materials is switched to "only local", so a part
+never bakes the shadow of another part that moves relative to it (shafts turn inside bearings).
+
+Outputs, as tools/fe.ps1 and Art/UnityProject/Assets/Editor/FeBuild.cs expect them:
+    <block>_HD.blend, <block>_HD.fbx (one material "<block>_HD"),
+    <block>_Albedo.png, <block>_Normal.png, <block>_MetallicSmoothness.png (R = metallic, A = smoothness),
+    <block>_Metal.png, <block>_Roughness.png, preview_depois.png, relatorio.json
+
+    blender -b --factory-startup --python Art/feHD2/bake_feHD2.py -- [block ...] [--samples N] [--res N]
+"""
+import json
+import math
+import os
+import sys
+import time
+
+import bpy
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import build_feHD2 as B  # noqa: E402
+
+ARGV = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+BLOCKS = [a for a in ARGV if a in B.ALL] or B.ALL
+SAMPLES = int(ARGV[ARGV.index("--samples") + 1]) if "--samples" in ARGV else 48
+RES_ARG = int(ARGV[ARGV.index("--res") + 1]) if "--res" in ARGV else 0
+RES = {"feShaft": 2048}          # everything else 4096
+GAME_SEG = 0.5
+
+
+def hierarchy(root):
+    return [root] + list(root.children_recursive)
+
+
+def select_only(objs, active):
+    for o in bpy.context.view_layer.objects:
+        o.select_set(False)
+    for o in objs:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = active
+
+
+def unwrap(meshes):
+    """One UV atlas shared by all game meshes (same texel density everywhere)."""
+    select_only(meshes, meshes[0])
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.uv.smart_project(angle_limit=math.radians(55), island_margin=0.0, area_weight=0.0,
+                             correct_aspect=True, scale_to_bounds=False)
+    try:
+        bpy.ops.uv.pack_islands(rotate=True, margin=0.004, shape_method="CONVEX")
+    except TypeError:
+        bpy.ops.uv.pack_islands(rotate=True, margin=0.004)
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+
+def new_image(name, res, fill, non_color, float_buffer=False):
+    img = bpy.data.images.new(name, res, res, alpha=False, float_buffer=float_buffer)
+    img.colorspace_settings.name = "Non-Color" if non_color else "sRGB"
+    px = np.empty(res * res * 4, dtype=np.float32)
+    px.reshape(-1, 4)[:] = fill
+    img.pixels.foreach_set(px)
+    return img
+
+
+def principled(mat):
+    return next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+
+
+def output(mat):
+    return next(n for n in mat.node_tree.nodes if n.type == "OUTPUT_MATERIAL")
+
+
+def set_target(mats, img):
+    for m in mats:
+        nt = m.node_tree
+        n = nt.nodes.get("feBakeTarget") or nt.nodes.new("ShaderNodeTexImage")
+        n.name = "feBakeTarget"
+        n.image = img
+        nt.nodes.active = n
+
+
+def route(mats, socket, on):
+    """<socket of the Principled BSDF> -> Emission -> output (for an EMIT bake), and back. Used for the base colour
+    (the DIFFUSE colour pass is multiplied by 1 - metallic) and for metallic (no bake type of its own)."""
+    for m in mats:
+        nt = m.node_tree
+        bsdf, out = principled(m), output(m)
+        if on:
+            em = nt.nodes.new("ShaderNodeEmission")
+            em.name = "feBakeEmit"
+            src = bsdf.inputs[socket]
+            if src.is_linked:
+                nt.links.new(src.links[0].from_socket, em.inputs["Color"])
+            else:
+                v = src.default_value
+                em.inputs["Color"].default_value = tuple(v) if hasattr(v, "__len__") else (v, v, v, 1.0)
+            nt.links.new(em.outputs[0], out.inputs["Surface"])
+        else:
+            em = nt.nodes.get("feBakeEmit")
+            if em:
+                nt.nodes.remove(em)
+            nt.links.new(bsdf.outputs[0], out.inputs["Surface"])
+
+
+def bake_pass(pairs, kind, **kw):
+    sc = bpy.context.scene
+    t0 = time.time()
+    for lo, hi in pairs:
+        select_only([lo, hi], lo)
+        bpy.ops.object.bake(type=kind, use_selected_to_active=True, cage_extrusion=0.008, max_ray_distance=0.04,
+                            margin=12, margin_type="EXTEND", use_clear=False, target="IMAGE_TEXTURES", **kw)
+    print("[bake] %s %.0fs" % (kind, time.time() - t0), flush=True)
+
+
+def pixels(img):
+    a = np.empty(img.size[0] * img.size[1] * 4, dtype=np.float32)
+    img.pixels.foreach_get(a)
+    return a.reshape(-1, 4)
+
+
+def save_png(img, path):
+    """Raw buffer to PNG (no view transform): sRGB bytes for the albedo, data for the other maps."""
+    img.filepath_raw = path
+    img.file_format = "PNG"
+    img.save()
+
+
+def gray_image(name, values, res):
+    img = bpy.data.images.new(name, res, res, alpha=False)
+    img.colorspace_settings.name = "Non-Color"
+    px = np.ones((res * res, 4), dtype=np.float32)
+    px[:, 0] = px[:, 1] = px[:, 2] = values
+    img.pixels.foreach_set(px.ravel())
+    return img
+
+
+def game_material(blk, hd, mesh_objs):
+    """The single material FeBuild swaps for the atlas: '<block>_HD' (also used by the icon and GLB exporters)."""
+    mat = bpy.data.materials.new(blk + "_HD")
+    mat.use_nodes = True
+    nt = mat.node_tree
+    bsdf, out = principled(mat), output(mat)
+
+    def tex(name, non_color):
+        n = nt.nodes.new("ShaderNodeTexImage")
+        img = bpy.data.images.load(os.path.join(hd, "%s_%s.png" % (blk, name)), check_existing=False)
+        img.colorspace_settings.name = "Non-Color" if non_color else "sRGB"
+        n.image = img
+        return n
+
+    alb, ms, nrm = tex("Albedo", False), tex("MetallicSmoothness", True), tex("Normal", True)
+    nt.links.new(alb.outputs["Color"], bsdf.inputs["Base Color"])
+    sep = nt.nodes.new("ShaderNodeSeparateColor")
+    nt.links.new(ms.outputs["Color"], sep.inputs[0])
+    nt.links.new(sep.outputs[0], bsdf.inputs["Metallic"])
+    inv = nt.nodes.new("ShaderNodeMath")
+    inv.operation = "SUBTRACT"
+    inv.inputs[0].default_value = 1.0
+    nt.links.new(ms.outputs["Alpha"], inv.inputs[1])
+    nt.links.new(inv.outputs[0], bsdf.inputs["Roughness"])
+    nm = nt.nodes.new("ShaderNodeNormalMap")
+    nt.links.new(nrm.outputs["Color"], nm.inputs["Color"])
+    nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
+    for o in mesh_objs:
+        o.data.materials.clear()
+        o.data.materials.append(mat)
+        for p in o.data.polygons:
+            p.material_index = 0
+    return mat
+
+
+def export_fbx(path, objs):
+    select_only(objs, objs[0])
+    bpy.ops.export_scene.fbx(
+        filepath=path, use_selection=True, object_types={"MESH", "EMPTY"},
+        apply_unit_scale=True, apply_scale_options="FBX_SCALE_ALL",
+        axis_forward="-Z", axis_up="Y", bake_space_transform=True,
+        use_mesh_modifiers=True, mesh_smooth_type="FACE", use_tspace=True,
+        add_leaf_bones=False, bake_anim=False, path_mode="STRIP")
+
+
+def bake_block(blk):
+    t_start = time.time()
+    res = RES_ARG or RES.get(blk, 4096)
+    hd = os.path.join(B.REPO, "Art", blk, "hd")
+    os.makedirs(hd, exist_ok=True)
+    # 1. high mesh (renamed out of the way), 2. game mesh with the contract names
+    B.SEG, B.BEVEL = 1.0, True
+    sc = B.reset_scene()
+    hi_root = B.BUILDERS[blk]()
+    for o in hierarchy(hi_root):
+        o.name = o.name + "__hi"
+    B.SEG, B.BEVEL = GAME_SEG, False
+    lo_root = B.BUILDERS[blk]()
+    lo_all = hierarchy(lo_root)
+    lo_meshes = [o for o in lo_all if o.type == "MESH"]
+    pairs = [(o, bpy.data.objects[o.name + "__hi"]) for o in lo_meshes]
+    bpy.context.view_layer.update()
+    mats = list(B.MATS.values())
+    for m in mats:   # AO only from the part itself: moving parts must not carry another part's shadow
+        for n in m.node_tree.nodes:
+            if n.type == "AMBIENT_OCCLUSION":
+                n.only_local = True
+
+    unwrap(lo_meshes)
+    B.setup_render(sc)           # GPU device; the studio lights do not matter for these bake types
+    sc.cycles.samples = SAMPLES
+    sc.cycles.use_denoising = False
+
+    alb = new_image(blk + "_bakeAlbedo", res, (0.2, 0.2, 0.2, 1), False)
+    set_target(mats, alb)
+    route(mats, "Base Color", True)
+    bake_pass(pairs, "EMIT")
+    route(mats, "Base Color", False)
+    rough = new_image(blk + "_bakeRough", res, (0.6, 0.6, 0.6, 1), True)
+    set_target(mats, rough)
+    bake_pass(pairs, "ROUGHNESS")
+    metal = new_image(blk + "_bakeMetal", res, (0, 0, 0, 1), True)
+    set_target(mats, metal)
+    route(mats, "Metallic", True)
+    bake_pass(pairs, "EMIT")
+    route(mats, "Metallic", False)
+    nrm = new_image(blk + "_bakeNormal", res, (0.5, 0.5, 1.0, 1), True)
+    set_target(mats, nrm)
+    bake_pass(pairs, "NORMAL", normal_space="TANGENT")
+
+    # maps in the layout FeBuild expects
+    p = lambda n: os.path.join(hd, "%s_%s.png" % (blk, n))  # noqa: E731
+    save_png(alb, p("Albedo"))
+    save_png(nrm, p("Normal"))
+    m_px, r_px = pixels(metal)[:, 0].clip(0, 1), pixels(rough)[:, 0].clip(0, 1)
+    ms = bpy.data.images.new(blk + "_MS", res, res, alpha=True)
+    ms.colorspace_settings.name = "Non-Color"
+    px = np.empty((res * res, 4), dtype=np.float32)
+    px[:, 0] = px[:, 1] = px[:, 2] = m_px
+    px[:, 3] = 1.0 - r_px
+    ms.pixels.foreach_set(px.ravel())
+    save_png(ms, p("MetallicSmoothness"))
+    save_png(gray_image(blk + "_M", m_px, res), p("Metal"))
+    save_png(gray_image(blk + "_R", r_px, res), p("Roughness"))
+
+    # game model: drop the high mesh, one atlas material, save, export
+    for o in hierarchy(hi_root):
+        bpy.data.objects.remove(o, do_unlink=True)
+    game_material(blk, hd, lo_meshes)
+    total, parts = B.report(lo_root)
+    B.setup_render(sc)
+    sc.cycles.samples = 96
+    sc.cycles.use_denoising = True
+    B.shoot(sc, os.path.join(hd, "preview_depois.png"), (-1.25, -1.9, 1.05), [lo_root])
+    for o in list(bpy.data.objects):
+        if o.name.startswith("feHD2_"):
+            bpy.data.objects.remove(o)
+    for img in list(bpy.data.images):
+        if img.name.startswith(blk + "_bake") or img.name in (blk + "_MS", blk + "_M", blk + "_R"):
+            bpy.data.images.remove(img)
+    for img in bpy.data.images:          # the maps sit next to the .blend
+        if img.filepath:
+            img.filepath = "//" + os.path.basename(bpy.path.abspath(img.filepath))
+    bpy.data.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(hd, blk + "_HD.blend"), compress=True)
+    export_fbx(os.path.join(hd, blk + "_HD.fbx"), lo_all)
+    with open(os.path.join(hd, "relatorio.json"), "w", encoding="utf-8") as f:
+        json.dump({"block": blk, "source": "Art/feHD2/build_feHD2.py + bake_feHD2.py", "triangles": total,
+                   "atlas": res, "bake_samples": SAMPLES, "parts": parts}, f, indent=1)
+    print("[bake] %s: %d triangles, atlas %d, %.0fs" % (blk, total, res, time.time() - t_start), flush=True)
+
+
+for b in BLOCKS:
+    bake_block(b)

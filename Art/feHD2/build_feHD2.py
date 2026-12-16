@@ -35,6 +35,13 @@ AXZ = 0.5          # torque axis height
 SH_R = 0.055       # shaft radius
 FL_R = 0.105       # coupling flange radius (neighbours line up)
 I4 = Matrix.Identity(4)
+# game mesh (bake_feHD2.py): fewer segments on round parts (hexagons stay hexagons) and no bevel modifier
+SEG = 1.0
+BEVEL = True
+
+
+def sg(n, low=8):
+    return n if n <= 6 else max(low, int(round(n * SEG)))
 
 
 # =============================================================================================== matrices
@@ -60,6 +67,7 @@ def AX(axis):
 def bm_cyl(r, depth, segs=32, r2=None, M=I4):
     """Cylinder / cone along Z, centred on the origin."""
     bm = bmesh.new()
+    segs = sg(segs)
     bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=segs, radius1=r,
                           radius2=r if r2 is None else r2, depth=depth, matrix=M)
     return bm
@@ -103,6 +111,7 @@ def bm_lathe(profile, segs=48, M=I4, a0=0.0):
     """Revolve a (radius, z) profile around Z. Points with radius 0 become poles. A profile that starts and ends
     off the axis is a closed loop (ring, boss, rim): its last point joins the first, no caps."""
     bm = bmesh.new()
+    segs = sg(segs)
     rings = []
     for r, z in profile:
         if r < 1e-6:
@@ -153,6 +162,7 @@ def bm_ring_outline(outer, ri, z0, z1, M=I4):
 def bm_helix(r_coil, r_wire, turns, length, segs_turn=20, segs_wire=8, M=I4, ground_ends=True):
     """Coil spring along Z from 0 to length (closed and ground ends like a real compression spring)."""
     bm = bmesh.new()
+    segs_turn, segs_wire = sg(segs_turn), sg(segs_wire, 5)
     n = int(turns * segs_turn)
     rings = []
     for k in range(n + 1):
@@ -194,6 +204,7 @@ def polar(r, a):
 
 def gear_outline(N, rp, pa=20.0, flank=5, phase=0.0):
     """Involute spur gear outline: N teeth, pitch radius rp, pressure angle pa. Tooth k points at phase + 2pi k/N."""
+    flank = max(2, int(round(flank * SEG)))
     m = 2 * rp / N
     ra, rf, rb = rp + m, rp - 1.25 * m, rp * cos(radians(pa))
     inv = lambda a: tan(a) - a  # noqa: E731
@@ -277,7 +288,7 @@ class Part:
         ob.rotation_euler = [radians(a) for a in rot]
         if parent is not None:
             ob.parent = parent
-        if bevel > 0:
+        if bevel > 0 and BEVEL:
             b = ob.modifiers.new("Bevel", "BEVEL")
             b.width = bevel
             b.segments = 2
@@ -1174,4 +1185,5 @@ def lineup():
     shoot(sc, os.path.join(HERE, "lineup.png"), (-0.35, -2.0, 0.85), roots, lens=50, fill=0.92)
 
 
-main()
+if __name__ == "__main__":
+    main()

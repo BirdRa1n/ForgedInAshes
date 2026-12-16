@@ -74,6 +74,8 @@ Contratos mantidos: eixo de torque no Y do Blender a 0,5 m; flange de acoplament
 
 ## 4. Próximos passos (depois da aprovação visual)
 
+Feito em 2026-12-16 (itens 1, 2 e 4, sem o teste no jogo): `Art/feHD2/bake_feHD2.py` — ver o `MODLOG.md`.
+
 1. Malha de jogo: remover chanfros pequenos (viram normal map), decimar parafusos/molas, UV (Smart UV / atlas
    1 material por bloco como hoje).
 2. Bake 2K: albedo, normal, metálico+suavidade (`_MetallicSmoothness`, como o `FeBuild.cs` espera), AO.

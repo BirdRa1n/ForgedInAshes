@@ -1,0 +1,41 @@
+{
+ "block": "feTorqueCrank",
+ "source": "Art/feHD2/build_feHD2.py + bake_feHD2.py",
+ "triangles": 9168,
+ "atlas": 4096,
+ "bake_samples": 48,
+ "parts": {
+  "feTorqueCrank_Base": {
+   "tris": 3972,
+   "materials": [
+    "feTorqueCrank_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "feCrank_Rotor": {
+   "tris": 5196,
+   "materials": [
+    "feTorqueCrank_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

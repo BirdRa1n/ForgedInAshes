@@ -982,39 +982,39 @@
    "mtime": 1795529365
   },
   "Art/feClutch/hd/feClutch_Albedo.png": {
-   "sha256": "ac756200b8520632826d514a6eb57aa13acf7da2fa47e21f4227becda584fc52",
-   "size": 1402444,
-   "mtime": 1795547940
+   "sha256": "f6d963ecb12bf9c4e1ce78edc32a9134cb9875b4f3622c4e5f6f233cd54fd14c",
+   "size": 7676618,
+   "mtime": 1797435169
   },
   "Art/feClutch/hd/feClutch_HD.blend": {
-   "sha256": "1d022d8de447124bc6df4318411564a93fa6a1fd90e9497962d64d6eb70f5170",
-   "size": 145230,
-   "mtime": 1795547940
+   "sha256": "e3f69301b797114aef883362d0934f6a8366f39734a3022421ec26f3345dfe51",
+   "size": 442908,
+   "mtime": 1797435517
   },
   "Art/feClutch/hd/feClutch_HD.fbx": {
-   "sha256": "92485461b8145f601cb720aaee39f3c2b378d6eb00294ea1846408c979ed37ee",
-   "size": 94332,
-   "mtime": 1795547940
+   "sha256": "3cd0546aae68755aa0f8791cbb0af0f4de0135627babbc92b9fef089417c28de",
+   "size": 506860,
+   "mtime": 1797435528
   },
   "Art/feClutch/hd/feClutch_Metal.png": {
-   "sha256": "1a5e57350822bcd0cdb03f4dc88a26b4a281ba170756106cf0e2df2b298a2cd2",
-   "size": 13995,
-   "mtime": 1795547940
+   "sha256": "7b03f223e06dff538ec2b2eb53e1b4a3d25152217f6078a0c78ca8aefedce6b6",
+   "size": 4488667,
+   "mtime": 1797435171
   },
   "Art/feClutch/hd/feClutch_MetallicSmoothness.png": {
-   "sha256": "78231d8066ec3a28491948818a871cfe96ee28780cdb9835a6fc4ec4f8586755",
-   "size": 1261852,
-   "mtime": 1795547940
+   "sha256": "3b9b598e1bdeab3acb4664730f0f0e78eadcae2f8f7f14c68a1e3c412616f8bb",
+   "size": 8987217,
+   "mtime": 1797435170
   },
   "Art/feClutch/hd/feClutch_Normal.png": {
-   "sha256": "0e246b7fbdfaa1f0055569e21157d37277b68492b259bb59e2f35582e8f1918a",
-   "size": 1966871,
-   "mtime": 1795547940
+   "sha256": "0e9aa35ede220473e95f0fb27c9b21ad3415ba5878de6e9585acb52a62b63858",
+   "size": 8087100,
+   "mtime": 1797435169
   },
   "Art/feClutch/hd/feClutch_Roughness.png": {
-   "sha256": "bc40d204ec8287b1f00fffdc45658f57f06cfd4ac98c7ca7f0eb149b46302ea0",
-   "size": 856940,
-   "mtime": 1795547940
+   "sha256": "afaf3150a4543b5ecdd648eb3b4cea6cb7bb82c66c750d4b390898336125a3c4",
+   "size": 5751877,
+   "mtime": 1797435172
   },
   "Art/feClutch/hd/feClutch_src.blend": {
    "sha256": "fec5a128071b269283679e644804c689f9ac7fa703fd064a3dcd5f8982dc192c",
@@ -1027,9 +1027,9 @@
    "mtime": 1795547928
   },
   "Art/feClutch/hd/preview_depois.png": {
-   "sha256": "43966c01927b9516b023eea6ff42d564a03c1a9d8346f9c464094f4a5cd34bb1",
-   "size": 776414,
-   "mtime": 1795547943
+   "sha256": "da941cb4198618385ad416c2eec8c4116bdba365f129f308426a1749ace28a4b",
+   "size": 1663979,
+   "mtime": 1797435179
   },
   "Art/feClutch/hd2/feClutch_hd2.blend": {
    "sha256": "5ebc88265e6138c764c41d9774bbb0222dd9081e11e99522a0d392729cbfd6c3",
@@ -1247,39 +1247,39 @@
    "mtime": 1795371433
   },
   "Art/feCogwheel/hd/feCogwheel_Albedo.png": {
-   "sha256": "0d86606ff1625eaaf1118b45169abe53dbdcc4904ac67b3f40dda89537cd700f",
-   "size": 1388788,
-   "mtime": 1795615371
+   "sha256": "aa4aab89009ee6c3011e0743d78b7954e9eda27ee9ad1eb7fc7b6500af3a2b59",
+   "size": 7540643,
+   "mtime": 1797434925
   },
   "Art/feCogwheel/hd/feCogwheel_HD.blend": {
-   "sha256": "2299e0af89d83995d2a89f99c9d267955b4b107e3cce169c99cf0f805bdf2b8b",
-   "size": 122299,
-   "mtime": 1795615372
+   "sha256": "ebb538321baf53a42ac897cc35919f6f891b819b1e3b0404eb11be84e3b19aba",
+   "size": 280254,
+   "mtime": 1797435513
   },
   "Art/feCogwheel/hd/feCogwheel_HD.fbx": {
-   "sha256": "aedf5c746f0a3f1ff52d9f94e40589340a66366ff8ebb21d3eeb6e1db244c319",
-   "size": 56892,
-   "mtime": 1795615372
+   "sha256": "07010b3f53da11b69b0672cb582a66bee82c6af5f85fa7ddf5a3e98782479701",
+   "size": 254876,
+   "mtime": 1797435528
   },
   "Art/feCogwheel/hd/feCogwheel_Metal.png": {
-   "sha256": "1a5e57350822bcd0cdb03f4dc88a26b4a281ba170756106cf0e2df2b298a2cd2",
-   "size": 13995,
-   "mtime": 1795615372
+   "sha256": "cc765da1aefa563d24cc601a5cd50cf40f04f0a2289457cddd933a90ead6b20d",
+   "size": 4074747,
+   "mtime": 1797434927
   },
   "Art/feCogwheel/hd/feCogwheel_MetallicSmoothness.png": {
-   "sha256": "2fa9f17713964dd734d019ef77b56e9459683f228abf8aab0587ed2d77e1a86e",
-   "size": 1250849,
-   "mtime": 1795615372
+   "sha256": "a5d6717cc02b1f3e458db91b739f936fc996d88170105ee69e037095ece88788",
+   "size": 8272640,
+   "mtime": 1797434926
   },
   "Art/feCogwheel/hd/feCogwheel_Normal.png": {
-   "sha256": "44a103e2a3c4a5b30ce833be164072b538951906464c2a6f46656ba8fe8b6aa9",
-   "size": 1914429,
-   "mtime": 1795615371
+   "sha256": "080d68c926ed35928cd57bd817921f9d43d7ca7db9715ab6f1fdaa8edfbf6dba",
+   "size": 6801952,
+   "mtime": 1797434925
   },
   "Art/feCogwheel/hd/feCogwheel_Roughness.png": {
-   "sha256": "054d64eef5282ba7dae39275c1e1d3e3681ec5c8ebdc4bc7f47a864f832a34dd",
-   "size": 876860,
-   "mtime": 1795615372
+   "sha256": "ce2e3546dbf2b6f5589ea5fafe38078c14bc61565be835d93ed0b316fd2b3141",
+   "size": 5266937,
+   "mtime": 1797434927
   },
   "Art/feCogwheel/hd/feCogwheel_src.blend": {
    "sha256": "fb76e471f853f59b9b91021f3e210876bb5dacd38f68241bbaaddf4c7e2b57e6",
@@ -1292,9 +1292,9 @@
    "mtime": 1795615357
   },
   "Art/feCogwheel/hd/preview_depois.png": {
-   "sha256": "921581d153138cf17982108cedbcaed9404654499c9c68d804f8e3bb921116de",
-   "size": 810922,
-   "mtime": 1795615376
+   "sha256": "ecf1c6ac6f57c6a6f6beb10efc13893d204ccbc687a9fc21ef67474cec0a9d46",
+   "size": 1641229,
+   "mtime": 1797434934
   },
   "Art/feCogwheel/hd2/feCogwheel_hd2.blend": {
    "sha256": "f1d2606e8617860ee8dfc4107493897b7f8bd8f467409b2d86c337fe5f26419f",
@@ -3162,39 +3162,39 @@
    "mtime": 1795529365
   },
   "Art/feGearbox/hd/feGearbox_Albedo.png": {
-   "sha256": "ede602513266ec7bd6ff1d95c45f1efe5c07d1c1f9768f0e5a6e91f3bd24ae48",
-   "size": 1463024,
-   "mtime": 1795547881
+   "sha256": "30830c6069451b08cf2b8dfb92ea33c55907908807d52b28ba1cc4e47282c03e",
+   "size": 6584559,
+   "mtime": 1797435070
   },
   "Art/feGearbox/hd/feGearbox_HD.blend": {
-   "sha256": "c9d5b58926c72ce41030aa043a2b1b101755a38b3a28e1e9f757300c9cd9dc41",
-   "size": 142860,
-   "mtime": 1795547881
+   "sha256": "0d575341c1d83256e8f5c2e5fb64f000a3491334204feadba6077b2b14c1cc8c",
+   "size": 436897,
+   "mtime": 1797435515
   },
   "Art/feGearbox/hd/feGearbox_HD.fbx": {
-   "sha256": "f686ea18dd042f9b432a39364d3d90b882edc2438a4f4cb990279be32af123ca",
-   "size": 105372,
-   "mtime": 1795547881
+   "sha256": "6df9c54eff6cc8192191b60f8fb10b55e0efbec98194f396e4b8a206f9c2685b",
+   "size": 773196,
+   "mtime": 1797435528
   },
   "Art/feGearbox/hd/feGearbox_Metal.png": {
-   "sha256": "1a5e57350822bcd0cdb03f4dc88a26b4a281ba170756106cf0e2df2b298a2cd2",
-   "size": 13995,
-   "mtime": 1795547881
+   "sha256": "036f7e40ea2e47cd62a618957d30fcd72ba887130e9fcb4cdea1b7c2a9a4b16a",
+   "size": 4673604,
+   "mtime": 1797435072
   },
   "Art/feGearbox/hd/feGearbox_MetallicSmoothness.png": {
-   "sha256": "c7a9976fba7e5847f49232edf233ba0e041c55ec4fd36202fa36f2335e2d227e",
-   "size": 1466853,
-   "mtime": 1795547881
+   "sha256": "05cfd91e80afab16ff0d458422cc10bf52d5a9c6f79b664c0c4d4158442facd0",
+   "size": 8067418,
+   "mtime": 1797435071
   },
   "Art/feGearbox/hd/feGearbox_Normal.png": {
-   "sha256": "83b6f9ad51c1af57afa03ac9773450a98a65369e10907a6365e8b10c4a77f251",
-   "size": 2241407,
-   "mtime": 1795547881
+   "sha256": "6c752f81dcb5d865d825ee77baaac43ccda6bebf43ac4ecbcd3b677f0fce769b",
+   "size": 6262351,
+   "mtime": 1797435070
   },
   "Art/feGearbox/hd/feGearbox_Roughness.png": {
-   "sha256": "ed60af3c58c18282f2f2ba79d35aa2d26cfa17bc9204c029a848cd0c3bf1e80e",
-   "size": 974886,
-   "mtime": 1795547881
+   "sha256": "0973c433006f84e560b15347085cbc20031aca8aff09f8ff3d7d3333324ccfd6",
+   "size": 5118903,
+   "mtime": 1797435073
   },
   "Art/feGearbox/hd/feGearbox_src.blend": {
    "sha256": "ec235c15816a32e5a2602418dc9da6dcd7ab5b4ad2bb9ae1089b86039292a1b1",
@@ -3207,9 +3207,9 @@
    "mtime": 1795547863
   },
   "Art/feGearbox/hd/preview_depois.png": {
-   "sha256": "97ed6455246214a945fab651277bad87bbc61cdde30e7143a18d5312f6c92f5b",
-   "size": 757605,
-   "mtime": 1795547884
+   "sha256": "784e1b2dfe0b7b4fc8f0ce0021214efd6f859ef1d31e2415e5d9727d5c5c9986",
+   "size": 1670302,
+   "mtime": 1797435079
   },
   "Art/feGearbox/hd2/feGearbox_hd2.blend": {
    "sha256": "d4a9555aadc5f9e91c99999661573f2395c6c8fc0b5c50f75e87661ab9079fcc",
@@ -5297,39 +5297,39 @@
    "mtime": 1795529365
   },
   "Art/feShaft/hd/feShaft_Albedo.png": {
-   "sha256": "a7aa9b3a4aff94b33a6c83486f3c524f8e6a5530db51443182a70de4dd6120ce",
-   "size": 1399425,
-   "mtime": 1795548188
+   "sha256": "53b89c137fca80c4d70a65f6a1af35491be9f067b33e5602bffb6f0d117581be",
+   "size": 3461844,
+   "mtime": 1797434842
   },
   "Art/feShaft/hd/feShaft_HD.blend": {
-   "sha256": "e609b1cfedf67a579c1064b977e1f2ff43bd8892bbd42c1db13b35a5c338ba37",
-   "size": 111472,
-   "mtime": 1795548188
+   "sha256": "f19eca815cd97ac1629a2a2659b5620416468baacd2b55d9fa3bb7ffdcf0372f",
+   "size": 180496,
+   "mtime": 1797435511
   },
   "Art/feShaft/hd/feShaft_HD.fbx": {
-   "sha256": "a50919442caadb1a9eac90f79d3ce67d3dd0e3c4d96c7c7b5a375465a192b535",
-   "size": 45324,
-   "mtime": 1795548188
+   "sha256": "41a48de41e9c7b0937c475d2d6e3c044234a39e3c779ef5711227005d4e96ee0",
+   "size": 129372,
+   "mtime": 1797435528
   },
   "Art/feShaft/hd/feShaft_Metal.png": {
-   "sha256": "1a5e57350822bcd0cdb03f4dc88a26b4a281ba170756106cf0e2df2b298a2cd2",
-   "size": 13995,
-   "mtime": 1795548188
+   "sha256": "f3bd8fdd1d2cd66e36a2cdc8dbe898ad7c37a35646885d3e5a8fad90a9d31f5b",
+   "size": 1579924,
+   "mtime": 1797434843
   },
   "Art/feShaft/hd/feShaft_MetallicSmoothness.png": {
-   "sha256": "484e789fdd2db897372f4a8c13ca2649fbf474c40b171f4413020d8965b855b9",
-   "size": 1237253,
-   "mtime": 1795548188
+   "sha256": "659992be100b45a143cd57653b2d4264e53b1b0579f86fd5e458e5d240ecec47",
+   "size": 3476822,
+   "mtime": 1797434843
   },
   "Art/feShaft/hd/feShaft_Normal.png": {
-   "sha256": "6fca778c93ae78f7b0f9cb06021e663e199cda1c9ac5114392b7bd181a78e96b",
-   "size": 2033581,
-   "mtime": 1795548188
+   "sha256": "8905632308957b1da352966462c95356d20f520eb7c339276885e0ce5968369b",
+   "size": 3265777,
+   "mtime": 1797434842
   },
   "Art/feShaft/hd/feShaft_Roughness.png": {
-   "sha256": "889626beefbcc93e2e335ab03479e42ea9d1166f6469ce8bb719235a688e76da",
-   "size": 874388,
-   "mtime": 1795548188
+   "sha256": "779aab9faead677572f1b8bf7988e8b1ae8cd2f14d65882527f67f2bb480b0c3",
+   "size": 2264134,
+   "mtime": 1797434843
   },
   "Art/feShaft/hd/feShaft_src.blend": {
    "sha256": "370c68963126f7888bd2cf438a8bd4889e5d75891eed36bdbbe1aef7f3c7e84a",
@@ -5342,9 +5342,9 @@
    "mtime": 1795548181
   },
   "Art/feShaft/hd/preview_depois.png": {
-   "sha256": "bc80cb3e46da25222d2dcbb3aa319c35bedfee6e9c69fda64610f16c3b60bee3",
-   "size": 763904,
-   "mtime": 1795548191
+   "sha256": "f0f5d01880a70e223103f17f98a3147e644358ea06ede8a9b82bf61f838e8217",
+   "size": 1549369,
+   "mtime": 1797434850
   },
   "Art/feShaft/hd2/feShaft_hd2.blend": {
    "sha256": "6ea26fa256d213556de2b6c97711c74d9f8e203e7a1bea775e61ec403e9bb968",
@@ -6415,6 +6415,46 @@
    "sha256": "e45fa911f34f0c282d039815860d4333ca5636fca030428c42cf21ea8dbe6edf",
    "size": 102748,
    "mtime": 1795529365
+  },
+  "Art/feTorqueCrank/hd/feTorqueCrank_Albedo.png": {
+   "sha256": "bede8b83f1a2ea6cc7486675fcc70f31277953a2a72d7f8dc7d6df5196b979fe",
+   "size": 8473772,
+   "mtime": 1797435241
+  },
+  "Art/feTorqueCrank/hd/feTorqueCrank_HD.blend": {
+   "sha256": "9a96930a87fa3b4b092f4f4dfacb2a5ea02806264d7ee2b05bd313b6955b2650",
+   "size": 268748,
+   "mtime": 1797435520
+  },
+  "Art/feTorqueCrank/hd/feTorqueCrank_HD.fbx": {
+   "sha256": "d5d2503136937e651415a8400f041680360f15c6ff5712355ff770c3ba2db51a",
+   "size": 244076,
+   "mtime": 1797435528
+  },
+  "Art/feTorqueCrank/hd/feTorqueCrank_Metal.png": {
+   "sha256": "d8da31a6e0395d959b90d849b4d110d82e74c0491cc226ce9c893ce7615ae631",
+   "size": 4313726,
+   "mtime": 1797435243
+  },
+  "Art/feTorqueCrank/hd/feTorqueCrank_MetallicSmoothness.png": {
+   "sha256": "937dbbdc19b7d837953e4942ce42cd707e39be37338757d152cf681b958efa24",
+   "size": 8995329,
+   "mtime": 1797435243
+  },
+  "Art/feTorqueCrank/hd/feTorqueCrank_Normal.png": {
+   "sha256": "c394c97e9c111c6f70158dc77761132d092d26936eabe74443b5914abc78f9ae",
+   "size": 8085156,
+   "mtime": 1797435242
+  },
+  "Art/feTorqueCrank/hd/feTorqueCrank_Roughness.png": {
+   "sha256": "62442e75b131a8bc32ceeeaabb47f325e5900bcf7d45da6494b416b50129990d",
+   "size": 5837800,
+   "mtime": 1797435244
+  },
+  "Art/feTorqueCrank/hd/preview_depois.png": {
+   "sha256": "d7904965b6807bbde1c13e1db374de3856128ba21d51fdae27e5b4169cc1be31",
+   "size": 1658113,
+   "mtime": 1797435251
   },
   "Art/feTorqueCrank/hd2/feTorqueCrank_hd2.blend": {
    "sha256": "a7dedbe3a91edf09eb7a50e770b28025b77070f98988333a29296fef20a447b8",
@@ -7807,9 +7847,9 @@
    "mtime": 1795646605
   },
   "site/public/models/feClutch.glb": {
-   "sha256": "9b25c2bc61148d15eb55d35eb5cf1c7adbba250f8166249cc3082470bb323d9a",
-   "size": 296176,
-   "mtime": 1795646606
+   "sha256": "148590eb384fe6aa7386e1e106d290706f11b7bdd06cd6faff453c8dbd5d0675",
+   "size": 1164800,
+   "mtime": 1797435551
   },
   "site/public/models/feCoagTank.glb": {
    "sha256": "a0873f6090b05751915c95c494ec7c3745c620b91771de526438afa4f660718b",
@@ -7827,9 +7867,9 @@
    "mtime": 1795646608
   },
   "site/public/models/feCogwheel.glb": {
-   "sha256": "3b210c1f1a85a7f7b6f9c0469b89ba5f837760b49c406efd7ad96679e776316a",
-   "size": 210996,
-   "mtime": 1795646609
+   "sha256": "08903ba73d92a7e006f92fafab9a5226a41d93fdbc2dc8b220fdc9b5608cd2c8",
+   "size": 634032,
+   "mtime": 1797435549
   },
   "site/public/models/feCompressor.glb": {
    "sha256": "f9908a30cdc59d20e2cbf032544749881fe7a5370c1b5726796f0576163bef44",
@@ -7982,9 +8022,9 @@
    "mtime": 1795646629
   },
   "site/public/models/feGearbox.glb": {
-   "sha256": "d37c83a82f8d61d4222d6f13f46b26f28720eced20273293f15ec833f00cc32b",
-   "size": 301584,
-   "mtime": 1795646629
+   "sha256": "17411132312f63a00a476dde019a8651e846d6af4f437c89ed281fa1e4a8defa",
+   "size": 1573740,
+   "mtime": 1797435550
   },
   "site/public/models/feGrinder.glb": {
    "sha256": "2c578270c0ecb3d7cbcd55e5d6c83768fcc7db61a82d3fc1942dc061cfc0642f",
@@ -8117,9 +8157,9 @@
    "mtime": 1795646647
   },
   "site/public/models/feShaft.glb": {
-   "sha256": "7434ca8d6b435fc70c22f5d64fd850153fa74f056daaa05ad4580e325c5a7f06",
-   "size": 175524,
-   "mtime": 1795646648
+   "sha256": "f9e9edc54af0bf840843f604a55e87781bb6c02bddbab32cc9bbb1d2129e4ff8",
+   "size": 380536,
+   "mtime": 1797435548
   },
   "site/public/models/feShaleRetort.glb": {
    "sha256": "18b355c67b03a1657f12b71c4ee0229e659e0efbc44cb189ed05bbb08070ac89",
@@ -8200,6 +8240,11 @@
    "sha256": "727066dc9ee4e9c72da3af5f2669061307e589732819bd587d98bc3d4e75853f",
    "size": 188280,
    "mtime": 1795646659
+  },
+  "site/public/models/feTorqueCrank.glb": {
+   "sha256": "578db10c907992b59b1436d87fedafad6da38bfdfac7115be616ee3ebd81db53",
+   "size": 599220,
+   "mtime": 1797435552
   },
   "site/public/models/feTowerSection.glb": {
    "sha256": "81128428aae132117f043e01f9acbba3331506345026b8d53fcf08abd97ee9e0",

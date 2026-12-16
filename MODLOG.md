@@ -1689,3 +1689,31 @@ itens iniciais realistas, com mecânica funcional, no padrão do 7 Days to Die.
   `s3:GetObject` em `forgedinashes/*`. Testado: anônimo GET 200; PUT, DELETE e LIST 403; com as credenciais PUT,
   LIST e DELETE ok; `verify` 1.520 blobs, 0 problema. Como listar agora exige credencial, o `push --dry-run`
   passou a usar as credenciais para saber o que o bucket já tem.
+
+## 2026-12-16 — Bake e exportação dos 5 modelos HQ de torque para o jogo
+
+Pedido: assar e exportar para o jogo os 5 modelos novos (Eixo, Engrenagem, Caixa de Transmissão, Embreagem,
+Manivela de Torque).
+
+- `build_feHD2.py` ganhou um modo "malha de jogo" (`SEG`, `BEVEL`): metade dos segmentos nas peças redondas
+  (sextavados continuam sextavados), menos pontos no flanco dos dentes e sem modificador de chanfro.
+- `Art/feHD2/bake_feHD2.py` (novo) monta a malha alta e a de jogo na mesma cena, faz um atlas UV único (Smart UV +
+  pack) e assa da alta para a de jogo (selected to active, Cycles OptiX, 48 amostras): Albedo (cor base via
+  emissão, sem o escurecimento do metálico), Roughness, Metal (via emissão) e Normal em espaço tangente (chanfros e
+  relevos). A AO dos materiais virou "só local" no bake, para uma peça não carregar a sombra de outra que gira em
+  relação a ela. Grava, como o `FeBuild.cs` espera, `Art/<b>/hd/<b>_HD.blend` (um material `<b>_HD`, texturas ao
+  lado com caminho `//`), `<b>_HD.fbx` (mesmos ajustes do `blender_export_hd.py`), `<b>_Albedo/_Normal/
+  _MetallicSmoothness/_Metal/_Roughness.png`, `preview_depois.png` e `relatorio.json`.
+- Triângulos no jogo: Eixo 4.872 (atlas 2K), Engrenagem 10.060, Caixa de Transmissão 27.672, Embreagem 20.318,
+  Manivela de Torque 9.168 (atlas 4K). A Manivela de Torque ganhou pasta `hd/` própria (antes usava o modelo do
+  `feKinetic.blend`); o `blocks.xml` já apontava para `feTorqueCrankPrefab`.
+- `fe.bat modelos`: bundle ok (942,8 MB); log do Unity com "HD model" nos 5 e as peças que giram achadas
+  (`FeSpin_Shaft`, `FeSpin_Cog`, `FeSpin_Gearbox1..6` nos 6 sentidos, `FeSpinIn/Out_Clutch`, `feCrank_Rotor`).
+  Ícones refeitos (`render_icons_hd.py` só dos 5; a primeira tentativa saiu magenta porque o caminho das texturas
+  no `.blend` ficou relativo à pasta errada — corrigido no script e nos 5 arquivos).
+- Site: GLB dos 5 exportados e publicados no S3 (`site/models/`), ícones copiados para `site/public/icons`,
+  `mod.json` só com a Manivela de Torque apontando para o modelo novo (122 modelos). `npm run build` ok.
+- `python tools/assets.py push`: 45 blobs / 155,9 MB; `verify` 1.533 blobs, 0 problema. Validadores: 780/0,
+  243/0, 23/23, cobertura ok.
+- **Não verificado no jogo.** Conferir: giro das peças, alavanca da embreagem (±35° no X local), lado da manivela
+  (frente) e da saída (atrás), colisão, e se a engrenagem enterra 2,4 cm no piso (ver `PLANO_ARTE_HQ.md`).

@@ -1,16 +1,44 @@
 {
- "nome": "feShaft",
- "config": "F:\\IA\\fe_blender\\configs\\feShaft.json",
- "triangulos_antes": 2348,
- "triangulos_depois": 940,
- "atlas": 1024,
- "arquivos": [
-  "feShaft_Albedo.png",
-  "feShaft_Normal.png",
-  "feShaft_MetallicSmoothness.png",
-  "feShaft_Roughness.png",
-  "feShaft_HD.fbx",
-  "feShaft_HD.blend"
- ],
- "segundos": 14.4
+ "block": "feShaft",
+ "source": "Art/feHD2/build_feHD2.py + bake_feHD2.py",
+ "triangles": 4872,
+ "atlas": 2048,
+ "bake_samples": 32,
+ "parts": {
+  "feShaft_Base": {
+   "type": "EMPTY"
+  },
+  "feShaft_Bearing": {
+   "tris": 1168,
+   "materials": [
+    "feShaft_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_Shaft": {
+   "tris": 3704,
+   "materials": [
+    "feShaft_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
 }
