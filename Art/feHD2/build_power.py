@@ -1047,15 +1047,17 @@ def build_steam_engine():
             hex_nut(P, "bolt", T(0.26, y, z) @ AX("X"), af=0.014, h=0.008, washer=False)
     pipe_run(P, [(-0.25, by - 0.1, 1.66), (-0.25, -0.05, 1.66), (0.2, -0.05, 1.66), (0.2, -0.45, 1.66),
                  (0.2, -0.45, 1.58)], 0.035, "steel")
+    flange(P, (0.2, -0.45, 1.57), (0, 0, -1), 0.035, 0.07, 0.012, 4, af=0.013)       # into the valve chest
     P.put(bm_lathe([(0, 1.66), (0.06, 1.66), (0.06, 1.72), (0.03, 1.74), (0, 1.74)], 16), "brass", T(0.2, -0.2, 0))   # throttle
     P.put(bm_box(0.012, 0.012, 0.2, M=T(0.2, -0.2, 1.84) @ R(10, "Y")), "steeldark")
-    pipe_run(P, [(0.27, -0.7, 1.3), (0.6, -0.7, 1.3), (0.6, 0.06, 1.3), (1.12, 0.06, 1.3), (1.12, 0.17, 1.3)], 0.045,
+    # exhaust: valve chest -> blast pipe in the smokebox (it draws the fire up the chimney)
+    pipe_run(P, [(0.27, -0.7, 1.3), (0.6, -0.7, 1.3), (0.6, 0.0, 1.3), (1.12, 0.0, 1.3), (1.12, 0.25, 1.3)], 0.045,
              "steel")
-    flange(P, (0.6, -0.7, 1.3), (-1, 0, 0), 0.045, 0.075, 0.012, 4, af=0.013)
+    flange(P, (0.26, -0.7, 1.3), (-1, 0, 0), 0.045, 0.075, 0.012, 4, af=0.013)       # on the valve chest
+    flange(P, (1.12, 0.215, 1.3), (0, -1, 0), 0.045, 0.08, 0.012, 4, af=0.013)       # on the smokebox
     # exhaust take-off: the steam port over the top centre cell (FluidNetwork "steamengine"). With a pipe on it the
     # changeover valve sends the exhaust down the line; without one it blasts up the chimney (SteamVent plume)
-    pipe_run(P, [(0.6, 0.06, 1.3), (0.6, 0.0, 1.5), (0.6, 0.0, 1.86), (0.0, 0.0, 1.86), (0.0, 0.0, 1.93)], 0.04,
-             "steel")
+    pipe_run(P, [(0.6, 0.0, 1.3), (0.6, 0.0, 1.86), (0.0, 0.0, 1.86), (0.0, 0.0, 1.985)], 0.04, "steel")
     P.put(bm_lathe([(0, 1.44), (0.065, 1.44), (0.075, 1.5), (0.065, 1.56), (0, 1.56)], 20), "iron", T(0.6, 0.0, 0))
     P.put(bm_cyl(0.012, 0.12, 8, M=T(0.6, 0.0, 1.62)), "steel")
     P.put(bm_ring_outline([polar(0.09, 2 * pi * k / 24) for k in range(24)], 0.075, -0.008, 0.008), "paint_red",
@@ -1063,10 +1065,58 @@ def build_steam_engine():
     for k in range(4):
         P.put(bm_box(0.006, 0.08, 0.008, M=T(0.6, 0.0, 1.68) @ R(45 * k, "Z")), "paint_red")
     flange(P, (0.0, 0.0, 2.0), (0, 0, 1), 0.04, 0.105, 0.018, 8, af=0.016)
-    # feed water in under the parent cell (bottom centre): flange on the floor, pipe to the tank
+    # feed water in: under the parent cell (bottom centre) and on the left (+X here), right (-X) and back (+Y) of
+    # the bottom layer (FluidNetwork "steamengine"). A weld-neck flange flush with each face, a check valve, and a
+    # header at 0.2 m to the feed-water tank
     flange(P, (0.0, 0.0, 0.0), (0, 0, -1), 0.035, 0.1, 0.016, 6, af=0.015)
     pipe_run(P, [(0.0, 0.0, 0.03), (0.0, 0.0, 0.2), (0.62, 0.0, 0.2), (0.62, -0.565, 0.2)], 0.035, "steel")
+    for face, pts in (((1, 0, 0), [(1.47, 0.0, 0.5), (1.0, 0.0, 0.5), (1.0, 0.0, 0.2), (0.62, 0.0, 0.2)]),
+                      ((-1, 0, 0), [(-1.47, 0.0, 0.5), (-0.85, 0.0, 0.5), (-0.85, 0.0, 0.2), (0.0, 0.0, 0.2)]),
+                      ((0, 1, 0), [(0.0, 1.47, 0.5), (0.0, 1.0, 0.5), (0.0, 1.0, 0.2), (0.0, 0.0, 0.2)])):
+        fv = Vector(face)
+        flange(P, tuple(fv * 1.5 + Vector((0, 0, 0.5))), face, 0.035, 0.1, 0.016, 6, af=0.015)
+        pipe_run(P, pts, 0.035, "steel")
+        Mv = T(*(fv * 1.25 + Vector((0, 0, 0.5)))) @ look(face)          # swing check valve
+        P.put(bm_lathe([(0.0, -0.07), (0.05, -0.07), (0.05, -0.06), (0.06, -0.04), (0.06, 0.04), (0.05, 0.06),
+                        (0.05, 0.07), (0.0, 0.07)], 20), "brass", Mv)
+        P.put(bm_lathe([(0.0, 0.0), (0.035, 0.0), (0.035, 0.05), (0.0, 0.05)], 6, a0=pi / 6), "brass",
+              T(*(fv * 1.25 + Vector((0, 0, 0.55)))))
+        P.put(bm_box(0.02, 0.02, 0.012, M=T(*(fv * 1.25 + Vector((0, 0, 0.42))))), "bolt")        # drain plug
     P.put(bm_lathe([(0, 0.14), (0.05, 0.14), (0.06, 0.2), (0.05, 0.26), (0, 0.26)], 16), "brass", T(0.3, 0.0, 0))
+    # coal in from the belts: a receiving chute flush with the left and right faces of the upper layer
+    # (Fluids.ConveyorPorts) drops into a hopper. Right: straight down a chute into the bunker. Left: into an
+    # enclosed screw conveyor that runs behind the engine to the bunker, chain-driven from the crankshaft
+    for sx in (1, -1):
+        mouth = Vector((sx * 1.47, -0.1, 1.52))
+        hop = Vector((sx * 1.3, -0.1, 1.4))
+        d = hop - mouth
+        P.put(bm_box(0.26, 0.22, d.length + 0.04, M=T(*((mouth + hop) / 2)) @ look(d)), "paint_black")
+        P.put(bm_box(0.012, 0.3, 0.26, M=T(sx * 1.488, -0.1, 1.52)), "steeldark")                # frame on the face
+        P.put(bm_box(0.004, 0.22, 0.18, M=T(sx * 1.495, -0.1, 1.52)), "soot")                     # the opening
+        P.put(bm_frustum(0.05, 0.05, 0.13, 0.13, 1.2, 1.42, cx=sx * 1.3, cy=-0.1), "paint_black")
+        P.put(bm_box(0.28, 0.28, 0.02, M=T(sx * 1.3, -0.1, 1.43)), "steeldark")
+    # right: chute into the bunker
+    seg(P, (-1.3, -0.1, 1.2), (-1.1, -0.6, 0.72), 0.05, "paint_black", 4)
+    # left: screw conveyor (tube with end bearings) and its downspout over the bunker
+    seg(P, (1.3, -0.1, 1.2), (1.27, -0.15, 1.12), 0.05, "paint_black", 4)
+    P.put(bm_lathe([(0.0, -1.0), (0.065, -1.0), (0.065, 0.98), (0.0, 0.98)], 20), "paint_black",
+          T(0.27, -0.15, 1.08) @ AX("X") @ S(1, 1, 1.0))
+    for x in (-0.74, 1.27):
+        P.put(bm_lathe([(0.0, -0.02), (0.08, -0.02), (0.08, 0.02), (0.0, 0.02)], 20), "steeldark",
+              T(x, -0.15, 1.08) @ AX("X"))
+        P.put(bm_lathe([(0.0, 0.0), (0.035, 0.0), (0.035, 0.04), (0.0, 0.04)], 12), "iron",
+              T(x + (0.02 if x > 0 else -0.02), -0.15, 1.08) @ AX("X" if x > 0 else "-X"))
+    for x in (-0.4, 0.05, 0.5, 0.95):
+        P.put(bm_lathe([(0.065, -0.012), (0.075, -0.012), (0.075, 0.012), (0.065, 0.012)], 20), "steeldark",
+              T(x, -0.15, 1.08) @ AX("X"))
+    seg(P, (-0.7, -0.15, 1.04), (-0.75, -0.55, 0.72), 0.045, "paint_black", 4)
+    for x in (-0.55, 0.85):          # hangers from the boiler saddles
+        seg(P, (x, -0.15, 1.145), (x, 0.2, 1.145), 0.012, "steeldark", 6)
+    # chain case from the crankshaft sprocket up to the bevel box on the screw
+    P.put(bm_box(0.18, 0.05, 0.6, M=T(0.0, -0.155, 0.72)), "paint_black")
+    P.put(bm_lathe([(0.0, -0.025), (0.1, -0.025), (0.1, 0.025), (0.0, 0.025)], 20), "paint_black",
+          T(0.0, -0.155, 0.5) @ AX("Y"))
+    P.put(bm_box(0.16, 0.14, 0.16, M=T(0.0, -0.15, 1.08)), "paint_black")
     # ---------------------------------------------------------------- feed-water tank and coal bunker
     P.put(bm_box(0.88, 0.82, 0.62, M=T(0.96, -0.98, 0.13 + 0.31)), "paint_green2")
     for x in (0.53, 1.39):
@@ -1076,8 +1126,12 @@ def build_steam_engine():
     P.put(bm_cyl(0.014, 0.4, 12, M=T(0.7, -1.4, 0.45)), "fx_liquid")
     for z in (0.24, 0.66):
         P.put(bm_box(0.04, 0.03, 0.03, M=T(0.7, -1.4, z)), "brass")
-    pipe_run(P, [(0.6, -0.58, 0.3), (0.6, -0.4, 0.3), (0.6, 0.2, 0.62)], 0.022, "copper")
-    P.put(bm_lathe([(0, 0.6), (0.05, 0.6), (0.05, 0.7), (0, 0.7)], 12), "brass", T(0.6, 0.2, 0))    # feed check
+    # feed: tank -> injector -> clack valve on the boiler barrel
+    pipe_run(P, [(0.75, -0.565, 0.32), (0.75, 0.05, 0.32), (0.75, 0.05, 0.85), (0.75, 0.16, 0.85)], 0.022, "copper")
+    P.put(bm_lathe([(0.0, 0.5), (0.04, 0.5), (0.05, 0.56), (0.035, 0.66), (0.0, 0.66)], 16), "brass", T(0.75, 0.05, 0))
+    P.put(bm_lathe([(0.0, -0.035), (0.045, -0.035), (0.05, 0.0), (0.045, 0.045), (0.0, 0.045)], 16), "brass",
+          T(0.75, 0.175, 0.85) @ AX("Y"))
+    P.put(bm_lathe([(0.0, 0.0), (0.03, 0.0), (0.03, 0.05), (0.0, 0.05)], 6, a0=pi / 6), "brass", T(0.75, 0.17, 0.89))
     bx0, bx1, by0, by1 = -1.42, -0.42, -1.42, -0.32
     P.put(bm_box(bx1 - bx0, 0.02, 0.5, M=T((bx0 + bx1) / 2, by0, 0.38)), "paint_black")
     P.put(bm_box(bx1 - bx0, 0.02, 0.5, M=T((bx0 + bx1) / 2, by1, 0.38)), "paint_black")
@@ -1121,6 +1175,8 @@ def build_steam_engine():
     for k in range(6):
         F.put(bm_cyl(0.028, 0.21, 12, M=T(0, fy, 0) @ R(60 * k, "Y") @ T(0, 0, 0.205) @ S(1, 0.55, 1)), "iron")
     F.put(bm_box(0.02, 0.02, 0.06, M=T(0, fy, 0.08)), "steeldark")       # key
+    pts, _, _ = B.gear_outline(16, 0.07, 20.0, 3, 0.0)                     # sprocket for the coal screw chain
+    F.put(bm_prism(pts, -0.008, 0.008, M=T(0, -0.155, 0) @ AX("Y")), "steeldark")
     F.build(origin=(0, 0, AXZ), parent=ob)
     for n, (y, a) in enumerate(zip(CYL_Y, angles), 1):
         pin = Vector((CRANK_R * cos(radians(a)), y, AXZ + CRANK_R * sin(radians(a))))

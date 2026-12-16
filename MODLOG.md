@@ -1780,3 +1780,25 @@ servem.
   pluma de vapor com o vão transparente, cor do metal por tipo (chumbo prata sem brilho), calha da fundição só
   quente durante o vazamento, regulador e ponteiro do Motor a Vapor girando, biela-manivela com a geometria nova,
   ventoinha do Motor Industrial e rotor da excitatriz, colisão dos blocos grandes, e o peso do bundle.
+
+## 2026-12-16 — Motor a Vapor: canos e esteiras alinhados às portas reais
+
+Pedido: revisar o Motor a Vapor, que tinha conexões de canos e esteiras mal posicionadas.
+
+- Portas lidas no código (`FluidNetwork.Ports` caso `SteamEngine`, `Fluids.ConveyorPorts`): água entra por baixo
+  da célula central **e** pelos lados esquerdo, direito e de trás da camada de baixo; vapor sai por cima da célula
+  central do topo; carvão por esteira nos lados esquerdo e direito da camada de cima; torque na frente, embaixo.
+  No modelo (Blender: esquerda do jogo = +X, trás = +Y) faltavam as 3 entradas laterais de água e as 2 de esteira,
+  e havia canos que não encostavam: escape parava 7 cm antes da caixa de fumaça, o tubo da saída de vapor 3 cm
+  abaixo da flange do topo, a alimentação da caldeira 13 cm abaixo do tambor; o desvio do escape saía na diagonal.
+- Corrigido em `build_power.py`: flange de pescoço rente a cada face de água (x ±1,5 e y +1,5, z 0,5) com válvula
+  de retenção e cano até um coletor a 0,2 m que vai ao tanque de água (junto com a entrada de baixo); boca de
+  esteira rente às faces de cima (x ±1,5, z 1,5) com tremonha — direita: calha até a carvoeira; esquerda: rosca
+  transportadora fechada por trás do motor até a carvoeira, tocada por corrente a partir de uma roda dentada no
+  virabrequim (gira com ele); escape com flange na caixa de válvulas e na caixa de fumaça; desvio reto até a flange
+  do topo; alimentação tanque → injetor → válvula de retenção no tambor; flange do vapor na entrada da caixa de
+  válvulas.
+- Modelo de jogo 22.828 → 30.084 triângulos. Bundle ok (1.098,7 MB), Unity: "HD model", colisor 3×2×3,
+  `FeSpin_SteamFlywheel` achado. Ícone e GLB (1,6 MB, HTTP 200) refeitos; `assets.py push`, `verify` 0 problema;
+  validadores 780/0, 243/0, 23/23, cobertura ok. **Não verificado no jogo** (conferir canos encaixando nas 5 faces
+  de água/vapor e a esteira chegando nas bocas de cima).

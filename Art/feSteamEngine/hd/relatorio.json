@@ -1,12 +1,12 @@
 {
  "block": "feSteamEngine",
  "source": "Art/feHD2/build_feHD2.py + bake_feHD2.py",
- "triangles": 22828,
+ "triangles": 30084,
  "atlas": 4096,
  "bake_samples": 48,
  "parts": {
   "feSteamEngine_Base": {
-   "tris": 18948,
+   "tris": 25568,
    "materials": [
     "feSteamEngine_HD",
     "feHD_Glow",
@@ -125,7 +125,7 @@
    ]
   },
   "FeSpin_SteamFlywheel": {
-   "tris": 2704,
+   "tris": 3340,
    "materials": [
     "feSteamEngine_HD"
    ],

@@ -6137,39 +6137,39 @@
    "mtime": 1795529365
   },
   "Art/feSteamEngine/hd/feSteamEngine_Albedo.png": {
-   "sha256": "8db3549e4ff7a0aa4e9606563545e44d91dfb32556d0925133e99d423aeaf0d5",
-   "size": 6976457,
-   "mtime": 1797439065
+   "sha256": "624e3e36f2193bd37df5aad20a59b1b09375e73742ff9b02f960809bed50a7c7",
+   "size": 6961851,
+   "mtime": 1797441056
   },
   "Art/feSteamEngine/hd/feSteamEngine_HD.blend": {
-   "sha256": "77e837c78a30003aae76353311cee2eb74ccd40ba81a852508fd494d39317529",
-   "size": 530094,
-   "mtime": 1797439074
+   "sha256": "bde69eba1434fcbca46a077ba5e36b62e37cf42f61d0af9d7d6ac11152dca378",
+   "size": 665947,
+   "mtime": 1797441066
   },
   "Art/feSteamEngine/hd/feSteamEngine_HD.fbx": {
-   "sha256": "de6b80d824a311a47c12f40cff83c4a1fee6be0768193b1664431d63c1531601",
-   "size": 577068,
-   "mtime": 1797439074
+   "sha256": "c31f90e5f064e3bdc98e576aaba34c1b2097d0e7da6d7639192890d06025901b",
+   "size": 735820,
+   "mtime": 1797441066
   },
   "Art/feSteamEngine/hd/feSteamEngine_Metal.png": {
-   "sha256": "bd839916310261254586ffd3bfa0975324f72c9534cae57b6e4fb07d9cd55693",
-   "size": 3850401,
-   "mtime": 1797439067
+   "sha256": "36f934d30128c3ba5536969d8db8472b1c29b9aa628778bc2ef4f80e2c472a5b",
+   "size": 4210209,
+   "mtime": 1797441058
   },
   "Art/feSteamEngine/hd/feSteamEngine_MetallicSmoothness.png": {
-   "sha256": "a8ac2e425adcd4903badf344e006d32184c3380b9b8fa580cdfff8929ca80eaf",
-   "size": 8849647,
-   "mtime": 1797439066
+   "sha256": "31776c5068fdb9055ef9704611678d833cdcffbbf0c64e886def9ebad3a68777",
+   "size": 8926017,
+   "mtime": 1797441058
   },
   "Art/feSteamEngine/hd/feSteamEngine_Normal.png": {
-   "sha256": "22eb589d9d21bcf8ac031bb429e63631688590374b7cc00bff1ce45357a6b079",
-   "size": 5741567,
-   "mtime": 1797439065
+   "sha256": "7b704a7d5ad51d12dac99208ea1f81e54cc5a4049e798aff75bda20afa31f94d",
+   "size": 6352449,
+   "mtime": 1797441057
   },
   "Art/feSteamEngine/hd/feSteamEngine_Roughness.png": {
-   "sha256": "0ee43270e04d76122d85ad1d577ddf419a91e7cbd1ecbd5d72ad73177b623d48",
-   "size": 6025218,
-   "mtime": 1797439068
+   "sha256": "4671466bc5bb60b2a42ef71b6cd948b283cd06fd2cc1ec6a378e82d337069a2c",
+   "size": 5944347,
+   "mtime": 1797441059
   },
   "Art/feSteamEngine/hd/feSteamEngine_src.blend": {
    "sha256": "8bf3a6fbc202aa14e8e4653dc8c80f6a694185a5322d0daea465ea22757cf66c",
@@ -6182,24 +6182,24 @@
    "mtime": 1795547949
   },
   "Art/feSteamEngine/hd/preview_depois.png": {
-   "sha256": "04591ad51803da0e012a7bc4370e6c57c094705f66f660aeeab7e7d8b35e388d",
-   "size": 1802600,
-   "mtime": 1797439074
+   "sha256": "eb82cdda0305e45a6966fe0de292584989c55c40cf2fbf9d76511b76b5fc15a9",
+   "size": 1823153,
+   "mtime": 1797441066
   },
   "Art/feSteamEngine/hd2/feSteamEngine_hd2.blend": {
-   "sha256": "66eeaa9cf09cbe8c2b44f4a6867afb5dfa8a5ed447836d418f7322f66ca28bb8",
-   "size": 616633,
-   "mtime": 1797438309
+   "sha256": "a25c0c629b1a80d07af6d239a3e0985b9a73c2e465828ef7f5389f0d5d0cb5a1",
+   "size": 751157,
+   "mtime": 1797440759
   },
   "Art/feSteamEngine/hd2/preview_back.png": {
-   "sha256": "0289c2df01c5eff862869b7feaee0d30c34c9e01329377b1387e049b247de53e",
-   "size": 1756868,
-   "mtime": 1797438309
+   "sha256": "8bf41ee59f67eda536e4cf8989d3e5b85da50c4034bc8916c0c2badbbfa0d2ea",
+   "size": 1762641,
+   "mtime": 1797440759
   },
   "Art/feSteamEngine/hd2/preview_front.png": {
-   "sha256": "e538aea4018503d229cec9149a62d17a2ae1f09137cc9173b25bf2c8a1eb23ce",
-   "size": 1762647,
-   "mtime": 1797438303
+   "sha256": "2776148f7620b3d227f43e95df7a4fad75e6a3b0ad036e95fe49d141781cadf0",
+   "size": 1780686,
+   "mtime": 1797440753
   },
   "Art/feSteamEngine/preview_back.png": {
    "sha256": "621c5a2f323f920793e366b1b5b8daa56d839851b0f17af0fab7740e2c56637e",
@@ -8357,9 +8357,9 @@
    "mtime": 1795646654
   },
   "site/public/models/feSteamEngine.glb": {
-   "sha256": "01952d26d93afc732bc56958c3c334058552791b6f4f21d6a5dfe80aa17a766d",
-   "size": 1302144,
-   "mtime": 1797439551
+   "sha256": "4f30ff27be788dda6b849c4080b83cb5c67d1af147f12521a36c5a0ed84c9b62",
+   "size": 1664380,
+   "mtime": 1797441243
   },
   "site/public/models/feSteamTurbine.glb": {
    "sha256": "573427f74961ae0bbda5a63aabc83fb327050dc070cd047ff489583475b27a37",

@@ -1,9 +1,9 @@
 {
  "block": "feSteamEngine",
- "triangles": 121104,
+ "triangles": 159408,
  "parts": {
   "feSteamEngine_Base": {
-   "tris": 99912,
+   "tris": 134892,
    "materials": [
     "feHD3_PaintBlack",
     "feHD2_BlackOxide",
@@ -142,7 +142,7 @@
    ]
   },
   "FeSpin_SteamFlywheel": {
-   "tris": 14872,
+   "tris": 18196,
    "materials": [
     "feHD2_SteelMachined",
     "feHD2_BlackOxide",
