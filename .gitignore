@@ -85,3 +85,6 @@ site/public/models/*.glb
 
 # S3 credentials (tools/assets.py push): NEVER commit
 credentials-s3-*.json
+
+# local Claude app settings (preview servers)
+.claude/
