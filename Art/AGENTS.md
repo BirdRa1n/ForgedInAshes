@@ -11,6 +11,8 @@ changing art, then commit the lock ([docs/en/assets.md](../docs/en/assets.md)).
 - `Art/<block>/hd/<block>_HD.blend` — the textured model the game uses; `<block>_HD.fbx` is exported from it.
 - `Art/<block>/hd/<block>_src.blend` — geometry source; the texturing step regenerates `_HD.blend` from it.
 - `Art/feHD/`, `Art/feKinetic/`, `Art/feConveyor/` — model builders and icon renderers (Blender Python).
+- `Art/feHD2/` — newest builders: detailed mesh from code, CC0 scans, mechanical check, 4K bake. **Read its
+  [README](feHD2/README.md) before creating or rebuilding a machine model.**
 - `Art/UnityProject/` — Unity 2022.3.62f2 project. `Assets/Editor/FeBuild.cs` turns the FBX files into prefabs and
   builds `Mods/ForgedInAshes/Resources/forgedinashes.unity3d`. Only `Assets/Editor`, `Packages` and
   `ProjectSettings` are versioned.

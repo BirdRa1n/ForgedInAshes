@@ -6137,39 +6137,39 @@
    "mtime": 1795529365
   },
   "Art/feSteamEngine/hd/feSteamEngine_Albedo.png": {
-   "sha256": "624e3e36f2193bd37df5aad20a59b1b09375e73742ff9b02f960809bed50a7c7",
-   "size": 6961851,
-   "mtime": 1797441056
+   "sha256": "5af8f2ed9d50bd553bd3ad4bbef138f16231277c0c056fda0aa2dabcc9c5d165",
+   "size": 9294241,
+   "mtime": 1797444781
   },
   "Art/feSteamEngine/hd/feSteamEngine_HD.blend": {
-   "sha256": "bde69eba1434fcbca46a077ba5e36b62e37cf42f61d0af9d7d6ac11152dca378",
-   "size": 665947,
-   "mtime": 1797441066
+   "sha256": "59215075a25fd2c72e69e156f933683520f3c9bf84e3938c93e3dab6144dc544",
+   "size": 659131,
+   "mtime": 1797444813
   },
   "Art/feSteamEngine/hd/feSteamEngine_HD.fbx": {
-   "sha256": "c31f90e5f064e3bdc98e576aaba34c1b2097d0e7da6d7639192890d06025901b",
-   "size": 735820,
-   "mtime": 1797441066
+   "sha256": "4f8e6fc194c1e78a8dd2da91a679369235831b7cb6637fa6f3eaa99fd704a9c2",
+   "size": 782076,
+   "mtime": 1797444814
   },
   "Art/feSteamEngine/hd/feSteamEngine_Metal.png": {
-   "sha256": "36f934d30128c3ba5536969d8db8472b1c29b9aa628778bc2ef4f80e2c472a5b",
-   "size": 4210209,
-   "mtime": 1797441058
+   "sha256": "ce45acf8923798fbcceedd973ce2feec5e872e9d9dafd6077d5ec3994248911c",
+   "size": 7220841,
+   "mtime": 1797444783
   },
   "Art/feSteamEngine/hd/feSteamEngine_MetallicSmoothness.png": {
-   "sha256": "31776c5068fdb9055ef9704611678d833cdcffbbf0c64e886def9ebad3a68777",
-   "size": 8926017,
-   "mtime": 1797441058
+   "sha256": "1d1ee8a9347a419c4468199d4b6e18a9e45a1c0325562d710aa09fac672d209b",
+   "size": 11871694,
+   "mtime": 1797444783
   },
   "Art/feSteamEngine/hd/feSteamEngine_Normal.png": {
-   "sha256": "7b704a7d5ad51d12dac99208ea1f81e54cc5a4049e798aff75bda20afa31f94d",
-   "size": 6352449,
-   "mtime": 1797441057
+   "sha256": "c74a55d9aa837957836dc8931b426a22e378a4fc607ab3d5f9efeb5c5728d176",
+   "size": 9821257,
+   "mtime": 1797444782
   },
   "Art/feSteamEngine/hd/feSteamEngine_Roughness.png": {
-   "sha256": "4671466bc5bb60b2a42ef71b6cd948b283cd06fd2cc1ec6a378e82d337069a2c",
-   "size": 5944347,
-   "mtime": 1797441059
+   "sha256": "9233fa2028a75636ffa2a8dce38933072101e99e95a610ca651099e79a8f289e",
+   "size": 6630536,
+   "mtime": 1797444784
   },
   "Art/feSteamEngine/hd/feSteamEngine_src.blend": {
    "sha256": "8bf3a6fbc202aa14e8e4653dc8c80f6a694185a5322d0daea465ea22757cf66c",
@@ -6182,9 +6182,9 @@
    "mtime": 1795547949
   },
   "Art/feSteamEngine/hd/preview_depois.png": {
-   "sha256": "eb82cdda0305e45a6966fe0de292584989c55c40cf2fbf9d76511b76b5fc15a9",
-   "size": 1823153,
-   "mtime": 1797441066
+   "sha256": "9ca7c70baba9671c24782111813deb95dfe82d8eea9937eb0d72725df91e6ac4",
+   "size": 1399956,
+   "mtime": 1797444813
   },
   "Art/feSteamEngine/hd2/feSteamEngine_hd2.blend": {
    "sha256": "a25c0c629b1a80d07af6d239a3e0985b9a73c2e465828ef7f5389f0d5d0cb5a1",

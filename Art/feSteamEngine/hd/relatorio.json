@@ -1,12 +1,12 @@
 {
  "block": "feSteamEngine",
- "source": "Art/feHD2/build_feHD2.py + bake_feHD2.py",
- "triangles": 30084,
+ "source": "Art/feHD2/build_steam_engine.py + bake_feHD2.py",
+ "triangles": 28047,
  "atlas": 4096,
- "bake_samples": 48,
+ "bake_samples": 12,
  "parts": {
   "feSteamEngine_Base": {
-   "tris": 25568,
+   "tris": 22707,
    "materials": [
     "feSteamEngine_HD",
     "feHD_Glow",
@@ -24,7 +24,7 @@
    ]
   },
   "FeConrod_1": {
-   "tris": 352,
+   "tris": 344,
    "materials": [
     "feSteamEngine_HD"
    ],
@@ -40,7 +40,7 @@
    ]
   },
   "FeConrod_2": {
-   "tris": 352,
+   "tris": 344,
    "materials": [
     "feSteamEngine_HD"
    ],
@@ -55,14 +55,52 @@
     0.0
    ]
   },
+  "FeConrod_3": {
+   "tris": 224,
+   "materials": [
+    "feSteamEngine_HD"
+   ],
+   "pivot": [
+    -0.1185,
+    -0.33,
+    0.9133
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeConrod_4": {
+   "tris": 224,
+   "materials": [
+    "feSteamEngine_HD"
+   ],
+   "pivot": [
+    -0.1069,
+    -0.79,
+    0.8729
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
   "FeCrankPin_1": {
    "type": "EMPTY"
   },
   "FeCrankPin_2": {
    "type": "EMPTY"
   },
+  "FeCrankPin_3": {
+   "type": "EMPTY"
+  },
+  "FeCrankPin_4": {
+   "type": "EMPTY"
+  },
   "FeCrosshead_1": {
-   "tris": 84,
+   "tris": 136,
    "materials": [
     "feSteamEngine_HD"
    ],
@@ -78,7 +116,7 @@
    ]
   },
   "FeCrosshead_2": {
-   "tris": 84,
+   "tris": 136,
    "materials": [
     "feSteamEngine_HD"
    ],
@@ -86,6 +124,38 @@
     0.0,
     -0.92,
     1.03
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCrosshead_3": {
+   "tris": 104,
+   "materials": [
+    "feSteamEngine_HD"
+   ],
+   "pivot": [
+    -0.1185,
+    -0.33,
+    0.9133
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCrosshead_4": {
+   "tris": 104,
+   "materials": [
+    "feSteamEngine_HD"
+   ],
+   "pivot": [
+    -0.1069,
+    -0.79,
+    0.8729
    ],
    "rot": [
     0.0,
@@ -114,18 +184,18 @@
     "feSteamEngine_HD"
    ],
    "pivot": [
-    -1.4685,
-    0.56,
-    1.18
+    -0.44,
+    0.1115,
+    1.44
    ],
    "rot": [
+    0.0,
     -0.0,
-    -0.0,
-    90.0
+    180.0
    ]
   },
   "FeSpin_SteamFlywheel": {
-   "tris": 3340,
+   "tris": 3080,
    "materials": [
     "feSteamEngine_HD"
    ],
@@ -140,15 +210,31 @@
     0.0
    ]
   },
-  "FeWorkSpin_x2_Governor": {
-   "tris": 264,
+  "FeSpin_x1.08_GovPulley": {
+   "tris": 304,
    "materials": [
     "feSteamEngine_HD"
    ],
    "pivot": [
-    0.2,
-    -0.33,
-    1.72
+    -0.3,
+    -0.135,
+    1.8
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeWorkSpin_x2_Governor": {
+   "tris": 300,
+   "materials": [
+    "feSteamEngine_HD"
+   ],
+   "pivot": [
+    -0.3,
+    -0.245,
+    1.836
    ],
    "rot": [
     90.0,

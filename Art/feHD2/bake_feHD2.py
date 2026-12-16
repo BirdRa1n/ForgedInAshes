@@ -28,6 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import build_feHD2 as B  # noqa: E402
 import build_power  # noqa: E402,F401  (second batch: registers its builders and materials into B)
+import build_steam_engine  # noqa: E402,F401  (feSteamEngine, third look: scanned CC0 materials)
 
 ARGV = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 BLOCKS = [a for a in ARGV if a in B.BUILDERS] or B.ALL
@@ -35,6 +36,8 @@ SAMPLES = int(ARGV[ARGV.index("--samples") + 1]) if "--samples" in ARGV else 48
 RES_ARG = int(ARGV[ARGV.index("--res") + 1]) if "--res" in ARGV else 0
 RES = {"feShaft": 2048, "fePipe": 2048, "fePipeHP": 2048}          # everything else 4096
 GAME_SEG = 0.5
+TIGHT = {"feSteamEngine"}             # dense UV packing (see unwrap); the others keep the atlas they shipped with
+CAGE = {"feSteamEngine": 0.012}        # rivets stand 9 mm proud; everything else 8 mm
 
 
 def hierarchy(root):
@@ -49,13 +52,19 @@ def select_only(objs, active):
     bpy.context.view_layer.objects.active = active
 
 
-def unwrap(meshes):
-    """One UV atlas shared by all game meshes (same texel density everywhere)."""
+def unwrap(meshes, tight=False):
+    """One UV atlas shared by all game meshes (same texel density everywhere). tight: fixed 4 px gap between islands
+    (the default margin grows with the number of islands: the steam engine used 7 % of its atlas, now about 50 %)."""
     select_only(meshes, meshes[0])
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.mesh.select_all(action="SELECT")
     bpy.ops.uv.smart_project(angle_limit=math.radians(55), island_margin=0.0, area_weight=0.0,
                              correct_aspect=True, scale_to_bounds=False)
+    if tight:
+        bpy.ops.uv.select_all(action="SELECT")
+        bpy.ops.uv.pack_islands(rotate=True, margin_method="FRACTION", margin=0.001, shape_method="CONCAVE")
+        bpy.ops.object.mode_set(mode="OBJECT")
+        return
     try:
         bpy.ops.uv.pack_islands(rotate=True, margin=0.004, shape_method="CONVEX")
     except TypeError:
@@ -112,13 +121,13 @@ def route(mats, socket, on):
             nt.links.new(bsdf.outputs[0], out.inputs["Surface"])
 
 
-def bake_pass(pairs, kind, **kw):
+def bake_pass(pairs, kind, cage=0.008, margin=12, **kw):
     sc = bpy.context.scene
     t0 = time.time()
     for lo, hi in pairs:
         select_only([lo, hi], lo)
-        bpy.ops.object.bake(type=kind, use_selected_to_active=True, cage_extrusion=0.008, max_ray_distance=0.04,
-                            margin=12, margin_type="EXTEND", use_clear=False, target="IMAGE_TEXTURES", **kw)
+        bpy.ops.object.bake(type=kind, use_selected_to_active=True, cage_extrusion=cage, max_ray_distance=0.04,
+                            margin=margin, margin_type="EXTEND", use_clear=False, target="IMAGE_TEXTURES", **kw)
     print("[bake] %s %.0fs" % (kind, time.time() - t0), flush=True)
 
 
@@ -222,13 +231,13 @@ def bake_block(blk):
     lo_meshes = [o for o in lo_all if o.type == "MESH"]
     pairs = [(o, bpy.data.objects[o.name + "__hi"]) for o in lo_meshes]
     bpy.context.view_layer.update()
-    mats = list(B.MATS.values())
+    mats = list(dict.fromkeys(B.MATS.values()))     # (some keys share a material)
     for m in mats:   # AO only from the part itself: moving parts must not carry another part's shadow
         for n in m.node_tree.nodes:
             if n.type == "AMBIENT_OCCLUSION":
                 n.only_local = True
 
-    unwrap(lo_meshes)
+    unwrap(lo_meshes, blk in TIGHT)
     B.setup_render(sc)           # GPU device; the studio lights do not matter for these bake types
     sc.cycles.samples = SAMPLES
     sc.cycles.use_denoising = False
@@ -236,19 +245,19 @@ def bake_block(blk):
     alb = new_image(blk + "_bakeAlbedo", res, (0.2, 0.2, 0.2, 1), False)
     set_target(mats, alb)
     route(mats, "Base Color", True)
-    bake_pass(pairs, "EMIT")
+    bake_pass(pairs, "EMIT", CAGE.get(blk, 0.008), 2 if blk in TIGHT else 12)
     route(mats, "Base Color", False)
     rough = new_image(blk + "_bakeRough", res, (0.6, 0.6, 0.6, 1), True)
     set_target(mats, rough)
-    bake_pass(pairs, "ROUGHNESS")
+    bake_pass(pairs, "ROUGHNESS", CAGE.get(blk, 0.008), 2 if blk in TIGHT else 12)
     metal = new_image(blk + "_bakeMetal", res, (0, 0, 0, 1), True)
     set_target(mats, metal)
     route(mats, "Metallic", True)
-    bake_pass(pairs, "EMIT")
+    bake_pass(pairs, "EMIT", CAGE.get(blk, 0.008), 2 if blk in TIGHT else 12)
     route(mats, "Metallic", False)
     nrm = new_image(blk + "_bakeNormal", res, (0.5, 0.5, 1.0, 1), True)
     set_target(mats, nrm)
-    bake_pass(pairs, "NORMAL", normal_space="TANGENT")
+    bake_pass(pairs, "NORMAL", CAGE.get(blk, 0.008), 2 if blk in TIGHT else 12, normal_space="TANGENT")
 
     # maps in the layout FeBuild expects
     p = lambda n: os.path.join(hd, "%s_%s.png" % (blk, n))  # noqa: E731
@@ -287,7 +296,7 @@ def bake_block(blk):
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(hd, blk + "_HD.blend"), compress=True)
     export_fbx(os.path.join(hd, blk + "_HD.fbx"), lo_all)
     with open(os.path.join(hd, "relatorio.json"), "w", encoding="utf-8") as f:
-        json.dump({"block": blk, "source": "Art/feHD2/build_feHD2.py + bake_feHD2.py", "triangles": total,
+        json.dump({"block": blk, "source": "Art/feHD2/%s + bake_feHD2.py" % ("build_steam_engine.py" if blk == "feSteamEngine" else "build_feHD2.py"), "triangles": total,
                    "atlas": res, "bake_samples": SAMPLES, "parts": parts}, f, indent=1)
     print("[bake] %s: %d triangles, atlas %d, %.0fs" % (blk, total, res, time.time() - t_start), flush=True)
 

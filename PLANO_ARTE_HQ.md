@@ -88,4 +88,5 @@ Feito em 2026-12-16 (itens 1, 2 e 4, sem o teste no jogo): `Art/feHD2/bake_feHD2
 
 Segundo lote feito em 2026-12-16 (`Art/feHD2/build_power.py`): Motor a Vapor, Cano, Cano de Alta Pressão, os três
 Motores Elétricos, os dois Dínamos, Inversor de Giro e Fundição, com os efeitos de fogo, vapor e metal revistos
-(ver `Art/feHD/README.md`). Faltam deste plano: Caixa de Velocidade, Regulador de Torque, Medidor de Torque.
+(ver `Art/feHD/README.md`). O Motor a Vapor ganhou depois um terceiro visual (`Art/feHD2/build_steam_engine.py`; método em
+`Art/feHD2/README.md`). Faltam deste plano: Caixa de Velocidade, Regulador de Torque, Medidor de Torque.

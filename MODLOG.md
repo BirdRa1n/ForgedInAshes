@@ -1802,3 +1802,29 @@ Pedido: revisar o Motor a Vapor, que tinha conexões de canos e esteiras mal pos
   `FeSpin_SteamFlywheel` achado. Ícone e GLB (1,6 MB, HTTP 200) refeitos; `assets.py push`, `verify` 0 problema;
   validadores 780/0, 243/0, 23/23, cobertura ok. **Não verificado no jogo** (conferir canos encaixando nas 5 faces
   de água/vapor e a esteira chegando nas bocas de cima).
+
+## 2026-12-16 — Motor a Vapor: terceiro visual ("gerador de fábrica recuperado"), feito por script com texturas CC0
+
+Pedido: reimaginar o Motor a Vapor respeitando os lados de conexão e a estética do jogo, só no Blender, com texturas
+públicas de alta qualidade, sem nada flutuando e com movimento realista; documentar o método para outros agentes.
+
+- **Novo:** `Art/feHD2/build_steam_engine.py` (substitui o construtor de `feSteamEngine` do `build_power.py`),
+  `fetch_textures.py` (ambientCG e Poly Haven, CC0, em `Art/_textures`, fora do git e do S3), `check_steam_engine.py`
+  (revisão mecânica), `photo_steam_engine.py` (fotos). Guia: `Art/feHD2/README.md`; design em
+  `docs/superpowers/specs/2026-12-16-steam-engine-redesign-design.md`. Receita, IDs, portas e C# não mudaram.
+- **Máquina:** caldeira rebitada atravessada atrás, um silo de carvão fechado por lado descendo até a fornalha, motor
+  vertical de 2 cilindros com janelas, válvulas de gaveta movidas por excêntricos (`FeCrankPin/Crosshead/Conrod_3/4`),
+  regulador com correia (`FeSpin_x1.08_GovPulley`), volante com grade, tanque, tambor de óleo.
+- **Verificado por medição (código atual):** 2.736 peças ligadas até o chassi; água, vapor e carvão com a face a menos
+  de 4 mm da porta; torque no lugar; uma volta de 10° em 10° sem colisão; pistões com curso 0,22 e gavetas 0,064;
+  limites 3×3×2.
+- **Arte enviada ao S3:** primeiro bake, 28.047 triângulos (antes 30.084; meta 8–25 mil), atlas 4K, 8 arquivos.
+- **Defeitos conhecidos do bake enviado:** parafusos e rebites com manchas pretas (passavam da gaiola de 12 mm do bake),
+  textura borrada de perto (atlas com 7% de uso, 114 px/m), curvas facetadas, triângulos pretos nos contraventos. Já
+  corrigidos nos scripts (uso perto de 50%, 300 px/m num teste de empacotamento; 27.935 triângulos), mas o segundo bake
+  foi interrompido: **o resultado corrigido ainda não foi visto**.
+- **Próximo passo (outro PC):** `python Art/feHD2/fetch_textures.py`; bake
+  (`blender -b --factory-startup --python Art/feHD2/bake_feHD2.py -- feSteamEngine --samples 12`); conferir as fotos;
+  `assets.py push`; `fe.bat modelos`, `icones` e `site` com `-Modelos feSteamEngine`. O bundle, o ícone e o GLB do site
+  ainda são os do visual anterior.
+- **Não verificado no jogo.**
