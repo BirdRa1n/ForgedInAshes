@@ -1844,3 +1844,17 @@ Pedido: `fe.bat` → 4 (tudo) parou no passo 3 com só `python.exe : Traceback (
 - **Verificado:** com o 3.15 na frente do PATH, escolheu o 3.12 e os 4 validadores passaram (780/0, 243/0, 23/23,
   cobertura 0); forçando o 3.15 aparece `No module named 'lxml'` sem abortar; `fe.bat estado` mostra "Ícones: em dia".
   O `fe.bat mod` completo (compilar e instalar) não foi rodado aqui.
+
+## 2026-12-26 — Levantamento dos modelos que faltam refazer no padrão HQ
+
+Pedido: documentar os modelos pendentes de refazer, sem contar os 15 já refeitos.
+
+- **`tools/list_remodel.py`** (novo) gera **`PENDENCIAS_MODELOS_HQ.md`**: 133 de 148 modelos de bloco pendentes, por
+  grupo, com nome no jogo, versão atual e triângulos (23 ainda sem HD, 110 da primeira geração). Lê `blocks.xml` e
+  `assets.lock.json`; um modelo sai da lista quando tem `hd2/` e `hd/` no lock. Só biblioteca padrão e sem os XML do
+  jogo, então roda também no Mac (o `list_assets.py` precisa do jogo instalado).
+- O `PENDENCIAS_ASSETS.md` dizia zero porque só confere se o bloco tem modelo próprio, não a qualidade.
+- Links em `AGENTS.md`, `tools/AGENTS.md` e `docs/*/development.md`.
+- **Achado, não corrigido:** a chave `feValveCheck` aparece duas vezes no `Localization.csv` (linhas 532, nome do bloco, e
+  756, texto da interface): conferir no jogo se o nome da Válvula de Retenção sai trocado.
+- **Verificado:** todo modelo do `blocks.xml` caiu em um grupo ("0 without a group").

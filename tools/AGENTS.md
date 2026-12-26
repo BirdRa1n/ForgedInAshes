@@ -15,6 +15,7 @@ paths, game XML loading) are in `fe_common.py`; the game path comes from `game_p
 | `check_phase3.py` | Progression / recipe rules | All rules must pass |
 | `check_coverage.py` | Every vanilla craftable item has a path | |
 | `list_assets.py` | Missing models / icons → `PENDENCIAS_ASSETS.md` | |
+| `list_remodel.py` | Models still to rebuild to the HQ standard → `PENDENCIAS_MODELOS_HQ.md` (no game needed) | |
 | `gen_chain.py` | Production chains (blocks, items, recipes, localization, processes) | Writes only between `BEGIN/END GENERATED`; reuses own prefab/icon when the asset exists |
 | `gen_ui.py` | XUi windows | |
 | `gen_site.py` | `site/public/data/mod.json` + site icons | |

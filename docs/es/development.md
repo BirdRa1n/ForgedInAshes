@@ -122,6 +122,7 @@ Ejecútalos antes de cada commit (`fe.bat mod` ejecuta los cuatro primeros):
 | `tools/check_phase3.py` | Reglas de progresión y recetas |
 | `tools/check_coverage.py` | Cada objeto fabricable del juego tiene un camino de producción |
 | `tools/list_assets.py` | Bloques y objetos que aún no tienen modelo o icono (`PENDENCIAS_ASSETS.md`) |
+| `tools/list_remodel.py` | Modelos que aún hay que rehacer con el estándar HQ (`PENDENCIAS_MODELOS_HQ.md`) |
 | `tools/check_log.py` | Busca errores del mod en un registro del juego |
 
 ## Generadores de datos

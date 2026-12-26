@@ -29,7 +29,8 @@ from Blender models (`Art/`), and a tutorial website generated from the mod data
   comes from the **modular power plant** (fireboxes, boiler drums, turbines, dynamos).
 - **No lava.** Keep it grounded ("Create-like, with feet on the ground").
 - **Trains come late. Multiplayer fixes come last.**
-- 3D models may stay pending while code and logic advance; list them in `PENDENCIAS_ASSETS.md`.
+- 3D models may stay pending while code and logic advance; list them in `PENDENCIAS_ASSETS.md`. Models that
+  exist but must be rebuilt to the HQ standard are in `PENDENCIAS_MODELOS_HQ.md` (`python tools/list_remodel.py`).
 
 ## Hard rules
 
@@ -81,4 +82,4 @@ powershell -File tools\il_inspect.ps1 -Method 'Type::Method'   # read the game's
 | [`site/`](site/AGENTS.md) | Tutorial website |
 | [`docs/`](docs/AGENTS.md) | Documentation in en · pt-BR · es |
 | `MODLOG.md` | Engineering journal — read the latest entries before starting |
-| `PLANO_*.md`, `TESTE_GERAL.md`, `PENDENCIAS_ASSETS.md` | Plans, in-game test checklist, pending assets (Portuguese) |
+| `PLANO_*.md`, `TESTE_GERAL.md`, `PENDENCIAS_*.md` | Plans, in-game test checklist, pending assets and models to rebuild (Portuguese) |

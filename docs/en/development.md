@@ -120,6 +120,7 @@ Run them before every commit (`fe.bat mod` runs the first four):
 | `tools/check_phase3.py` | Progression and recipe rules |
 | `tools/check_coverage.py` | Every vanilla craftable item has a production path |
 | `tools/list_assets.py` | Blocks and items still missing a model or an icon (`PENDENCIAS_ASSETS.md`) |
+| `tools/list_remodel.py` | Models still to rebuild to the HQ standard (`PENDENCIAS_MODELOS_HQ.md`) |
 | `tools/check_log.py` | Scans a game log for mod errors |
 
 ## Data generators
