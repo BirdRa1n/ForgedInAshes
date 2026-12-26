@@ -1,0 +1,125 @@
+{
+ "block": "feCrank",
+ "triangles": 67084,
+ "parts": {
+  "feCrank_Base": {
+   "tris": 45944,
+   "materials": [
+    "feSE_FrameSteel",
+    "feEN_Timber",
+    "feSE_Bolt",
+    "feSE_GreenPaint",
+    "feSE_DarkSteel",
+    "feSE_CastIron",
+    "feSE_Bronze",
+    "feSE_Bronze",
+    "feSE_MachinedSteel",
+    "feEN_BluePaint",
+    "feSE_Copper",
+    "feSE_MarkBlack",
+    "feHD3_Winding",
+    "feSE_Soot",
+    "feHD3_Slate",
+    "feHD3_Rubber",
+    "feHD3_PorcelainBrown",
+    "feSE_DialFace",
+    "feSE_RedPaint",
+    "feSE_YellowPaint",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "feCrank_Battery": {
+   "tris": 2664,
+   "materials": [
+    "feSE_MarkBlack",
+    "feHD3_Slate",
+    "feSE_YellowPaint",
+    "feSE_RedPaint",
+    "feSE_DarkSteel",
+    "feSE_Copper"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "feCrank_DynamoPulley": {
+   "tris": 2696,
+   "materials": [
+    "feSE_CastIron",
+    "feSE_MachinedSteel",
+    "feSE_Bolt",
+    "feSE_Soot"
+   ],
+   "pivot": [
+    0.0,
+    0.42,
+    0.17
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "feCrank_Module": {
+   "tris": 2992,
+   "materials": [
+    "feSE_DarkSteel",
+    "feSE_YellowPaint",
+    "feHD3_Slate",
+    "feSE_Bronze"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "feCrank_Rotor": {
+   "tris": 12788,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_CastIron",
+    "feSE_DarkSteel",
+    "feSE_Bolt",
+    "feEN_Timber"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.62
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "WireOffset": {
+   "type": "EMPTY"
+  }
+ },
+ "builder": "Art/feHD2/build_energy.py"
+}

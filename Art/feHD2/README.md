@@ -13,6 +13,9 @@ and a second script checks the mechanics.
 | `fetch_textures.py` | Downloads the CC0 scans to `Art/_textures` (not in git, not in S3) |
 | `check_steam_engine.py` | Measures floating pieces, ports, one full turn, names, bounds |
 | `bake_feHD2.py` | Detailed mesh -> game mesh + 4K atlas + FBX |
+| `energy_common.py` | Shared machine elements of the "Energia e torque" batch: paints, timber, gears, flywheels, links, belts, ports |
+| `build_energy.py` / `build_plant.py` | The 16 models of that batch: gearboxes and engines / water, wind, bus and steam plant |
+| `check_energy.py` | The same measurements for any block of those two files, 1 to 5 s per block (table `SPEC`) |
 | `photo_steam_engine.py` | Lit photos of the baked game model |
 
 ## Commands
@@ -25,6 +28,16 @@ blender -b --factory-startup --python Art/feHD2/check_steam_engine.py
 blender -b --factory-startup --python Art/feHD2/bake_feHD2.py -- feSteamEngine --samples 12
 blender -b --factory-startup --python Art/feHD2/photo_steam_engine.py -- <out_dir> --samples 96
 ```
+
+For the "Energia e torque" batch (no block name = all of them):
+
+```text
+blender -b --factory-startup --python Art/feHD2/check_energy.py -- feSteamTurbine
+blender -b --factory-startup --python Art/feHD2/build_plant.py -- feSteamTurbine --samples 20 --out <dir>
+blender -b --factory-startup --python Art/feHD2/bake_feHD2.py -- feSteamTurbine --samples 16
+```
+
+`--out` renders quick previews only; without it the script writes `Art/<block>/hd2/`.
 
 On an Apple GPU the bake took 13 minutes and eight photos 6 minutes.
 
@@ -75,7 +88,8 @@ Renders hide mistakes. `check_steam_engine.py` found 64 floating pieces in a dra
    bearing, gland or pin;
 4. checks names, the zero root transform and the bounds.
 
-Run it after every geometry change. For a new machine, copy it and replace the port table and `expected()`.
+Run it after every geometry change. For a new machine, add it to a `BUILDERS` table and write its `SPEC` entry (names,
+ports, allowed contacts) for `check_energy.py`; every contact without a rule is a failure.
 
 ### 6. Bake, then look at the game model up close
 

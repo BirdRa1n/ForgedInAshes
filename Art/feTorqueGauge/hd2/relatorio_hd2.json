@@ -1,0 +1,152 @@
+{
+ "block": "feTorqueGauge",
+ "triangles": 107880,
+ "parts": {
+  "feTorqueGauge_Base": {
+   "tris": 54168,
+   "materials": [
+    "feEN_CreamPaint",
+    "feSE_Bolt",
+    "feSE_Bronze",
+    "feSE_Bronze",
+    "feSE_FrameSteel",
+    "feSE_DialFace",
+    "feSE_MarkBlack",
+    "feSE_RedPaint",
+    "feSE_MachinedSteel",
+    "feSE_Copper",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_Gauge1": {
+   "tris": 8940,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_Gauge2": {
+   "tris": 8940,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  "FeSpin_Gauge3": {
+   "tris": 8940,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  "FeSpin_Gauge4": {
+   "tris": 8940,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  "FeSpin_Gauge5": {
+   "tris": 8940,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_Gauge6": {
+   "tris": 8940,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    -90.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x0.25_GaugeDial": {
+   "tris": 72,
+   "materials": [
+    "feSE_RedPaint",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.165,
+    -0.2783,
+    0.7783
+   ],
+   "rot": [
+    45.0,
+    0.0,
+    180.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_energy.py"
+}

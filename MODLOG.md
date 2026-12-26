@@ -1858,3 +1858,29 @@ Pedido: documentar os modelos pendentes de refazer, sem contar os 15 já refeito
 - **Achado, não corrigido:** a chave `feValveCheck` aparece duas vezes no `Localization.csv` (linhas 532, nome do bloco, e
   756, texto da interface): conferir no jogo se o nome da Válvula de Retenção sai trocado.
 - **Verificado:** todo modelo do `blocks.xml` caiu em um grupo ("0 without a group").
+
+## 2026-12-26 — Energia e torque: 16 modelos refeitos por script (bake e S3 pendentes)
+
+Pedido: refazer o grupo "Energia e torque" com modelos mais lógicos, detalhados e com peças móveis fiéis à realidade.
+Feito num Mac, só com o Blender (sem Unity e sem o jogo).
+
+- **`Art/feHD2/energy_common.py`** (peças comuns: tintas, madeira, engrenagens, volantes, bielas, correias, portas),
+  **`build_energy.py`** e **`build_plant.py`** (os 16 modelos). Nomes `fe*`, portas e contratos do código mantidos.
+  - Caixa de Velocidade: engrenamento constante, um par por marcha. Regulador: embreagem de fricção com mola. Medidor:
+    dois mostradores. Manivela: volante, correia e dínamo com bateria.
+  - Motores: a carvão (caldeira + máquina vertical, biela e gaveta), a gasolina (dois volantes, engrenagem do comando a
+    meia rotação), a gás (dois cilindros a ar). Gerador a Carvão: caldeira, máquina fechada, engrenagem 2:1 e dínamo.
+  - Roda d'Água e Moinho de madeira (o eixo das velas passou a z 0,5, igual ao do eixo de saída). Barramento: quadro de
+    ardósia com chaves faca. Tambor e Fornalha de Caldeira, Turbina De Laval com redução 8:1, Condensadora a ar com
+    ventilador, Queimador a Gás.
+- **`check_energy.py`** (novo): peças soltas, colisões numa volta de 15° em 15°, portas (4 mm), nomes e limites.
+  Achou, entre outros, bielas batendo nas guias e vigas dentro do acoplamento; tudo corrigido.
+- **`bake_feHD2.py`**: registra os 16 (UV densa, gaiola de 12 mm) e grava o script de origem certo no relatório.
+- **Verificado:** os 16 passam no `check_energy.py`; 5,4 a 21 mil triângulos de jogo, exceto a Caixa de Velocidade (30 mil,
+  acima da meta de 25 mil). Imagens de frente vistas nos 16.
+- **Bake 4K:** só o Queimador a Gás foi feito (18 min). Faltam os outros 15.
+- **Falta:** aprovação das imagens, `assets.py push` (por isso `PENDENCIAS_MODELOS_HQ.md` ainda lista os 16) e, no PC
+  Windows, `fe.bat modelos`, `icones` e `site`. Os validadores não rodaram aqui (faltam `lxml` e o jogo).
+- **Achado, não corrigido:** no Gerador a Carvão o `FxVisual` liga fumaça e giro, mas não o brilho (`fx_glow`) da porta da
+  fornalha.
+- **Não verificado no jogo.**

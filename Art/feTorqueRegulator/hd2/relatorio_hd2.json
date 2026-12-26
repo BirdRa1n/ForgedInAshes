@@ -1,0 +1,91 @@
+{
+ "block": "feTorqueRegulator",
+ "triangles": 138612,
+ "parts": {
+  "feTorqueRegulator_Base": {
+   "tris": 53136,
+   "materials": [
+    "feSE_FrameSteel",
+    "feSE_Bolt",
+    "feEN_BluePaint",
+    "feSE_Bronze",
+    "feSE_Bronze",
+    "feSE_YellowPaint",
+    "feSE_MachinedSteel",
+    "feSE_RedPaint",
+    "feSE_MarkBlack",
+    "feSE_DarkSteel",
+    "feSE_DarkSteel",
+    "feSE_YellowPaint"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x1.5_Governor": {
+   "tris": 3244,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bronze",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.0,
+    0.205,
+    0.7
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpinIn_Regulator": {
+   "tris": 23756,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bolt",
+    "feSE_CastIron"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpinOut_Regulator": {
+   "tris": 58476,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bolt",
+    "feSE_DarkSteel",
+    "feHD2_FrictionLining",
+    "feSE_CastIron",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_energy.py"
+}

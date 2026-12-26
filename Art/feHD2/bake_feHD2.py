@@ -29,6 +29,8 @@ sys.path.insert(0, HERE)
 import build_feHD2 as B  # noqa: E402
 import build_power  # noqa: E402,F401  (second batch: registers its builders and materials into B)
 import build_steam_engine  # noqa: E402,F401  (feSteamEngine, third look: scanned CC0 materials)
+import build_energy  # noqa: E402  ("Energia e torque" batch, on the same scans)
+import build_plant  # noqa: E402
 
 ARGV = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 BLOCKS = [a for a in ARGV if a in B.BUILDERS] or B.ALL
@@ -36,8 +38,11 @@ SAMPLES = int(ARGV[ARGV.index("--samples") + 1]) if "--samples" in ARGV else 48
 RES_ARG = int(ARGV[ARGV.index("--res") + 1]) if "--res" in ARGV else 0
 RES = {"feShaft": 2048, "fePipe": 2048, "fePipeHP": 2048}          # everything else 4096
 GAME_SEG = 0.5
-TIGHT = {"feSteamEngine"}             # dense UV packing (see unwrap); the others keep the atlas they shipped with
-CAGE = {"feSteamEngine": 0.012}        # rivets stand 9 mm proud; everything else 8 mm
+ENERGY = {b: "build_energy.py" for b in build_energy.BUILDERS}
+ENERGY.update({b: "build_plant.py" for b in build_plant.BUILDERS})
+SOURCE = dict(ENERGY, feSteamEngine="build_steam_engine.py")
+TIGHT = {"feSteamEngine"} | set(ENERGY)             # dense UV packing (see unwrap); the others keep the atlas they shipped with
+CAGE = dict({"feSteamEngine": 0.012}, **{b: 0.012 for b in ENERGY})        # rivets stand 9 mm proud; everything else 8 mm
 
 
 def hierarchy(root):
@@ -296,7 +301,7 @@ def bake_block(blk):
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(hd, blk + "_HD.blend"), compress=True)
     export_fbx(os.path.join(hd, blk + "_HD.fbx"), lo_all)
     with open(os.path.join(hd, "relatorio.json"), "w", encoding="utf-8") as f:
-        json.dump({"block": blk, "source": "Art/feHD2/%s + bake_feHD2.py" % ("build_steam_engine.py" if blk == "feSteamEngine" else "build_feHD2.py"), "triangles": total,
+        json.dump({"block": blk, "source": "Art/feHD2/%s + bake_feHD2.py" % SOURCE.get(blk, "build_feHD2.py"), "triangles": total,
                    "atlas": res, "bake_samples": SAMPLES, "parts": parts}, f, indent=1)
     print("[bake] %s: %d triangles, atlas %d, %.0fs" % (blk, total, res, time.time() - t_start), flush=True)
 

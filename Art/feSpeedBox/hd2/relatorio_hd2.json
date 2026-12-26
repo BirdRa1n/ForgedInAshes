@@ -1,0 +1,140 @@
+{
+ "block": "feSpeedBox",
+ "triangles": 212728,
+ "parts": {
+  "feSpeedBox_Base": {
+   "tris": 43912,
+   "materials": [
+    "feSE_FrameSteel",
+    "feSE_Bolt",
+    "feSE_GreenPaint",
+    "feSE_Bronze",
+    "feSE_Bronze",
+    "feSE_DarkSteel",
+    "feSE_MachinedSteel",
+    "feSE_YellowPaint",
+    "feSE_CastIron",
+    "feSE_MarkBlack",
+    "feHD3_Glass",
+    "feSE_DarkSteel",
+    "feSE_YellowPaint"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x0.5_GearLow": {
+   "tris": 23544,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Soot",
+    "feSE_Bronze"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x2_GearMid": {
+   "tris": 20144,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bronze"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x2_Rev_Layshaft": {
+   "tris": 61632,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Soot"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.31
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x4_GearHigh": {
+   "tris": 13984,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bronze"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpinIn_SpeedBox": {
+   "tris": 33276,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bolt",
+    "feSE_Soot"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpinOut_SpeedBox": {
+   "tris": 16236,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bolt",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_energy.py"
+}
