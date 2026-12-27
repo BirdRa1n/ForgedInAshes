@@ -1,0 +1,85 @@
+{
+ "block": "feBoilerFirebox",
+ "triangles": 73104,
+ "parts": {
+  "feBoilerFirebox_Base": {
+   "tris": 65592,
+   "materials": [
+    "feSE_FrameSteel",
+    "feHD3_BrickRed",
+    "feHD3_Firebrick",
+    "feSE_CastIron",
+    "feSE_Soot",
+    "feSE_DarkSteel",
+    "feSE_GreenPaint",
+    "feSE_Bolt",
+    "feHD_Glow",
+    "feSE_MachinedSteel",
+    "feSE_Bronze",
+    "feSE_DarkSteel",
+    "feSE_StackSteel",
+    "feSE_PipeSteel",
+    "feSE_Copper",
+    "feSE_RedPaint",
+    "feEN_GreyPaint",
+    "feSE_Coal",
+    "feEN_BluePaint",
+    "feHD2_MarkGreen",
+    "feHD2_MarkRed",
+    "feHD3_Rubber",
+    "feSE_YellowPaint"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFx_Fire_1": {
+   "type": "EMPTY"
+  },
+  "FeFx_Smoke_1": {
+   "type": "EMPTY"
+  },
+  "FeWorkSpin_x0.6_Stoker": {
+   "tris": 2644,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.313,
+    -0.2,
+    0.235
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  "FeWorkSpin_x6_Blower": {
+   "tris": 4868,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_CastIron"
+   ],
+   "pivot": [
+    0.335,
+    0.215,
+    0.235
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_plant.py"
+}

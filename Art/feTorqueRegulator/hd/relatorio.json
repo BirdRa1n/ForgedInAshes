@@ -1,0 +1,73 @@
+{
+ "block": "feTorqueRegulator",
+ "source": "Art/feHD2/build_energy.py + bake_feHD2.py",
+ "triangles": 14650,
+ "atlas": 4096,
+ "bake_samples": 16,
+ "parts": {
+  "feTorqueRegulator_Base": {
+   "tris": 4218,
+   "materials": [
+    "feTorqueRegulator_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x1.5_Governor": {
+   "tris": 524,
+   "materials": [
+    "feTorqueRegulator_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.205,
+    0.7
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpinIn_Regulator": {
+   "tris": 3712,
+   "materials": [
+    "feTorqueRegulator_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpinOut_Regulator": {
+   "tris": 6196,
+   "materials": [
+    "feTorqueRegulator_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

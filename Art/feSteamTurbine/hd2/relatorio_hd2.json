@@ -1,0 +1,158 @@
+{
+ "block": "feSteamTurbine",
+ "triangles": 186400,
+ "parts": {
+  "feSteamTurbine_Base": {
+   "tris": 109856,
+   "materials": [
+    "feSE_FrameSteel",
+    "feSE_Bolt",
+    "feSE_TreadPlate",
+    "feSE_GreenPaint",
+    "feSE_Bronze",
+    "feSE_Bronze",
+    "feSE_CastIron",
+    "feSE_YellowPaint",
+    "feSE_BurntSteel",
+    "feSE_Copper",
+    "feSE_DarkSteel",
+    "feSE_DarkSteel",
+    "feSE_PipeSteel",
+    "feSE_MachinedSteel",
+    "feSE_RedPaint",
+    "feSE_DialFace",
+    "feSE_MarkBlack",
+    "feHD3_Glass",
+    "feSE_YellowPaint"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeConrod_1": {
+   "tris": 3220,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bronze",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    -0.3,
+    0.0,
+    0.267
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCrankPin_1": {
+   "type": "EMPTY"
+  },
+  "FeCrosshead_1": {
+   "tris": 436,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    -0.3,
+    0.0,
+    0.267
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFx_Steam_1": {
+   "type": "EMPTY"
+  },
+  "FeFx_Steam_2": {
+   "type": "EMPTY"
+  },
+  "FeNeedle_Steam": {
+   "tris": 48,
+   "materials": [
+    "feHD2_MarkRed",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    -0.33,
+    -0.2985,
+    0.64
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    180.0
+   ]
+  },
+  "FeSpin_PumpCrank": {
+   "tris": 56180,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bolt",
+    "feSE_Soot",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  "FeSpin_x2_Governor": {
+   "tris": 3244,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bronze",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    -0.348,
+    0.255,
+    0.561
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x8_Rev_Rotor": {
+   "tris": 13416,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_DarkSteel",
+    "feHD3_Rubber",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.77
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_plant.py"
+}

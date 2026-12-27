@@ -1884,3 +1884,30 @@ Feito num Mac, só com o Blender (sem Unity e sem o jogo).
 - **Achado, não corrigido:** no Gerador a Carvão o `FxVisual` liga fumaça e giro, mas não o brilho (`fx_glow`) da porta da
   fornalha.
 - **Não verificado no jogo.**
+
+## 2026-12-26 — Esteiras e itens: 16 modelos refeitos por script (bake e S3 pendentes)
+
+Pedido: refazer o grupo "Esteiras e itens" no mesmo padrão do "Energia e torque". Feito no Mac, só com o Blender.
+
+- **`Art/feHD2/belt_common.py`** (banda, canais, guardas, tambores, caixas de corrente, pórticos), **`build_belts.py`**
+  (Esteira, Subida, Descida, Duto, Suporte, Divisor, Comporta, Contadora, Túnel) e **`build_logistics.py`** (Armazém,
+  Cofre, Calha, Depósito, Funil, Braço, Aplicador). IDs, portas e nomes `fe*` lidos pelo código mantidos.
+  - A banda agora é uma volta completa: corre por cima, contorna os tambores e volta por baixo. Curvas com roletes e
+    canal curvo; as rampas ganharam tambores que giram (`FeSpin_BeltDrum`).
+  - Comporta: pórtico com cancela articulada (`FeLever_BeltGate`). Divisor: seletor giratório. Braço: base giratória com
+    coroa, paralelogramo e contrapeso. Aplicador: cabeçote que desce em duas colunas-guia.
+- **Partes retiradas:** `FeBeltFill_*` e `FeJunctionWedge`. O `Belt.cs` nunca mostrava as primeiras e testa nulo nas duas.
+- **`bake_feHD2.py`**: a banda fica fora do atlas, com o material `feBelt_Band` e o UV próprio no primeiro mapa (o único
+  que o Unity lê). **`check_energy.py`**: mede também cancela, braço e cabeçote ao longo do curso.
+- **Bake com nome desconhecido agora aborta.** Antes caía em "todos os blocos": num teste, regravou `feShaft`,
+  `feCogwheel` e os mapas do `feGearbox` em 256 px. Restaurados com `assets.py pull --force`; hashes iguais aos do lock.
+- **Faces viradas para dentro (achado no bake de teste):** `bm_prism` não corrigia o sentido das faces quando recebia uma
+  matriz espelhada (`XZ`), e o corte de faces escondidas apagava essas peças só na malha de jogo. Atingia 15 dos 32
+  modelos dos dois lotes, inclusive Caixa de Velocidade, Manivela, os três motores e o Gerador a Carvão, já commitados. As
+  prévias não mostravam. Corrigido em `build_feHD2.py`; o `check_energy.py` agora mede isso.
+- **`unstack`**: afasta décimos de milímetro as chapas no mesmo plano, que apareciam como manchas pretas.
+- **Verificado:** os 32 modelos dos dois lotes passam no `check_energy.py`; imagens da malha detalhada e da malha de jogo
+  vistas nos 16; 1,6 a 17 mil triângulos. Banda conferida no `.blend` e no FBX da Esteira num bake de 256 px.
+- **Falta:** terminar o bake 4K, aprovação das imagens, `assets.py push` e, no PC Windows, `fe.bat modelos`, `icones` e
+  `site`. Os validadores não rodaram aqui (faltam `lxml` e o jogo).
+- **Não verificado no jogo.**

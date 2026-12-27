@@ -68,3 +68,6 @@ que ele terá naquela posição e rotação (curva, divisão, esteira larga, tra
   precisam ser baixados para 0,18 m.
 - Testar no jogo: altura dos itens, animação das travessas e da curva, sentido de giro dos roletes, tração só
   ao lado do eixo.
+
+**2026-12-26:** o modelo novo (`Art/feHD2/build_belts.py`) não tem mais `FeBeltFill_*` nem `FeJunctionWedge`: o `Belt.cs`
+nunca mostrava as primeiras e testa nulo nas duas. As outras partes desta tabela continuam com o mesmo nome.

@@ -1,0 +1,121 @@
+{
+ "block": "feGasEngine",
+ "triangles": 120244,
+ "parts": {
+  "feGasEngine_Base": {
+   "tris": 41144,
+   "materials": [
+    "feEN_Timber",
+    "feSE_DarkSteel",
+    "feSE_FrameSteel",
+    "feSE_Bolt",
+    "feEN_OxidePaint",
+    "feSE_Bronze",
+    "feSE_Bronze",
+    "feHD_Liquid",
+    "feSE_CastIron",
+    "feSE_MachinedSteel",
+    "feSE_DarkSteel",
+    "feHD3_PorcelainBrown",
+    "feSE_Copper",
+    "feSE_StackSteel",
+    "feSE_RedPaint",
+    "feHD3_Glass",
+    "feSE_MarkBlack",
+    "feHD3_Rubber",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeConrod_1": {
+   "tris": 3220,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bronze",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.245,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCrankPin_1": {
+   "type": "EMPTY"
+  },
+  "FeCrosshead_1": {
+   "tris": 5604,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.245,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFx_Smoke_1": {
+   "type": "EMPTY"
+  },
+  "FeSpin_EngineCrank": {
+   "tris": 46044,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bolt",
+    "feSE_CastIron",
+    "feSE_DarkSteel",
+    "feSE_Bronze"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x0.5_Rev_CamGear": {
+   "tris": 24232,
+   "materials": [
+    "feSE_CastIron",
+    "feSE_Soot",
+    "feSE_MachinedSteel",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.18,
+    -0.232,
+    0.3918
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_energy.py"
+}

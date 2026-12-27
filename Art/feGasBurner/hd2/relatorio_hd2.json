@@ -1,0 +1,51 @@
+{
+ "block": "feGasBurner",
+ "triangles": 69980,
+ "parts": {
+  "feGasBurner_Base": {
+   "tris": 69980,
+   "materials": [
+    "feSE_FrameSteel",
+    "feSE_Bolt",
+    "feEN_OxidePaint",
+    "feSE_MachinedSteel",
+    "feSE_BurntSteel",
+    "feSE_CastIron",
+    "feEN_Quarl",
+    "feSE_Soot",
+    "feHD_Glow",
+    "feHD3_PorcelainBrown",
+    "feSE_DarkSteel",
+    "feSE_Bronze",
+    "feSE_Bronze",
+    "feSE_MarkBlack",
+    "feSE_PipeSteel",
+    "feSE_RedPaint",
+    "feEN_GreyPaint",
+    "feSE_Copper",
+    "feSE_DialFace",
+    "feSE_Coal",
+    "feSE_StackSteel",
+    "feSE_DarkSteel",
+    "feSE_YellowPaint"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFx_Fire_1": {
+   "type": "EMPTY"
+  },
+  "FeFx_Smoke_1": {
+   "type": "EMPTY"
+  }
+ },
+ "builder": "Art/feHD2/build_plant.py"
+}

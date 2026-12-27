@@ -1,0 +1,158 @@
+{
+ "block": "feGasMotor",
+ "triangles": 151708,
+ "parts": {
+  "feGasMotor_Base": {
+   "tris": 105388,
+   "materials": [
+    "feSE_FrameSteel",
+    "feSE_Bolt",
+    "feEN_OchrePaint",
+    "feSE_CastIron",
+    "feSE_Bronze",
+    "feSE_Bronze",
+    "feEN_GreyPaint",
+    "feSE_MachinedSteel",
+    "feHD3_PorcelainBrown",
+    "feSE_BurntSteel",
+    "feSE_StackSteel",
+    "feSE_DarkSteel",
+    "feEN_BluePaint",
+    "feHD3_Rubber",
+    "feSE_RedPaint",
+    "feSE_Copper",
+    "feSE_DialFace",
+    "feSE_MarkBlack",
+    "feSE_YellowPaint",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeConrod_1": {
+   "tris": 3220,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bronze",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.0,
+    -0.087,
+    0.677
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeConrod_2": {
+   "tris": 3220,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bronze",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.0,
+    0.087,
+    0.593
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCrankPin_1": {
+   "type": "EMPTY"
+  },
+  "FeCrankPin_2": {
+   "type": "EMPTY"
+  },
+  "FeCrosshead_1": {
+   "tris": 5036,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.0,
+    -0.087,
+    0.677
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCrosshead_2": {
+   "tris": 5036,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.087,
+    0.593
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFx_Smoke_1": {
+   "type": "EMPTY"
+  },
+  "FeSpin_EngineCrank": {
+   "tris": 26524,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bolt",
+    "feSE_DarkSteel",
+    "feSE_CastIron"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x2_Generator": {
+   "tris": 3284,
+   "materials": [
+    "feSE_DarkSteel",
+    "feSE_MachinedSteel",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    -0.285,
+    -0.318,
+    0.655
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_energy.py"
+}

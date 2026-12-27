@@ -464,9 +464,20 @@ def belt_port(P, at, d, depth, kind, mat="frame"):
 VIEWS = {"front": (-1.25, -1.9, 1.05), "back": (1.35, 1.7, 0.9)}
 
 
-def run(builders, source):
+def show_only(root, hide=None):
+    """Previews: hides the parts that match the regular expression `hide` (parts the game shows one at a time)."""
+    import re
+    for o in root.children_recursive:
+        o.hide_render = bool(hide and re.search(hide, o.name))
+        m = re.match(r"Fe(CurveSet|Merge)_([LR])", o.name)         # BeltParts.Apply lifts overlapping bands a few mm
+        if m:
+            o.location.z = 0.0 if not hide else {"CurveSetL": 0.003, "CurveSetR": 0.006, "MergeL": 0.004, "MergeR": 0.008}["".join(m.groups())]
+
+
+def run(builders, source, looks=None):
     """Command line of a batch module: writes Art/<block>/hd2 (blend, previews, report); with --out <dir> only quick
-    previews go there (nothing in the repo changes). --views x,y,z;x,y,z replaces the two standard views."""
+    previews go there (nothing in the repo changes). --views x,y,z;x,y,z replaces the two standard views. looks:
+    {block: {view: (direction, regular expression of the parts to hide)}} for models made of alternative parts."""
     import json
     argv = B.ARGV
     val = lambda k: argv[argv.index(k) + 1] if k in argv else None  # noqa: E731
@@ -486,9 +497,14 @@ def run(builders, source):
             B.setup_render(sc, (860, 700) if quick else (1400, 1050))
             roots = [o for o in [root] + list(root.children_recursive) if o.type == "MESH"]
             target = Vector([float(c) for c in val("--target").split(",")]) if val("--target") else None
-            for k, d in views.items():
+            for k, d in (looks or {}).get(blk, views).items():
+                if isinstance(d[1], str):
+                    d, hide = d
+                    show_only(root, hide)
+                    roots = [o for o in [root] + list(root.children_recursive) if o.type == "MESH" and not o.hide_render]
                 B.shoot(sc, os.path.join(out, "%s_%s.png" % (blk, k) if quick else "preview_%s.png" % k), d, roots,
                         fill=float(val("--fill") or 0.90), target=target)
+        show_only(root)
         if quick:
             continue
         with open(os.path.join(out, "relatorio_hd2.json"), "w", encoding="utf-8") as f:

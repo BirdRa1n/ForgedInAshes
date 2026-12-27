@@ -1,0 +1,48 @@
+{
+ "block": "feWaterWheel",
+ "triangles": 133984,
+ "parts": {
+  "feWaterWheel_Base": {
+   "tris": 31016,
+   "materials": [
+    "feEN_Timber",
+    "feSE_DarkSteel",
+    "feSE_Bolt",
+    "feSE_CastIron",
+    "feSE_Bronze",
+    "feSE_Bronze"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_Wheel": {
+   "tris": 102968,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bolt",
+    "feEN_Timber",
+    "feSE_DarkSteel",
+    "feSE_CastIron"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    1.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_plant.py"
+}

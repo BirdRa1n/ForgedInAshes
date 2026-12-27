@@ -1,0 +1,69 @@
+{
+ "block": "feWindmill",
+ "triangles": 96468,
+ "parts": {
+  "feWindmill_Base": {
+   "tris": 22484,
+   "materials": [
+    "feEN_Timber",
+    "feSE_Bolt",
+    "feSE_DarkSteel",
+    "feSE_CastIron",
+    "feSE_Bronze",
+    "feSE_Bronze",
+    "feSE_MachinedSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_Shaft": {
+   "tris": 23828,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bolt",
+    "feEN_Timber",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_WindSails": {
+   "tris": 50156,
+   "materials": [
+    "feSE_CastIron",
+    "feSE_Bolt",
+    "feEN_Timber",
+    "feSE_DarkSteel",
+    "feEN_SailCloth",
+    "feSE_MarkBlack"
+   ],
+   "pivot": [
+    0.0,
+    -0.52,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_plant.py"
+}

@@ -1,0 +1,144 @@
+{
+ "block": "feCoalGenerator",
+ "triangles": 214432,
+ "parts": {
+  "feCoalGen_Base": {
+   "tris": 156884,
+   "materials": [
+    "feSE_FrameSteel",
+    "feSE_Bolt",
+    "feSE_TreadPlate",
+    "feSE_BurntSteel",
+    "feSE_Cladding",
+    "feSE_DarkSteel",
+    "feSE_StackSteel",
+    "feSE_Soot",
+    "feSE_CastIron",
+    "feHD_Glow",
+    "feSE_MachinedSteel",
+    "feSE_Bronze",
+    "feSE_RedPaint",
+    "feHD_Liquid",
+    "feSE_DialFace",
+    "feSE_MarkBlack",
+    "feSE_Copper",
+    "feSE_Bronze",
+    "feSE_DarkSteel",
+    "feHD2_MarkGreen",
+    "feSE_GreenPaint",
+    "feHD3_Glass",
+    "feSE_PipeSteel",
+    "feEN_GreyPaint",
+    "feSE_YellowPaint",
+    "feHD3_Rubber",
+    "feHD3_Slate",
+    "feEN_BluePaint",
+    "feHD3_Winding",
+    "feHD3_PorcelainBrown",
+    "feSE_YellowPaint"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "feCoalGen_Crank": {
+   "tris": 31756,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_CastIron",
+    "feSE_Soot",
+    "feSE_Bolt",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.12,
+    0.0,
+    0.95
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "feCoalGen_DynamoRotor": {
+   "tris": 22500,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bolt",
+    "feSE_DarkSteel",
+    "feHD3_Winding",
+    "feHD3_Slate",
+    "feSE_Copper"
+   ],
+   "pivot": [
+    0.42,
+    0.0,
+    0.95
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "feCoalGen_PortIn_1": {
+   "type": "EMPTY"
+  },
+  "feCoalGen_PortOut_1": {
+   "type": "EMPTY"
+  },
+  "FeFx_Fire_1": {
+   "type": "EMPTY"
+  },
+  "FeFx_Smoke_1": {
+   "type": "EMPTY"
+  },
+  "FeNeedle_Steam": {
+   "tris": 48,
+   "materials": [
+    "feHD2_MarkRed",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    -0.47,
+    -0.3585,
+    1.15
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    180.0
+   ]
+  },
+  "FeWorkSpin_x3_Governor": {
+   "tris": 3244,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bronze",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.298,
+    -0.185,
+    1.526
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  "WireOffset": {
+   "type": "EMPTY"
+  }
+ },
+ "builder": "Art/feHD2/build_energy.py"
+}

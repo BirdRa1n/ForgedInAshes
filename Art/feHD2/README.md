@@ -15,7 +15,9 @@ and a second script checks the mechanics.
 | `bake_feHD2.py` | Detailed mesh -> game mesh + 4K atlas + FBX |
 | `energy_common.py` | Shared machine elements of the "Energia e torque" batch: paints, timber, gears, flywheels, links, belts, ports |
 | `build_energy.py` / `build_plant.py` | The 16 models of that batch: gearboxes and engines / water, wind, bus and steam plant |
-| `check_energy.py` | The same measurements for any block of those two files, 1 to 5 s per block (table `SPEC`) |
+| `belt_common.py` | Shared parts of the "Esteiras e itens" batch: the moving band and its UV, channels, guards, drums, chain guards, gantries |
+| `build_belts.py` / `build_logistics.py` | The 16 models of that batch: conveyors / crates, funnel, chute, depot, arm and deployer |
+| `check_energy.py` | The same measurements for any block of those four files, 1 to 5 s per block (table `SPEC`) |
 | `photo_steam_engine.py` | Lit photos of the baked game model |
 
 ## Commands
@@ -29,7 +31,7 @@ blender -b --factory-startup --python Art/feHD2/bake_feHD2.py -- feSteamEngine -
 blender -b --factory-startup --python Art/feHD2/photo_steam_engine.py -- <out_dir> --samples 96
 ```
 
-For the "Energia e torque" batch (no block name = all of them):
+For the "Energia e torque" and "Esteiras e itens" batches (no block name = all of them):
 
 ```text
 blender -b --factory-startup --python Art/feHD2/check_energy.py -- feSteamTurbine
@@ -38,6 +40,11 @@ blender -b --factory-startup --python Art/feHD2/bake_feHD2.py -- feSteamTurbine 
 ```
 
 `--out` renders quick previews only; without it the script writes `Art/<block>/hd2/`.
+
+A belt model holds every look of the belt at once (straight, curves, side inputs, drives); `Belt.cs` shows the parts by
+name. The table `LOOKS` says what each preview hides. The band's faces keep the material `feBelt_Band` and their own UV
+(v along the travel, tiles of 0.25 m): the bake leaves them out of the atlas and writes that UV into the first UV map,
+the one Unity reads.
 
 On an Apple GPU the bake took 13 minutes and eight photos 6 minutes.
 
@@ -99,7 +106,8 @@ Judge the **baked** model, not the detailed one. Look at whole views and at clos
 |---|---|---|
 | Bolts appear as black holes | The bolt is taller than the bake cage, so rays start inside it | Keep baked-only fasteners below the cage (`flat_nut`, 10 mm for a 12 mm cage), or model them |
 | Blurred texture in a 4K atlas | The default island margin wasted the atlas: 7 % used, 114 px/m | `TIGHT`: fixed margin, about 50 % used, 300 px/m. Keep the bake margin below half the gap |
-| Black triangles where plates cross | Coplanar faces | Offset one plate so that it rests on the other |
+| Black triangles where plates cross | Coplanar faces | Offset one plate so that it rests on the other; `belt_common.unstack` does it for a whole part |
+| Plates missing in the game model only | The piece is inside out (built through a mirrored matrix), so `cull_hidden` deletes it; Cycles does not show it | `check_energy.py` reports "inside out" |
 | Round parts look faceted | `bm_lathe` limits the segments and `B.sg` halves them again | Give more segments to what the player sees in silhouette |
 | Too many triangles | Faces buried in solids or out of sight | `cull_hidden` |
 

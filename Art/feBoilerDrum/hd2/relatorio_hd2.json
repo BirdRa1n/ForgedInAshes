@@ -1,0 +1,93 @@
+{
+ "block": "feBoilerDrum",
+ "triangles": 187592,
+ "parts": {
+  "feBoilerDrum_Base": {
+   "tris": 181876,
+   "materials": [
+    "feSE_CastIron",
+    "feSE_BurntSteel",
+    "feSE_DarkSteel",
+    "feSE_Bolt",
+    "feSE_MachinedSteel",
+    "feSE_Cladding",
+    "feSE_Bronze",
+    "feSE_PipeSteel",
+    "feSE_Bronze",
+    "feSE_RedPaint",
+    "feHD3_Glass",
+    "feSE_DialFace",
+    "feSE_MarkBlack",
+    "feSE_Copper",
+    "feSE_DarkSteel",
+    "feSE_GreenPaint"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFx_Steam_1": {
+   "type": "EMPTY"
+  },
+  "FeNeedle_Steam": {
+   "tris": 48,
+   "materials": [
+    "feHD2_MarkRed",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    -0.25,
+    -0.4405,
+    0.44
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    180.0
+   ]
+  },
+  "FeSurface_r0.22_Level": {
+   "tris": 64,
+   "materials": [
+    "feHD2_MarkRed"
+   ],
+   "pivot": [
+    0.235,
+    -0.42,
+    0.39
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeWorkSpin_x1.5_FeedPump": {
+   "tris": 5604,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_CastIron",
+    "feSE_DarkSteel",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.27,
+    0.392,
+    0.15
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_plant.py"
+}

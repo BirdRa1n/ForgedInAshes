@@ -27,11 +27,11 @@ import build_energy  # noqa: E402
 
 B = C.B
 MODULES = [build_energy]
-try:
-    import build_plant  # noqa: E402
-    MODULES.append(build_plant)
-except ImportError:
-    pass
+for _m in ("build_plant", "build_belts", "build_logistics"):
+    try:
+        MODULES.append(__import__(_m))
+    except ImportError:
+        pass
 ALL = {k: v for m in MODULES for k, v in m.BUILDERS.items()}
 SPEC = {k: v for m in MODULES for k, v in m.SPEC.items()}
 TOL = 0.0025
@@ -42,7 +42,7 @@ _real = C.materials
 def flat_materials():
     """The check needs no textures: every key becomes a plain colour."""
     keys = ("frame stack tread pipe copper cladding dialface markblack paint_oxide paint_yellow paint_yellow_guard sailcloth quarl "
-            "en_ready se_ready").split()
+            "en_ready se_ready band digit lamp").split()
     for k in keys:
         B.MATS.setdefault(k, B.mat_paint_flat("c_" + k, (.2, .2, .2)))
 
@@ -87,7 +87,7 @@ def inside(tree, p):
     return n % 2 == 1
 
 
-def floating(bm, fail):
+def floating(bm, fail, ground=None):
     info = islands(bm)
     trees = [BVHTree.FromPolygons(c, f) for c, f, _, _ in info]
 
@@ -108,7 +108,7 @@ def floating(bm, fail):
                 return True
         return False
     n = len(info)
-    seen = {i for i in range(n) if info[i][2].z < 0.004}
+    seen = {i for i in range(n) if (ground(info[i][2], info[i][3]) if ground else info[i][2].z < 0.004)}
     todo = list(seen)
     rest = set(range(n)) - seen
     while todo:
@@ -148,6 +148,23 @@ def spin_rate(name, spec):
     return -m if "Rev" in name.split("_") else m
 
 
+def inside_out(bm, fail):
+    """Closed pieces whose faces point inwards: invisible in Cycles, but the game mesh loses them (cull_hidden)."""
+    for co, faces, lo, up in islands(bm):
+        edges = {}
+        for f in faces:
+            for a, b in zip(f, f[1:] + f[:1]):
+                edges[frozenset((a, b))] = edges.get(frozenset((a, b)), 0) + 1
+        if any(n != 2 for n in edges.values()):
+            continue
+        vol = 0.0
+        for f in faces:
+            p = [co[i] - co[0] for i in f]
+            vol += sum(p[0].dot(p[i].cross(p[i + 1])) for i in range(1, len(p) - 1))
+        if vol < -1e-10:
+            fail("inside out: piece at (%.3f, %.3f, %.3f) size (%.3f, %.3f, %.3f)" % (*((lo + up) / 2), *(up - lo)))
+
+
 def check(blk):
     bad = []
 
@@ -162,7 +179,7 @@ def check(blk):
     bpy.context.view_layer.update()
     obs = {o.name: o for o in root.children_recursive}
     moving = {n: o for n, o in obs.items() if o.type == "MESH" and
-              (spin_rate(n, spec) is not None or re.match(r"Fe(Crosshead|Conrod|Needle|Surface|Level|Lever)", n))}
+              (spin_rate(n, spec) is not None or re.match(r"Fe(Crosshead|Conrod|Needle|Surface|Level|Lever|Head|ArmYaw)", n))}
     st = bmesh.new()
     for o in [root] + [o for n, o in obs.items() if o.type == "MESH" and n not in moving]:
         if o.type == "MESH":
@@ -174,7 +191,8 @@ def check(blk):
         me = o.data.copy()
         me.transform(o.matrix_world)
         full.from_mesh(me)
-    floating(full, fail)
+    floating(full, fail, spec.get("seed"))      # seed: what holds the block when it is not the floor
+    inside_out(full, fail)
     st.faces.ensure_lookup_table()
     stat = BVHTree.FromBMesh(st)
     # ------------------------------------------------------------------ one turn
@@ -199,6 +217,12 @@ def check(blk):
             rate = spin_rate(n, spec)
             if rate is not None:
                 tr[n] = o.matrix_world @ Matrix.Rotation(radians(deg * rate), 4, "Y")
+            elif n.startswith("FeLever"):                        # FxVisual: +-35 degrees about the block's X
+                tr[n] = o.matrix_world @ Matrix.Rotation(radians(35 * math.cos(radians(deg))) * spec.get("lever", 1), 4, "X")
+            elif n.startswith("FeArmYaw"):                       # back <-> front, half a turn
+                tr[n] = o.matrix_world @ Matrix.Rotation(radians(-90 + 90 * math.cos(radians(deg))), 4, "Y")
+            elif n.startswith("FeHead"):                         # MachineItems: 0.18 down
+                tr[n] = Matrix.Translation((0, 0, -0.09 + 0.09 * math.cos(radians(deg)))) @ o.matrix_world
         for k, p0, x0, c, D, L in links:
             Rm = Matrix.Rotation(radians(deg), 3, ax)
             pin = c0 + Rm @ (p0 - c0)

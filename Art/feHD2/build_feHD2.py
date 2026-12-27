@@ -104,6 +104,8 @@ def bm_prism(pts, z0, z1, M=I4):
         bm.faces.new((lo[i], lo[j], hi[j], hi[i]))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     bm.transform(M)
+    if M.determinant() < 0:   # a mirror turns the faces inside out (cull_hidden would then delete them)
+        bmesh.ops.reverse_faces(bm, faces=bm.faces)
     return bm
 
 

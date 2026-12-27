@@ -1,0 +1,137 @@
+{
+ "block": "feTorqueGauge",
+ "source": "Art/feHD2/build_energy.py + bake_feHD2.py",
+ "triangles": 14516,
+ "atlas": 4096,
+ "bake_samples": 16,
+ "parts": {
+  "feTorqueGauge_Base": {
+   "tris": 4508,
+   "materials": [
+    "feTorqueGauge_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_Gauge1": {
+   "tris": 1660,
+   "materials": [
+    "feTorqueGauge_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_Gauge2": {
+   "tris": 1660,
+   "materials": [
+    "feTorqueGauge_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  "FeSpin_Gauge3": {
+   "tris": 1660,
+   "materials": [
+    "feTorqueGauge_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  "FeSpin_Gauge4": {
+   "tris": 1660,
+   "materials": [
+    "feTorqueGauge_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  "FeSpin_Gauge5": {
+   "tris": 1660,
+   "materials": [
+    "feTorqueGauge_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_Gauge6": {
+   "tris": 1660,
+   "materials": [
+    "feTorqueGauge_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    -90.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x0.25_GaugeDial": {
+   "tris": 48,
+   "materials": [
+    "feTorqueGauge_HD"
+   ],
+   "pivot": [
+    0.165,
+    -0.2783,
+    0.7783
+   ],
+   "rot": [
+    45.0,
+    0.0,
+    180.0
+   ]
+  }
+ }
+}

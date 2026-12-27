@@ -27,19 +27,31 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import build_feHD2 as B  # noqa: E402
+import energy_common as C  # noqa: E402
 import build_power  # noqa: E402,F401  (second batch: registers its builders and materials into B)
 import build_steam_engine  # noqa: E402,F401  (feSteamEngine, third look: scanned CC0 materials)
 import build_energy  # noqa: E402  ("Energia e torque" batch, on the same scans)
 import build_plant  # noqa: E402
+import build_belts  # noqa: E402  ("Esteiras e itens" batch)
+import build_logistics  # noqa: E402
 
 ARGV = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-BLOCKS = [a for a in ARGV if a in B.BUILDERS] or B.ALL
 SAMPLES = int(ARGV[ARGV.index("--samples") + 1]) if "--samples" in ARGV else 48
 RES_ARG = int(ARGV[ARGV.index("--res") + 1]) if "--res" in ARGV else 0
 RES = {"feShaft": 2048, "fePipe": 2048, "fePipeHP": 2048}          # everything else 4096
 GAME_SEG = 0.5
 ENERGY = {b: "build_energy.py" for b in build_energy.BUILDERS}
 ENERGY.update({b: "build_plant.py" for b in build_plant.BUILDERS})
+ENERGY.update({b: "build_belts.py" for b in build_belts.BUILDERS})
+ENERGY.update({b: "build_logistics.py" for b in build_logistics.BUILDERS})
+B.BUILDERS.update(build_belts.BUILDERS)
+B.BUILDERS.update(build_logistics.BUILDERS)
+NAMES = [a for i, a in enumerate(ARGV) if not a.startswith("--") and (i == 0 or ARGV[i - 1] not in ("--samples", "--res"))]
+UNKNOWN = [a for a in NAMES if a not in B.BUILDERS]
+if UNKNOWN:                                          # never fall back to "all": that overwrites finished art
+    sys.exit("[bake] unknown block(s): " + " ".join(UNKNOWN))
+BLOCKS = NAMES or B.ALL
+LOOKS = dict(build_belts.LOOKS, **build_logistics.LOOKS)
 SOURCE = dict(ENERGY, feSteamEngine="build_steam_engine.py")
 TIGHT = {"feSteamEngine"} | set(ENERGY)             # dense UV packing (see unwrap); the others keep the atlas they shipped with
 CAGE = dict({"feSteamEngine": 0.012}, **{b: 0.012 for b in ENERGY})        # rivets stand 9 mm proud; everything else 8 mm
@@ -63,6 +75,16 @@ def unwrap(meshes, tight=False):
     select_only(meshes, meshes[0])
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.mesh.select_all(action="SELECT")
+    band = [o for o in meshes if o.data.uv_layers.get("BandUV")]
+    if band:                                             # the band's faces stay out of the atlas (hidden meanwhile)
+        bpy.ops.object.mode_set(mode="OBJECT")
+        for o in band:
+            for p in band_faces(o):
+                p.hide = True
+                for li in p.loop_indices:
+                    o.data.uv_layers["AtlasUV"].data[li].uv = (0.0, 0.0)
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_all(action="SELECT")
     bpy.ops.uv.smart_project(angle_limit=math.radians(55), island_margin=0.0, area_weight=0.0,
                              correct_aspect=True, scale_to_bounds=False)
     if tight:
@@ -75,6 +97,39 @@ def unwrap(meshes, tight=False):
     except TypeError:
         bpy.ops.uv.pack_islands(rotate=True, margin=0.004)
     bpy.ops.object.mode_set(mode="OBJECT")
+
+
+def band_faces(o):
+    return [p for p in o.data.polygons if o.data.materials[p.material_index].name.startswith("feBelt_Band")]
+
+
+def band_uv(meshes, final):
+    """The moving band has its own tileable texture (FeBuild) and UV ("BandUV"), but Unity reads the first UV map only.
+    Before the unwrap (final=False) every mesh gets the atlas map first; the band's faces shrink to a point of it, so
+    they take no room and no pixels. After the bake their own UV is written into the atlas map and "BandUV" goes."""
+    for o in meshes:
+        me = o.data
+        if final:
+            src = me.uv_layers.get("BandUV")
+            if src:
+                co = [tuple(d.uv) for d in src.data]
+                dst = me.uv_layers["AtlasUV"].data
+                for p in band_faces(o):
+                    for li in p.loop_indices:
+                        dst[li].uv = co[li]
+                me.uv_layers.remove(me.uv_layers["BandUV"])
+            continue
+        band = me.uv_layers.get("BandUV")
+        keep = [tuple(d.uv) for d in band.data] if band else None
+        while me.uv_layers:
+            me.uv_layers.remove(me.uv_layers[0])
+        atlas = me.uv_layers.new(name="AtlasUV")
+        if keep:
+            band = me.uv_layers.new(name="BandUV")
+            for d, c in zip(band.data, keep):
+                d.uv = c
+        me.uv_layers["AtlasUV"].active = True
+        me.uv_layers["AtlasUV"].active_render = True
 
 
 def new_image(name, res, fill, non_color, float_buffer=False):
@@ -158,7 +213,7 @@ def gray_image(name, values, res):
     return img
 
 
-SPECIAL = ("feHD_Molten", "feHD_Liquid", "feHD_Gas", "feHD_Glow")
+SPECIAL = ("feHD_Molten", "feHD_Liquid", "feHD_Gas", "feHD_Glow", "feBelt_Band")
 
 
 def game_material(blk, hd, mesh_objs):
@@ -242,7 +297,13 @@ def bake_block(blk):
             if n.type == "AMBIENT_OCCLUSION":
                 n.only_local = True
 
+    has_band = any(o.data.uv_layers.get("BandUV") for o in lo_meshes)
+    if has_band:
+        band_uv(lo_meshes, False)
     unwrap(lo_meshes, blk in TIGHT)
+    for o in lo_meshes:
+        for p in o.data.polygons:
+            p.hide = False
     B.setup_render(sc)           # GPU device; the studio lights do not matter for these bake types
     sc.cycles.samples = SAMPLES
     sc.cycles.use_denoising = False
@@ -283,11 +344,18 @@ def bake_block(blk):
     for o in hierarchy(hi_root):
         bpy.data.objects.remove(o, do_unlink=True)
     game_material(blk, hd, lo_meshes)
+    if has_band:
+        band_uv(lo_meshes, True)
+        for n in B.MATS["band"].node_tree.nodes:
+            if n.type in {"UVMAP", "NORMAL_MAP"}:
+                n.uv_map = "AtlasUV"
     total, parts = B.report(lo_root)
     B.setup_render(sc)
     sc.cycles.samples = 96
     sc.cycles.use_denoising = True
-    B.shoot(sc, os.path.join(hd, "preview_depois.png"), (-1.25, -1.9, 1.05), [lo_root])
+    C.show_only(lo_root, LOOKS[blk]["front"][1] if blk in LOOKS else None)
+    B.shoot(sc, os.path.join(hd, "preview_depois.png"), (-1.25, -1.9, 1.05), [o for o in lo_meshes if not o.hide_render])
+    C.show_only(lo_root)
     for o in list(bpy.data.objects):
         if o.name.startswith("feHD2_"):
             bpy.data.objects.remove(o)
@@ -295,9 +363,10 @@ def bake_block(blk):
         if img.name.startswith(blk + "_bake") or img.name in (blk + "_MS", blk + "_M", blk + "_R"):
             bpy.data.images.remove(img)
     for img in bpy.data.images:          # the maps sit next to the .blend
-        if img.filepath:
+        if img.filepath and not os.path.basename(img.filepath).startswith("belt_band_"):
             img.filepath = "//" + os.path.basename(bpy.path.abspath(img.filepath))
     bpy.data.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
+    bpy.context.preferences.filepaths.save_version = 0       # no .blend1 beside the asset
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(hd, blk + "_HD.blend"), compress=True)
     export_fbx(os.path.join(hd, blk + "_HD.fbx"), lo_all)
     with open(os.path.join(hd, "relatorio.json"), "w", encoding="utf-8") as f:

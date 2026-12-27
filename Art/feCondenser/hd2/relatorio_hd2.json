@@ -1,0 +1,105 @@
+{
+ "block": "feCondenser",
+ "triangles": 156040,
+ "parts": {
+  "feCondenser_Base": {
+   "tris": 151076,
+   "materials": [
+    "feSE_FrameSteel",
+    "feSE_Bolt",
+    "feSE_TreadPlate",
+    "feEN_BluePaint",
+    "feSE_DarkSteel",
+    "feSE_Copper",
+    "feSE_MachinedSteel",
+    "feEN_OchrePaint",
+    "feEN_GreyPaint",
+    "feSE_PipeSteel",
+    "feSE_RedPaint",
+    "feSE_Bronze",
+    "feSE_Bronze",
+    "feSE_DialFace",
+    "feSE_MarkBlack",
+    "feSE_DarkSteel",
+    "feHD2_MarkGreen",
+    "feHD2_MarkRed",
+    "feHD3_Rubber",
+    "feHD3_Slate",
+    "feHD3_PorcelainBrown",
+    "feSE_YellowPaint"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFan_Condenser": {
+   "tris": 4840,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_CastIron",
+    "feSE_Bolt",
+    "feEN_OchrePaint"
+   ],
+   "pivot": [
+    0.335,
+    0.0,
+    1.69
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFx_Drip_1": {
+   "type": "EMPTY"
+  },
+  "FeFx_Steam_1": {
+   "type": "EMPTY"
+  },
+  "FeLevelLiquid": {
+   "tris": 76,
+   "materials": [
+    "feHD_Liquid"
+   ],
+   "pivot": [
+    -0.77,
+    0.0,
+    0.36
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeNeedle_Steam": {
+   "tris": 48,
+   "materials": [
+    "feHD2_MarkRed",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    -0.37,
+    -0.2935,
+    0.85
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    180.0
+   ]
+  },
+  "WireOffset": {
+   "type": "EMPTY"
+  }
+ },
+ "builder": "Art/feHD2/build_plant.py"
+}

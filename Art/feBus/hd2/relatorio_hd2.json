@@ -1,0 +1,39 @@
+{
+ "block": "feBus",
+ "triangles": 60464,
+ "parts": {
+  "feBus_Base": {
+   "tris": 60464,
+   "materials": [
+    "feSE_FrameSteel",
+    "feSE_Bolt",
+    "feEN_GreyPaint",
+    "feHD3_Slate",
+    "feSE_Bronze",
+    "feSE_DialFace",
+    "feSE_MarkBlack",
+    "feSE_RedPaint",
+    "feHD_Glow",
+    "feSE_DarkSteel",
+    "feSE_Copper",
+    "feHD3_PorcelainBrown",
+    "feHD3_Rubber",
+    "feSE_YellowPaint"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "WireOffset": {
+   "type": "EMPTY"
+  }
+ },
+ "builder": "Art/feHD2/build_plant.py"
+}
