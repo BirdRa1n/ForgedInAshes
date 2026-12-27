@@ -2,7 +2,8 @@
 
     blender -b --factory-startup --python tools/blender_export_glb.py -- <out_dir> [model ...]
 
-Textures are scaled down to SIZE px and written as JPEG inside the GLB (a model is ~0.3-0.8 MB). Optional parts the
+Textures are scaled down to SIZE px (SIZE_4K for the models with a 4K atlas) and written as JPEG inside the GLB (a model
+is ~0.3-0.8 MB, 1-3 MB with a 4K atlas). Optional parts the
 game shows only in some states (pour streams, particle empties, duct joints...) are left out, like the icons do.
 Only the mod's own models are exported (no game assets).
 """
@@ -13,9 +14,12 @@ import bpy
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SIZE = 512
+SIZE_4K = 1024
 HIDE = ("fePreview", "FePour", "FeFlow", "FeFx", "FeDuctSide", "FeDuctHatch", "FeDuctBoot", "FeDuctRamp", "FeDuctCapF", "FeCurve",
         "FeJunction", "FeMerge", "FeBeltChute", "FeFunnelSpoutDuct", "FeLevelGas", "FeReach", "FeSplit", "FeFill")
 HIDE_EXACT = ("FeFunnelSpout",)
+BELTS = ("feConveyor", "feBeltSplitter", "feBeltGate", "feBeltCounter", "feBeltTunnel")
+HIDE_BELT = ("FeBeltDrive_R", "FeSpin_BeltDrive_R")          # the game shows the drive on the side that has a shaft
 
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 if not args:
@@ -38,15 +42,24 @@ for m in models:
         if o.type in ("CAMERA", "LIGHT"):
             bpy.data.objects.remove(o)
             continue
-        hidden = o.name.startswith(HIDE) or o.name in HIDE_EXACT
+        hidden = o.name.startswith(HIDE) or o.name in HIDE_EXACT or (m in BELTS and o.name.startswith(HIDE_BELT))
         if o.type == "MESH" and not hidden:
             keep.append(o)
         if o.type == "EMPTY":
             keep.append(o)
+    for img in bpy.data.images:                       # a .blend saved on another machine may hold absolute paths of that machine
+        if img.source == "FILE" and not img.packed_file and not os.path.exists(bpy.path.abspath(img.filepath)):
+            local = os.path.join(os.path.dirname(path), img.filepath.replace("\\", "/").rsplit("/", 1)[-1])
+            if os.path.exists(local):
+                img.filepath = local
+                img.reload()
+            elif os.path.basename(local).startswith(m + "_"):          # the atlas (the source tiles are not needed)
+                print("[glb] MISSING TEXTURE", m, img.filepath, flush=True)
     for img in bpy.data.images:
         try:
-            if img.size[0] > SIZE or img.size[1] > SIZE:
-                img.scale(min(SIZE, img.size[0]), min(SIZE, img.size[1]))
+            size = SIZE_4K if max(img.size) >= 4096 else SIZE
+            if max(img.size) > size:
+                img.scale(min(size, img.size[0]), min(size, img.size[1]))
         except Exception as e:
             print("[glb] image", img.name, e, flush=True)
     if bpy.context.object and bpy.context.object.mode != "OBJECT":

@@ -5,18 +5,14 @@ Gerado por `python tools/list_remodel.py`: não editar à mão. Um modelo sai da
 triângulos; peças pequenas podem ficar abaixo): [PLANO_ARTE_HQ.md](PLANO_ARTE_HQ.md). Método:
 [Art/feHD2/README.md](Art/feHD2/README.md). Modelos que faltam por completo: [PENDENCIAS_ASSETS.md](PENDENCIAS_ASSETS.md).
 
-**133 pendentes de 148 modelos de bloco** (15 refeitos).
+**127 pendentes de 148 modelos de bloco** (21 refeitos).
 
 Versão atual: **sem HD** = primeiro modelo simples; **HD 1** = primeira geração (novembro de 2026).
 
-## Energia e torque (16)
+## Energia e torque (11)
 
 | Modelo | Nome no jogo | Versão atual | Triângulos |
 |---|---|---|---|
-| `feSpeedBox` | Caixa de Velocidade | HD 1 | 2796 |
-| `feTorqueRegulator` | Regulador de Torque | sem HD | ? |
-| `feTorqueGauge` | Medidor de Torque | sem HD | ? |
-| `feCrank` | Manivela | HD 1 | 3516 |
 | `feCoalEngine` | Motor a Carvão | HD 1 | 2392 |
 | `feGasEngine` | Motor a Gasolina | HD 1 | 2656 |
 | `feGasMotor` | Motor a Gás | HD 1 | 3072 |
@@ -28,13 +24,11 @@ Versão atual: **sem HD** = primeiro modelo simples; **HD 1** = primeira geraç�
 | `feBoilerFirebox` | Fornalha de Caldeira | HD 1 | 3220 |
 | `feSteamTurbine` | Turbina a Vapor | HD 1 | 8872 |
 | `feCondenser` | Condensadora | HD 1 | 5956 |
-| `feGasBurner` | Queimador a Gás | HD 1 | 1328 |
 
-## Esteiras e itens (16)
+## Esteiras e itens (15)
 
 | Modelo | Nome no jogo | Versão atual | Triângulos |
 |---|---|---|---|
-| `feConveyor` | Esteira | HD 1 | 8284 |
 | `feConveyorRamp` | Esteira de Subida | HD 1 | 2100 |
 | `feConveyorDown` | Esteira de Descida | HD 1 | 2100 |
 | `feConveyorDuct` | Duto de Esteira | HD 1 | 2472 |

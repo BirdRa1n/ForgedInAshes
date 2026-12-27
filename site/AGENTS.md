@@ -25,6 +25,10 @@ npm run dev     # http://localhost:5173
 npm run build   # must pass before committing
 ```
 
+Without Windows or the game files (Blender only): `blender_export_glb.py -- site/public/models <model...>`, then
+`python tools/assets.py push --only 'site/public/models/*.glb'` and `python tools/gen_site.py --models`, which only
+refreshes which blocks have a 3D model in the existing `mod.json`.
+
 `fe.bat site` does GLB export + data + build in one step. `node_modules/` and `dist/` are git-ignored.
 
 ## Rules

@@ -1938,3 +1938,22 @@ Pedido: seguir para o grupo "Bancadas e oficinas" no mesmo padrão. Feito no Mac
 - **Falta:** bake 4K dos 14, aprovação das imagens, `assets.py push` e, no PC Windows, `fe.bat modelos`, `icones` e `site`.
   Os validadores não rodaram aqui (faltam `lxml` e o jogo).
 - **Não verificado no jogo.**
+
+## 2026-12-26 — S3 e site: 6 modelos novos publicados e 14 que faltavam no visualizador 3D
+
+Pedido: enviar ao S3 o que foi criado e preparar os modelos para o site. Dos 46 modelos refeitos, só estes 6 têm o bake 4K
+completo; os outros seguem na fila.
+
+- **S3:** Caixa de Velocidade, Regulador e Medidor de Torque, Manivela, Queimador a Gás e Esteira (fonte `hd2`, mapas 4K,
+  `.blend` e FBX): 68 arquivos, 473 MB, conferidos com `assets.py verify`. O Motor a Carvão ficou de fora (bake incompleto).
+- **Site:** 20 GLBs novos ou trocados: os 6 acima e mais 14 que já tinham HD e nunca foram exportados (trilhos, trem,
+  vagões, estação, Mineradora, Torre Hídrica, Extrator de Óleo, Tanque). Os 10 blocos do trem e a Mineradora mostravam o
+  modelo provisório de outro bloco.
+- **`blender_export_glb.py`**: 1024 px para atlas 4K (512 nos demais); nas esteiras, uma só transmissão lateral; religa as
+  texturas quando o `.blend` guarda caminhos absolutos de outra máquina (sem isso os 14 saíam sem textura, sem aviso).
+- **`gen_site.py --models`** (novo): atualiza só os modelos 3D do `mod.json`, sem precisar do jogo. 127 blocos com 3D.
+- **`Model3D.jsx`**: luz mais forte; as pinturas escuras sumiam no fundo.
+- **Verificado:** `npm run build`; páginas de 6 modelos vistas no navegador com os GLBs locais; GLBs do S3 com hash igual ao
+  local em 3 deles.
+- **Falta:** os outros 40 (bake, S3 e site), os ícones novos (ainda são os antigos) e regenerar o `mod.json` inteiro no PC
+  com o jogo.

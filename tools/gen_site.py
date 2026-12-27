@@ -9,12 +9,15 @@ Writes:
 The 3D models (site/public/models/<model>.glb) come from tools/blender_export_glb.py (fe.bat site does both).
 
 Usage: python tools/gen_site.py
+       python tools/gen_site.py --models   only refreshes which blocks have a 3D model in the existing mod.json (needs
+                                           neither the game files nor the icons; for a machine with Blender only)
 """
 import csv
 import datetime
 import json
 import re
 import shutil
+import sys
 from collections import Counter, defaultdict
 
 from lxml import etree
@@ -77,6 +80,40 @@ def resolve(props_by, n, depth=0):
         r.update(d)
         return r
     return d
+
+
+def site_models():
+    """Names of the GLBs of the site: on disk, or in S3 (assets.lock.json lists them even when they were not pulled)."""
+    try:
+        locked = json.loads((fe.REPO / "assets.lock.json").read_text(encoding="utf-8"))["files"]
+    except (OSError, ValueError, KeyError):
+        locked = {}
+    names = {k.rsplit("/", 1)[1][:-4] for k in locked if k.startswith("site/public/models/") and k.endswith(".glb")}
+    return names | {f.stem for f in (PUB / "models").glob("*.glb")}
+
+
+def model_of(p, available):
+    m = re.search(r"\?(\w+)Prefab", p.get("Model", ""))
+    return m.group(1) if m and m.group(1) in available else None
+
+
+def refresh_models():
+    props_by = {}
+    for e in etree.parse(str(fe.MOD_CONFIG / "blocks.xml")).getroot().iter("block"):
+        props_by[e.get("name")] = {p.get("name"): p.get("value") for p in e.findall("property") if p.get("name")}
+    path = PUB / "data" / "mod.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    available = site_models()
+    for n, d in data["items"].items():
+        if not (d["mod"] and d["block"] and n in props_by):
+            continue
+        new = model_of(resolve(props_by, n), available)
+        if new != d["model"]:
+            print(f"  {n}: {d['model']} -> {new}")
+            d["model"] = new
+    data["stats"]["models"] = sum(1 for d in data["items"].values() if d["model"])
+    path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"site data: {data['stats']['models']} blocks with a 3D model")
 
 
 def category(n, p, is_block, machines):
@@ -252,11 +289,7 @@ def main():
         if p["mold"]:
             referenced.add(p["mold"])
     mod_names = {n for n in props_by if n and n.startswith("fe")}
-    models_dir = PUB / "models"
-    try:  # GLBs live in S3 (tools/assets.py): the lock lists them even when they were not pulled
-        locked = json.loads((fe.REPO / "assets.lock.json").read_text(encoding="utf-8"))["files"]
-    except (OSError, ValueError, KeyError):
-        locked = {}
+    available = site_models()
     (PUB / "icons").mkdir(parents=True, exist_ok=True)
     out_items = {}
     for n in sorted(mod_names | referenced):
@@ -265,12 +298,7 @@ def main():
         is_block = n in block_names
         p = resolve(props_by, n) if n in props_by else {}
         is_mod = n.startswith("fe")
-        model = None
-        if is_block and is_mod:
-            m = re.search(r"\?(\w+)Prefab", p.get("Model", ""))
-            if m and ((models_dir / f"{m.group(1)}.glb").exists()
-                      or f"site/public/models/{m.group(1)}.glb" in locked):
-                model = m.group(1)
+        model = model_of(p, available) if is_block and is_mod else None
         icon = None
         if is_mod:
             src = ATLAS / f"{p.get('CustomIcon', n)}.png"
@@ -337,4 +365,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    refresh_models() if "--models" in sys.argv[1:] else main()

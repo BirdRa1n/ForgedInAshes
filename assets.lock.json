@@ -1442,39 +1442,39 @@
    "mtime": 1795560543
   },
   "Art/feConveyor/hd/feConveyor_Albedo.png": {
-   "sha256": "185a307dd64e936b129f8bacff9ab368b3bb638538434d59e908de699d764a8f",
-   "size": 1247474,
-   "mtime": 1795569467
+   "sha256": "ca7c81c1c97d79a1c868132a336fee13015241818c35f886639760ee6683ccf7",
+   "size": 16077337,
+   "mtime": 1798326726
   },
   "Art/feConveyor/hd/feConveyor_HD.blend": {
-   "sha256": "0182965e95f8aae73a490576ebea19ddd59e5755b079654f2f7f6a7c71a5fd0c",
-   "size": 221896,
-   "mtime": 1795569467
+   "sha256": "55a921f679889380c394f49f6dc6e96ba8e1be3b18bc0ae40c298b5a634510fb",
+   "size": 318242,
+   "mtime": 1798326754
   },
   "Art/feConveyor/hd/feConveyor_HD.fbx": {
-   "sha256": "7f65c73d94d87ca43b1ec5d9c4333e98318b71004263aab3b5df17d129070b9c",
-   "size": 336860,
-   "mtime": 1795569467
+   "sha256": "44aee3441a2890128f59f238e8d910acd04ec9848574ac5ce038a9be82cf618f",
+   "size": 465596,
+   "mtime": 1798326754
   },
   "Art/feConveyor/hd/feConveyor_Metal.png": {
-   "sha256": "1a5e57350822bcd0cdb03f4dc88a26b4a281ba170756106cf0e2df2b298a2cd2",
-   "size": 13995,
-   "mtime": 1795569467
+   "sha256": "c2626708946421af477270e73d9838e8091bc936763e57faedff288c326f459f",
+   "size": 7819730,
+   "mtime": 1798326728
   },
   "Art/feConveyor/hd/feConveyor_MetallicSmoothness.png": {
-   "sha256": "716c0df7c9d2116dc5f3de0fa54d1063a64705cab83d71782d1618c3c0359001",
-   "size": 1168575,
-   "mtime": 1795569467
+   "sha256": "4456680496a7194a23bd02cf3c50ef361ed942141a5463304a89ee63b982cf39",
+   "size": 15979393,
+   "mtime": 1798326727
   },
   "Art/feConveyor/hd/feConveyor_Normal.png": {
-   "sha256": "0b05759b2c2d011b676d3fad46dcc13865017fa8cece78d62c852847917ae782",
-   "size": 1545867,
-   "mtime": 1795569467
+   "sha256": "d708e367728ace820dddcf3234f87fe091555053aa9ca1aead785dd7582a23d7",
+   "size": 17079753,
+   "mtime": 1798326726
   },
   "Art/feConveyor/hd/feConveyor_Roughness.png": {
-   "sha256": "c5e6030657d9e9e003243e88f50840f460aa7c6bcf558be335e68dd8c95a174a",
-   "size": 737301,
-   "mtime": 1795569467
+   "sha256": "699fcfa77004e9f048f5d5ac98ec8c9969ff77e6ffe7ce7ed649c6874fa42602",
+   "size": 9598707,
+   "mtime": 1798326729
   },
   "Art/feConveyor/hd/feConveyor_src.blend": {
    "sha256": "bb529d51dbf256127a9d087dfaf311b0bc1d72aa7edcc2c794d5ce47234f38ec",
@@ -1487,9 +1487,34 @@
    "mtime": 1795569390
   },
   "Art/feConveyor/hd/preview_depois.png": {
-   "sha256": "fa0d5840fac4b7147dcd01b201c8229ae359a8f855be1c418fd5b9be0cbf1003",
-   "size": 687624,
-   "mtime": 1795569470
+   "sha256": "4d59315fcb5c43ce1cf0b1a23672b222e4dadd9a62e6d11c111c982073436bd8",
+   "size": 921151,
+   "mtime": 1798326754
+  },
+  "Art/feConveyor/hd2/feConveyor_hd2.blend": {
+   "sha256": "f363ccb009fddfcc92c337338ebed63e1cd2d6e6b0bc64bf251033cb09d85809",
+   "size": 517182,
+   "mtime": 1798324258
+  },
+  "Art/feConveyor/hd2/preview_back.png": {
+   "sha256": "ef8b1df42d540db97dc3faf064ba7624816b9e781c7b188ddb992d8bf2beaf4e",
+   "size": 1756749,
+   "mtime": 1798323969
+  },
+  "Art/feConveyor/hd2/preview_curve.png": {
+   "sha256": "d31178453a4591fac62e30c7d30e798fbbd6ed193bca6ee8848744a0d179f047",
+   "size": 1774994,
+   "mtime": 1798324137
+  },
+  "Art/feConveyor/hd2/preview_front.png": {
+   "sha256": "a972a53a5aec78d1eade7ea12e734c497370060a3a2f8b6d75cff4e649831edb",
+   "size": 1872698,
+   "mtime": 1798323873
+  },
+  "Art/feConveyor/hd2/preview_split.png": {
+   "sha256": "f22205ae8ba53d6f3e5485e99aadafb222aa5b3cac7d672803f7d1d52a688ddb",
+   "size": 1742291,
+   "mtime": 1798324258
   },
   "Art/feConveyor/preview_back.png": {
    "sha256": "df240af80743aa95a75f2df4a13e705aa28b4d5f34dbbba91c25eee3ba18786d",
@@ -1862,39 +1887,39 @@
    "mtime": 1795390365
   },
   "Art/feCrank/hd/feCrank_Albedo.png": {
-   "sha256": "1cbce99c26b4ffcb356164b14989d1d77b736c5dafd75c9ab963b3e662a10c7c",
-   "size": 1433562,
-   "mtime": 1795546558
+   "sha256": "53774f7052cae9c444efb4a511f374d11aafe41c68429182da5ab18e125f9e1d",
+   "size": 14267696,
+   "mtime": 1798332765
   },
   "Art/feCrank/hd/feCrank_HD.blend": {
-   "sha256": "453f50dec8024d4a4ab3a1f11c8af11613774c547ae395ec20738be96f144804",
-   "size": 166220,
-   "mtime": 1795546558
+   "sha256": "a8000f4b6e34676c70c280a94f3fc99c60f6ba317af9ac4f7fd16e11b51b0da7",
+   "size": 248056,
+   "mtime": 1798332794
   },
   "Art/feCrank/hd/feCrank_HD.fbx": {
-   "sha256": "08345c0ee97a09e325f546b89d1f29fd739ea746f26acfcaf5154d35eefd1d13",
-   "size": 110892,
-   "mtime": 1795546558
+   "sha256": "9aa85183debdd089b727c29f5a0e06bf195303abbfb7f83ab8dd84b2c257bdd3",
+   "size": 228940,
+   "mtime": 1798332794
   },
   "Art/feCrank/hd/feCrank_Metal.png": {
-   "sha256": "1a5e57350822bcd0cdb03f4dc88a26b4a281ba170756106cf0e2df2b298a2cd2",
-   "size": 13995,
-   "mtime": 1795546558
+   "sha256": "e3d797913dd3d7f5907f92ebcbecdab537f2cde3890aeeca1d2c5302fd45b0cd",
+   "size": 6403175,
+   "mtime": 1798332768
   },
   "Art/feCrank/hd/feCrank_MetallicSmoothness.png": {
-   "sha256": "6fadea698822901575e572d14da29e38f61969746e81d02b7067a3cd0ccbf3e9",
-   "size": 1170339,
-   "mtime": 1795546558
+   "sha256": "3614e65332552f9a214df7fb8b7d478c7f2294ce145ffd15744760da653a54fb",
+   "size": 14279625,
+   "mtime": 1798332767
   },
   "Art/feCrank/hd/feCrank_Normal.png": {
-   "sha256": "353d51af9f5dc768900454a11a2744c306635623387fa107ef94f9556a3b0fb2",
-   "size": 1790857,
-   "mtime": 1795546558
+   "sha256": "3e28c2a6248e662cf0d8dfae1e02ec3735b1c4f23531d69c42f7e6ebb2c1ac0b",
+   "size": 15678987,
+   "mtime": 1798332766
   },
   "Art/feCrank/hd/feCrank_Roughness.png": {
-   "sha256": "a451197aff424d2525a7c09ac238fbe370fc3236fddcc9b03d42841d338b55d6",
-   "size": 839018,
-   "mtime": 1795546558
+   "sha256": "26997059f69696906132e5f007c47f2c3616515bc22f8ffde7f310c0445a00f8",
+   "size": 8775358,
+   "mtime": 1798332768
   },
   "Art/feCrank/hd/preview_antes.png": {
    "sha256": "45540fb9de5716c8c5f2d811318bff6dec7ee0a8f48f85e1e03e8ef71001bd0e",
@@ -1902,9 +1927,24 @@
    "mtime": 1795546545
   },
   "Art/feCrank/hd/preview_depois.png": {
-   "sha256": "e984b897f270ccb6c65e916612f8f3239cb23033d2a4478326d8d362c39cda09",
-   "size": 879455,
-   "mtime": 1795546561
+   "sha256": "3af7caa94d36c30e353229ab9af8220620f92279334a40f3e9d2ae2057aceab7",
+   "size": 1092235,
+   "mtime": 1798332794
+  },
+  "Art/feCrank/hd2/feCrank_hd2.blend": {
+   "sha256": "530c3bac2d1adf6b6d6790097da54fc7fc92ce76c0b5fbd741dc110e49e53b85",
+   "size": 521596,
+   "mtime": 1798331892
+  },
+  "Art/feCrank/hd2/preview_back.png": {
+   "sha256": "32ba6974f0ec65cda98c8d0a6628dbfde5f95faad0b35f37e211b47759c046fd",
+   "size": 2017004,
+   "mtime": 1798331892
+  },
+  "Art/feCrank/hd2/preview_front.png": {
+   "sha256": "a751c18634ec7fedec65eabb73d8f444b4e8bdec11f82b5b5b9b8ab7ee391140",
+   "size": 1973906,
+   "mtime": 1798331731
   },
   "Art/feCrank/preview_back.png": {
    "sha256": "fb178de3bad80407f9e9ad77fcb170fe18edaa1e62f5cf5f4695b38caf29dffc",
@@ -2982,39 +3022,39 @@
    "mtime": 1795534138
   },
   "Art/feGasBurner/hd/feGasBurner_Albedo.png": {
-   "sha256": "c13caf0332901a60d76cdf8dc4776b8adb20c32ee4cee3d4dfe680ec0c418756",
-   "size": 1441988,
-   "mtime": 1795562872
+   "sha256": "effc5c633617904b1e4451cb2fb3546e19ca61c74d2c6a7a696c662e0c86ef76",
+   "size": 18900647,
+   "mtime": 1798320063
   },
   "Art/feGasBurner/hd/feGasBurner_HD.blend": {
-   "sha256": "42bbdea80f996b0aa2fa712d1a2fc70b93a60f41626c5bc4ce79f02fef7f2699",
-   "size": 121121,
-   "mtime": 1795562872
+   "sha256": "81e83c62d81d8eaf0ccd018c1feb437b08d5ca1ad4682a8eeade3945d0df27ad",
+   "size": 213948,
+   "mtime": 1798320099
   },
   "Art/feGasBurner/hd/feGasBurner_HD.fbx": {
-   "sha256": "e85d8c3bca1fbc0abe8bda105112d6c1daf741d0994558880826eac583c2e7be",
-   "size": 53516,
-   "mtime": 1795562872
+   "sha256": "10fef761a7f70b17d95ec8735736751787d33733cb0eacb1d55b57921467461a",
+   "size": 180028,
+   "mtime": 1798320099
   },
   "Art/feGasBurner/hd/feGasBurner_Metal.png": {
-   "sha256": "1a5e57350822bcd0cdb03f4dc88a26b4a281ba170756106cf0e2df2b298a2cd2",
-   "size": 13995,
-   "mtime": 1795562872
+   "sha256": "681dac0b4e6bca6ed7eb0951101c3390b5a19a5e27f7530913ed392d77da063f",
+   "size": 9805669,
+   "mtime": 1798320067
   },
   "Art/feGasBurner/hd/feGasBurner_MetallicSmoothness.png": {
-   "sha256": "3176d3de1b2a19b3a49650a437e2593e799f8dfc89748fb678b6fccf407dfba4",
-   "size": 1278637,
-   "mtime": 1795562872
+   "sha256": "92be7582b0e0cb17016ecb328421ad94c9099fe2519c53868090c6f9ce074685",
+   "size": 19199340,
+   "mtime": 1798320066
   },
   "Art/feGasBurner/hd/feGasBurner_Normal.png": {
-   "sha256": "ba2302c7858a0a4fde5bab9efdb373cd09ab4cf239348f0b0c7b74542698e019",
-   "size": 2177359,
-   "mtime": 1795562872
+   "sha256": "a1b5b26e55e64aca98b73038701e12ebf49b0774a99a6c9292b46ecbd0b3d0b3",
+   "size": 23229785,
+   "mtime": 1798320064
   },
   "Art/feGasBurner/hd/feGasBurner_Roughness.png": {
-   "sha256": "abe52d75a981713e31f1e28745aeee6c7e5be059a81e6b08e0fa242bb63dcec0",
-   "size": 908198,
-   "mtime": 1795562872
+   "sha256": "1c0678091d6bfb7bea3abeb824b86299cfa153567aa0b7e662e825e3e946a54b",
+   "size": 10995697,
+   "mtime": 1798320067
   },
   "Art/feGasBurner/hd/feGasBurner_src.blend": {
    "sha256": "8fcfd1841106316879d681f943d11bec33aa314216a3baf25f1a84a66c81ca1a",
@@ -3027,9 +3067,24 @@
    "mtime": 1795562866
   },
   "Art/feGasBurner/hd/preview_depois.png": {
-   "sha256": "fa11e815d842d75249e750b072f27a691e203c6b97727a7fe94afc37f6eec2b9",
-   "size": 859469,
-   "mtime": 1795562875
+   "sha256": "3739011786190f31c6862d2345ba97525aa21d213ee6089a60b62a7440ea2682",
+   "size": 1075959,
+   "mtime": 1798320099
+  },
+  "Art/feGasBurner/hd2/feGasBurner_hd2.blend": {
+   "sha256": "d3d769d1579f5416e051dd7503b6c4a2b6699f5cc60cd3b18d075e4b6fbd8d06",
+   "size": 555046,
+   "mtime": 1798322965
+  },
+  "Art/feGasBurner/hd2/preview_back.png": {
+   "sha256": "199520be0b29ea91647f01abcdd71db486f3b73f60ba49b57f365637e48e2397",
+   "size": 1985610,
+   "mtime": 1798322964
+  },
+  "Art/feGasBurner/hd2/preview_front.png": {
+   "sha256": "72c88dfdfd8da74a8441c2d31a9a4e85aecb60dbc4fcf95a8035ce04f3a390a4",
+   "size": 1952439,
+   "mtime": 1798322790
   },
   "Art/feGasEngine/hd/feGasEngine_Albedo.png": {
    "sha256": "038f4ba59cbe6f32beb1bd47999a0e6bb86076ee1dfbdb26a9b05c6502e7ddf9",
@@ -5827,39 +5882,39 @@
    "mtime": 1795529365
   },
   "Art/feSpeedBox/hd/feSpeedBox_Albedo.png": {
-   "sha256": "5e0513499c316d04f0d6a1ef78441d435662b2b10eb2ab249b11cbbc5bdc68a7",
-   "size": 1417763,
-   "mtime": 1795547898
+   "sha256": "c08db4bf825525d895b2e733204687309920f0a9a980de56c2f13c2d72369ebb",
+   "size": 20033341,
+   "mtime": 1798328279
   },
   "Art/feSpeedBox/hd/feSpeedBox_HD.blend": {
-   "sha256": "1b3304d0b7eae86d39b11c7be9a8c67bedbdf820b74f4c5b5c40bd8a65d826ce",
-   "size": 145083,
-   "mtime": 1795547899
+   "sha256": "e2164f15856bc184810bf68ca6ea0265fc319acc0866e8b86ba71f17326a9848",
+   "size": 584848,
+   "mtime": 1798328309
   },
   "Art/feSpeedBox/hd/feSpeedBox_HD.fbx": {
-   "sha256": "521319c01441d6be280046102de67707ee9ac17d90ba94ce16acfcb243d1705d",
-   "size": 91244,
-   "mtime": 1795547899
+   "sha256": "9e12b1cc58923daf105d4a9a44c8628347c4a5e2a74b2775b6104b807d3ec3c0",
+   "size": 834604,
+   "mtime": 1798328309
   },
   "Art/feSpeedBox/hd/feSpeedBox_Metal.png": {
-   "sha256": "1a5e57350822bcd0cdb03f4dc88a26b4a281ba170756106cf0e2df2b298a2cd2",
-   "size": 13995,
-   "mtime": 1795547899
+   "sha256": "20fa5bdcbec0884a5794a55162f4eb881827943893dd542e9d749d1e26140c51",
+   "size": 10530345,
+   "mtime": 1798328282
   },
   "Art/feSpeedBox/hd/feSpeedBox_MetallicSmoothness.png": {
-   "sha256": "7c11da9a328e53bdfc2c9d0c5ff008026677ba5ce4e95369237d0aa0d2fd6915",
-   "size": 1300387,
-   "mtime": 1795547899
+   "sha256": "eff409779a2801d652c110bdc6ea07d464254b788b97d3579e2cc282bbcb32c0",
+   "size": 20901863,
+   "mtime": 1798328281
   },
   "Art/feSpeedBox/hd/feSpeedBox_Normal.png": {
-   "sha256": "60f1f4e6adb51b211701572d5be3fbd6b48651f6175bf5da978f1b32a55db8a8",
-   "size": 1909006,
-   "mtime": 1795547899
+   "sha256": "a8183ce49cfafa623743625e6bf9930132a72eb9351bf776f1c6ff87cdbc18fb",
+   "size": 21981874,
+   "mtime": 1798328280
   },
   "Art/feSpeedBox/hd/feSpeedBox_Roughness.png": {
-   "sha256": "cec8fbd504bf87da691402303c5b5d63737f1445f4037e11ce3180057af95638",
-   "size": 856993,
-   "mtime": 1795547899
+   "sha256": "7df165d0e984402e514a9c2913d0d5c5c8d4d2efc7d52eb85819341b3b3bfd72",
+   "size": 12619902,
+   "mtime": 1798328282
   },
   "Art/feSpeedBox/hd/feSpeedBox_src.blend": {
    "sha256": "b0c6c54e726896167f2f740a60f41e5ef4bf3cd79eb55589f661530379585f72",
@@ -5872,9 +5927,24 @@
    "mtime": 1795547890
   },
   "Art/feSpeedBox/hd/preview_depois.png": {
-   "sha256": "553d522f45d3f4d6652cb88b9395aa36ed07d39b95957cf620eae0d677632d66",
-   "size": 796181,
-   "mtime": 1795547901
+   "sha256": "051ea32db593f7a13927c88a8bcec331bc8d40d149063dea91ee9ac19ab04050",
+   "size": 926065,
+   "mtime": 1798328309
+  },
+  "Art/feSpeedBox/hd2/feSpeedBox_hd2.blend": {
+   "sha256": "e2dc923fd511e0d2776debff35bc6d761320be6e65425b7981f0f6a182041f9c",
+   "size": 744460,
+   "mtime": 1798327058
+  },
+  "Art/feSpeedBox/hd2/preview_back.png": {
+   "sha256": "c68815b7f5560d2f002ef615df3367773ef7e74f87f5ca0974e467b16f3f3248",
+   "size": 1866153,
+   "mtime": 1798327058
+  },
+  "Art/feSpeedBox/hd2/preview_front.png": {
+   "sha256": "ebe92525761bae898dc1e620d77cf845cdf6e1932c7d291a888b5137dd3c4b00",
+   "size": 1872853,
+   "mtime": 1798326915
   },
   "Art/feSpeedBox/preview_back.png": {
    "sha256": "8a15fba1f59c6b74c414292b68eeb5dc2445460907b5adcc4fddd0c4e3099aa4",
@@ -6641,6 +6711,61 @@
    "size": 140188,
    "mtime": 1795529365
   },
+  "Art/feTorqueGauge/hd/feTorqueGauge_Albedo.png": {
+   "sha256": "8407071740efafa288d55a375facf63c79f6cc6a4cb9cb468ba3263a80b085c0",
+   "size": 18960848,
+   "mtime": 1798331547
+  },
+  "Art/feTorqueGauge/hd/feTorqueGauge_HD.blend": {
+   "sha256": "e6e3cbb929fcbd04ad931581e6db7e14aecf1d2da101c0ac7b2debca4a7ad8e7",
+   "size": 281871,
+   "mtime": 1798331576
+  },
+  "Art/feTorqueGauge/hd/feTorqueGauge_HD.fbx": {
+   "sha256": "fc9a33b2ea038e0721f3af8dc37b62962fc19f81151fe8e6ae287cf0c8df1cc9",
+   "size": 378444,
+   "mtime": 1798331576
+  },
+  "Art/feTorqueGauge/hd/feTorqueGauge_Metal.png": {
+   "sha256": "c56fe983c5327110b403e2d7cfcaa2a0829eb7cc283452d6711901c149549969",
+   "size": 8049138,
+   "mtime": 1798331549
+  },
+  "Art/feTorqueGauge/hd/feTorqueGauge_MetallicSmoothness.png": {
+   "sha256": "c95b38a37f6c1af701e31eac898dc4099e326bfecb73087e7953e8d28036862b",
+   "size": 18667013,
+   "mtime": 1798331549
+  },
+  "Art/feTorqueGauge/hd/feTorqueGauge_Normal.png": {
+   "sha256": "a2ff6fc7788cb2f762864c122e92539a0aaf1629badb41968ee1fdca6a5aa233",
+   "size": 22273752,
+   "mtime": 1798331548
+  },
+  "Art/feTorqueGauge/hd/feTorqueGauge_Roughness.png": {
+   "sha256": "7891e2832afa77c2d49af9d0c726a86f3ea6f223060b9f2d1c9d4323d7157adb",
+   "size": 11870437,
+   "mtime": 1798331550
+  },
+  "Art/feTorqueGauge/hd/preview_depois.png": {
+   "sha256": "173cf064f35fd4165a0d37245f46241d5bb176216721f259198f7139b3b4b1cf",
+   "size": 818871,
+   "mtime": 1798331576
+  },
+  "Art/feTorqueGauge/hd2/feTorqueGauge_hd2.blend": {
+   "sha256": "4005abb387b715e4e5c35850fb4cfd63c5727e27a63dde860adfeb4207d5e361",
+   "size": 426874,
+   "mtime": 1798330147
+  },
+  "Art/feTorqueGauge/hd2/preview_back.png": {
+   "sha256": "40ba7f4e96b6761df1710c24ca69c5fca5215d8350785a14da0f635818ecb377",
+   "size": 1792529,
+   "mtime": 1798330147
+  },
+  "Art/feTorqueGauge/hd2/preview_front.png": {
+   "sha256": "90443cdf8a1a6f3b28307e9b4752a860deff3ca2d183adc4f929c3de1eef92e9",
+   "size": 1780543,
+   "mtime": 1798330007
+  },
   "Art/feTorqueGauge/preview_back.png": {
    "sha256": "eadd3d384479edc909d102b7a8294dd2fa4bc082f3ae0dd0b04da8875de5c4e9",
    "size": 499541,
@@ -6655,6 +6780,61 @@
    "sha256": "086b3d6db708553bf13814f42a0b2b4f9e3aa5302f61be77722820eaf246d01d",
    "size": 113036,
    "mtime": 1795529365
+  },
+  "Art/feTorqueRegulator/hd/feTorqueRegulator_Albedo.png": {
+   "sha256": "c2c79caf137d34772c04dcaccf448edb9af46d7dbc39a766aae9b568be3777f1",
+   "size": 18989486,
+   "mtime": 1798329827
+  },
+  "Art/feTorqueRegulator/hd/feTorqueRegulator_HD.blend": {
+   "sha256": "9f3927a93067506545001c09e0f07dfc74e8142a8634c3cde988fc01504c9d31",
+   "size": 350879,
+   "mtime": 1798329857
+  },
+  "Art/feTorqueRegulator/hd/feTorqueRegulator_HD.fbx": {
+   "sha256": "9929eb0532909829f29d085920d16dceccfae65f2512b5187bdc6e15264d6c66",
+   "size": 388092,
+   "mtime": 1798329857
+  },
+  "Art/feTorqueRegulator/hd/feTorqueRegulator_Metal.png": {
+   "sha256": "9ad2469b557311b88883b3f877b921370457cc7cc3a06913c90a949fc1698356",
+   "size": 9603444,
+   "mtime": 1798329830
+  },
+  "Art/feTorqueRegulator/hd/feTorqueRegulator_MetallicSmoothness.png": {
+   "sha256": "0dd76d5008af0449d3e37b278e9c3f979bda125e173cc1b5e8d75c842dc39aee",
+   "size": 19510168,
+   "mtime": 1798329829
+  },
+  "Art/feTorqueRegulator/hd/feTorqueRegulator_Normal.png": {
+   "sha256": "59095e2e53e67cdb376f0d3983ce229b124060280a2adcb539775f1fd5b3d800",
+   "size": 22048114,
+   "mtime": 1798329828
+  },
+  "Art/feTorqueRegulator/hd/feTorqueRegulator_Roughness.png": {
+   "sha256": "8d0c5bae76cd78d3975e0daeab37d710a4d6e0a8a48105076a2cd23d2df5d18a",
+   "size": 11703631,
+   "mtime": 1798329831
+  },
+  "Art/feTorqueRegulator/hd/preview_depois.png": {
+   "sha256": "a45abf689a59e8301f45a17eb85738137a5b498586459567645d76755839bef0",
+   "size": 952886,
+   "mtime": 1798329857
+  },
+  "Art/feTorqueRegulator/hd2/feTorqueRegulator_hd2.blend": {
+   "sha256": "b0cf02e20e1048d5c6d90e42b52f5263ef1593da039615701b45de65a4223655",
+   "size": 634035,
+   "mtime": 1798328601
+  },
+  "Art/feTorqueRegulator/hd2/preview_back.png": {
+   "sha256": "de5e144f4813f775cceb024cb9307d972c42fb6aeb460b3bf41e7ad021c72722",
+   "size": 1885532,
+   "mtime": 1798328601
+  },
+  "Art/feTorqueRegulator/hd2/preview_front.png": {
+   "sha256": "2e17e67427cdb933bb4d1d79cd6736a0f62f02865112ff4207c135d9734a8445",
+   "size": 1912924,
+   "mtime": 1798328461
   },
   "Art/feTorqueRegulator/preview_back.png": {
    "sha256": "c19e4fb32a0c93e922921cff921b5548f84cc7a24301e39040fe9e90cf09d027",
@@ -8032,9 +8212,9 @@
    "mtime": 1795646610
   },
   "site/public/models/feConveyor.glb": {
-   "sha256": "a1cf9fe424822806f1ad754868c0035106d2ef46d7530e6ea64a937fecda8e5f",
-   "size": 300692,
-   "mtime": 1795646611
+   "sha256": "15bd3b691963c1b32f74a57d8c0d21060e77a5f40eeece33256e83203f22dd80",
+   "size": 671080,
+   "mtime": 1798336837
   },
   "site/public/models/feConveyorDown.glb": {
    "sha256": "089db9f17857e2630b66314041f4cc757fa2d8a2ccb534e2475964a80b9be04f",
@@ -8067,9 +8247,9 @@
    "mtime": 1795646614
   },
   "site/public/models/feCrank.glb": {
-   "sha256": "a53cfae3c0bd02b5437fccca3638bafbb28f0d3fba731c2f205c170f5dd54716",
-   "size": 346920,
-   "mtime": 1795646615
+   "sha256": "5cff5d54fd3aeef4b82db83e5cb1c1dcba6ae38bb0a2464259a2b5b83d3b5e67",
+   "size": 798756,
+   "mtime": 1798336833
   },
   "site/public/models/feCrimper.glb": {
    "sha256": "0de0b62eed1bd4bcbecfbce55981c57052ca07538b7944554484b5549b5ddc3b",
@@ -8147,9 +8327,9 @@
    "mtime": 1795646625
   },
   "site/public/models/feGasBurner.glb": {
-   "sha256": "8599c6b03e4bc471177e5ca6f235057b87171ae50844f3f8b4a77b9a107679ef",
-   "size": 174856,
-   "mtime": 1795646626
+   "sha256": "e568fe1221e511f26b1fb16afa989392f1ed9e6f0adfdd72ac2db2de3460b7ab",
+   "size": 717980,
+   "mtime": 1798336835
   },
   "site/public/models/feGasEngine.glb": {
    "sha256": "d5368271f557108f4f4a63ff11288f10b4e2da7c939afee14a44546b4dc39041",
@@ -8185,6 +8365,11 @@
    "sha256": "664ff787b578495997e16b836750204f191a7a283b8d83a95214924c8216aaa6",
    "size": 248776,
    "mtime": 1795646630
+  },
+  "site/public/models/feHydroTower.glb": {
+   "sha256": "0cb2029fa8d2e1bf0e9dfe1dac2f79b1f1850cbcb596daf86165fc7297de6c01",
+   "size": 510684,
+   "mtime": 1798336911
   },
   "site/public/models/feInjector.glb": {
    "sha256": "9508cfdfbb78cc7a569b0b93c72b77758f9b6cf3f84d1be10ee48013fcada7f4",
@@ -8276,6 +8461,16 @@
    "size": 264456,
    "mtime": 1795646643
   },
+  "site/public/models/feMiningRig.glb": {
+   "sha256": "ec7c185ef25e451db658603445ca0e46796a13895988a8a437f38c28cb69d38e",
+   "size": 1475984,
+   "mtime": 1798336913
+  },
+  "site/public/models/feOilExtractor.glb": {
+   "sha256": "3c3390e65e9d5aaf50873427da340571fe0fa2adadc5f883ee4901f5915be6ef",
+   "size": 1179032,
+   "mtime": 1798336915
+  },
   "site/public/models/fePipe.glb": {
    "sha256": "531bc9168907bad093a5e4a412f5e5c1d2411af6d9236bbc6f2277778cba38ed",
    "size": 494884,
@@ -8295,6 +8490,31 @@
    "sha256": "50e5e33738d9be8675684a580d31f26b302d14738baaa7c4b480bc75740da346",
    "size": 220436,
    "mtime": 1795646646
+  },
+  "site/public/models/feRailCurve.glb": {
+   "sha256": "da9428cea6b6f976126d0e5057e9528bbf466a34a8ad1918419b7cd24ac457cd",
+   "size": 794868,
+   "mtime": 1798336917
+  },
+  "site/public/models/feRailRamp.glb": {
+   "sha256": "96de9381bde85a805ebf57584058e5533c649a67054ae78ae33ae79496d4c358",
+   "size": 230776,
+   "mtime": 1798336918
+  },
+  "site/public/models/feRailStraight.glb": {
+   "sha256": "52c30627db4a9d500e843beeaebe9b35fb53983b739d28848466a707b75d3ffd",
+   "size": 147572,
+   "mtime": 1798336918
+  },
+  "site/public/models/feRailSwitchL.glb": {
+   "sha256": "e4e404fd7b7d192578190128ee5aaf5b21d313e60709b8edb5fef37b54455124",
+   "size": 853176,
+   "mtime": 1798336920
+  },
+  "site/public/models/feRailSwitchR.glb": {
+   "sha256": "9d7a81c474416d4769969e68b3b79bf312a66d3c024f50f6136a31027729bb0a",
+   "size": 863236,
+   "mtime": 1798336922
   },
   "site/public/models/feReflowOven.glb": {
    "sha256": "6d19b7ec27ab49bd8b373453f768ac29509f47ea8531923d81308f89f0c2b8db",
@@ -8332,9 +8552,9 @@
    "mtime": 1795646651
   },
   "site/public/models/feSpeedBox.glb": {
-   "sha256": "2b98f4528a1656a0dd7c48b0ef685546fffc8d0bc7bc57d4caaa2eec870d59be",
-   "size": 306112,
-   "mtime": 1795646651
+   "sha256": "43b8550685851f0c3b9ee6ce86ef3e4f191dc86a71f57bd6846d9af355a8a41d",
+   "size": 2045024,
+   "mtime": 1798336827
   },
   "site/public/models/feSpinInverter.glb": {
    "sha256": "5196e74a0cdb6c2d9ffa8de053a0ba8147abee0b606228a1523f3499d7269d27",
@@ -8371,6 +8591,11 @@
    "size": 178076,
    "mtime": 1795646656
   },
+  "site/public/models/feStorageTank.glb": {
+   "sha256": "7bc5b47ba9a273587e0ef4f0ab720857dec5eaafc1df4aef21fe9bcfe143542c",
+   "size": 918200,
+   "mtime": 1798336924
+  },
   "site/public/models/feTankGas.glb": {
    "sha256": "bb64ee537efaafb595791a6e73f455a3efcde9943caf08dc71e87cc022159194",
    "size": 165044,
@@ -8396,10 +8621,30 @@
    "size": 599220,
    "mtime": 1797435552
   },
+  "site/public/models/feTorqueGauge.glb": {
+   "sha256": "64a285913ed7c052f5b256cc458dd2cae8acf8dde8b8df14cdaf71701882c721",
+   "size": 1162224,
+   "mtime": 1798336831
+  },
+  "site/public/models/feTorqueRegulator.glb": {
+   "sha256": "54439bc895cab5b24144a0e0d3bff210d9055da5542e48b658f948831fa23d20",
+   "size": 1233476,
+   "mtime": 1798336829
+  },
   "site/public/models/feTowerSection.glb": {
    "sha256": "81128428aae132117f043e01f9acbba3331506345026b8d53fcf08abd97ee9e0",
    "size": 251856,
    "mtime": 1795646660
+  },
+  "site/public/models/feTrainLoco.glb": {
+   "sha256": "8b9e732d1aa29a39fd341cfeaf980ac1b85a1be9c79ab3655ea758c9a3347166",
+   "size": 201740,
+   "mtime": 1798336925
+  },
+  "site/public/models/feTrainStation.glb": {
+   "sha256": "4df50892f421e145fb02118e401e7779347572e6f516341384337e96060b0f12",
+   "size": 1047156,
+   "mtime": 1798336927
   },
   "site/public/models/feTurbineRotor.glb": {
    "sha256": "b5a84082beb4b2008a216d177124bbeb5cbb3beae7cca6e869e033e431344414",
@@ -8435,6 +8680,21 @@
    "sha256": "5896d135c64825a9149a2184b5c82c860950073574060ca6d2c06621911dc45a",
    "size": 198456,
    "mtime": 1795646664
+  },
+  "site/public/models/feWagonCargo.glb": {
+   "sha256": "745cf358dab6bd83a4362245cecadf1f21ed8c7e7fd43ca861174574f3927213",
+   "size": 201060,
+   "mtime": 1798336927
+  },
+  "site/public/models/feWagonPassenger.glb": {
+   "sha256": "ef60476d8bb4c59b97227ee66f1b4a05c60aaff2a612b16170edb83ce43364c4",
+   "size": 216064,
+   "mtime": 1798336928
+  },
+  "site/public/models/feWagonTank.glb": {
+   "sha256": "a9c3787e0ab5b28f439eced9772c6b87a36ba21842acd0ce520d48b59917a9a4",
+   "size": 209488,
+   "mtime": 1798336928
   },
   "site/public/models/feWasher.glb": {
    "sha256": "1216e53e8071d0f42409cca3a34a4d6504cc5a51358eaf6d61cd22ad0eccea22",
