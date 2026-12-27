@@ -27,7 +27,7 @@ import build_energy  # noqa: E402
 
 B = C.B
 MODULES = [build_energy]
-for _m in ("build_plant", "build_belts", "build_logistics"):
+for _m in ("build_plant", "build_belts", "build_logistics", "build_shops", "build_shops2"):
     try:
         MODULES.append(__import__(_m))
     except ImportError:
@@ -42,7 +42,7 @@ _real = C.materials
 def flat_materials():
     """The check needs no textures: every key becomes a plain colour."""
     keys = ("frame stack tread pipe copper cladding dialface markblack paint_oxide paint_yellow paint_yellow_guard sailcloth quarl "
-            "en_ready se_ready band digit lamp").split()
+            "en_ready se_ready band digit lamp leather cloth clothblue concrete paper bark sawdust ware amber fluid_g fluid_r enamel pcb screen trace").split()
     for k in keys:
         B.MATS.setdefault(k, B.mat_paint_flat("c_" + k, (.2, .2, .2)))
 
@@ -179,7 +179,7 @@ def check(blk):
     bpy.context.view_layer.update()
     obs = {o.name: o for o in root.children_recursive}
     moving = {n: o for n, o in obs.items() if o.type == "MESH" and
-              (spin_rate(n, spec) is not None or re.match(r"Fe(Crosshead|Conrod|Needle|Surface|Level|Lever|Head|ArmYaw)", n))}
+              (spin_rate(n, spec) is not None or re.match(r"Fe(Crosshead|Conrod|Rock|Needle|Surface|Level|Lever|Head|ArmYaw)", n))}
     st = bmesh.new()
     for o in [root] + [o for n, o in obs.items() if o.type == "MESH" and n not in moving]:
         if o.type == "MESH":
@@ -206,7 +206,13 @@ def check(blk):
                 x0, p0 = (obs[a + str(k)].matrix_world.translation.copy() for a in ("FeCrosshead_", "FeCrankPin_"))
                 c = c0 + ax * (x0 - c0).dot(ax)
                 links.append((k, p0, x0, c, (x0 - c).normalized(), (x0 - p0).length))
-    hits, travel = {}, {}
+    rocks = []
+    if crank:
+        for k in range(1, 5):
+            if "FeRock_%d" % k in obs:
+                q = [obs[a + str(k)].matrix_world.translation.copy() for a in ("FeRock_", "FeRockPin_", "FeRockEnd_")]
+                rocks.append((k, *q, (obs["FeRock_%d" % k].matrix_world.to_3x3() @ Vector((0, 1, 0))).normalized(), (q[2] - q[1]).length))
+    hits, travel, swing = {}, {}, {}
     ok = [(re.compile(a), re.compile(b), f) for a, b, f in spec.get("ok", [])]
 
     def allowed(a, b, p):
@@ -233,6 +239,26 @@ def check(blk):
             q = (p0 - x0).normalized().rotation_difference((pin - x).normalized()).to_matrix().to_4x4()
             tr["FeCrosshead_%d" % k] = Matrix.Translation(x) @ Matrix.Translation(-x0) @ obs["FeCrosshead_%d" % k].matrix_world
             tr["FeConrod_%d" % k] = Matrix.Translation(x) @ q @ Matrix.Translation(-x0) @ obs["FeConrod_%d" % k].matrix_world
+        for k, piv, p0, e0, axr, L in rocks:                         # KineticSpinner.SolveRocks: beam angle that keeps the rod length
+            pin = c0 + Matrix.Rotation(radians(deg), 3, ax) @ (p0 - c0)
+
+            def gap(t):
+                return (piv + Matrix.Rotation(t, 3, axr) @ (e0 - piv) - pin).length - L  # noqa: B023
+            cand = [radians(q / 2) for q in range(-80, 81)]
+            roots = [(a + b) / 2 for a, b in zip(cand, cand[1:]) if (gap(a) <= 0) != (gap(b) <= 0)]
+            if not roots:
+                fail("rock %d: no solution at %d degrees" % (k, deg))
+                continue
+            t = min(roots, key=lambda v: abs(v - swing.get(k, [0.0])[-1]))
+            lo_, hi_ = t - radians(0.25), t + radians(0.25)
+            for _ in range(20):
+                m = (lo_ + hi_) / 2
+                lo_, hi_ = (m, hi_) if (gap(m) <= 0) == (gap(lo_) <= 0) else (lo_, m)
+            swing.setdefault(k, []).append(lo_)
+            end = piv + Matrix.Rotation(lo_, 3, axr) @ (e0 - piv)
+            q = (e0 - p0).normalized().rotation_difference((end - pin).normalized()).to_matrix().to_4x4()
+            tr["FeRock_%d" % k] = Matrix.Translation(piv) @ Matrix.Rotation(lo_, 4, axr) @ Matrix.Translation(-piv) @ obs["FeRock_%d" % k].matrix_world
+            tr["FeRockRod_%d" % k] = Matrix.Translation(pin) @ q @ Matrix.Translation(-p0) @ obs["FeRockRod_%d" % k].matrix_world
         tree = {n: BVHTree.FromPolygons([M @ v for v in poly[n][0]], poly[n][1]) for n, M in tr.items()}
         names = list(tree)
         for i, a in enumerate(names):
@@ -247,6 +273,8 @@ def check(blk):
                         hits.setdefault((a, b), {}).setdefault((round(q.x, 2), round(q.y, 2), round(q.z, 2)), set()).add(deg)
     for k, t in travel.items():
         print("  link %d: stroke %.3f (%.3f .. %.3f)" % (k, max(t) - min(t), min(t), max(t)))
+    for k, t in swing.items():
+        print("  rock %d: %.1f .. %.1f degrees" % (k, math.degrees(min(t)), math.degrees(max(t))))
     for (a, b), pts in hits.items():
         fail("%s / %s: %s" % (a, b, sorted(((p, len(d)) for p, d in pts.items()), key=lambda q: -q[1])[:6]))
     # ------------------------------------------------------------------ ports and shaft ends

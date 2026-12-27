@@ -17,7 +17,9 @@ and a second script checks the mechanics.
 | `build_energy.py` / `build_plant.py` | The 16 models of that batch: gearboxes and engines / water, wind, bus and steam plant |
 | `belt_common.py` | Shared parts of the "Esteiras e itens" batch: the moving band and its UV, channels, guards, drums, chain guards, gantries |
 | `build_belts.py` / `build_logistics.py` | The 16 models of that batch: conveyors / crates, funnel, chute, depot, arm and deployer |
-| `check_energy.py` | The same measurements for any block of those four files, 1 to 5 s per block (table `SPEC`) |
+| `shop_common.py` | Shared parts of the "Bancadas e oficinas" batch: benches, tool walls, hand tools, belt guards, bevel boxes, eccentrics, rockers |
+| `build_shops.py` / `build_shops2.py` | The 14 models of that batch: press, assembler, mod bench, metal shop, sawmill, mixer, garage / kiln, loom, refinery, lab, kitchen, electronics, robotics |
+| `check_energy.py` | The same measurements for any block of those six files, 1 to 10 s per block (table `SPEC`) |
 | `photo_steam_engine.py` | Lit photos of the baked game model |
 
 ## Commands
@@ -31,7 +33,7 @@ blender -b --factory-startup --python Art/feHD2/bake_feHD2.py -- feSteamEngine -
 blender -b --factory-startup --python Art/feHD2/photo_steam_engine.py -- <out_dir> --samples 96
 ```
 
-For the "Energia e torque" and "Esteiras e itens" batches (no block name = all of them):
+For the "Energia e torque", "Esteiras e itens" and "Bancadas e oficinas" batches (no block name = all of them):
 
 ```text
 blender -b --factory-startup --python Art/feHD2/check_energy.py -- feSteamTurbine
@@ -40,6 +42,13 @@ blender -b --factory-startup --python Art/feHD2/bake_feHD2.py -- feSteamTurbine 
 ```
 
 `--out` renders quick previews only; without it the script writes `Art/<block>/hd2/`.
+
+Run one render or bake at a time on an 8 GB Mac: three at once exhaust the GPU memory and the bake stops half-way
+(`Insufficient Memory`), with the maps written but no FBX.
+
+Workshops take torque at the back, in the lowest layer: shaft centre at z = 0.5 and x = 0.5 (two blocks wide) or x = 0
+(one or three wide). Both `KineticSpinner` and `MachineVisual` turn their `FeSpin*` parts, so use slider-crank links
+(`FeCrankPin_n`) and rockers (`FeRock_n`) there, never `FePiston_*`: two scripts would write its position.
 
 A belt model holds every look of the belt at once (straight, curves, side inputs, drives); `Belt.cs` shows the parts by
 name. The table `LOOKS` says what each preview hides. The band's faces keep the material `feBelt_Band` and their own UV

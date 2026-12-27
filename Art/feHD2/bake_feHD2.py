@@ -34,6 +34,8 @@ import build_energy  # noqa: E402  ("Energia e torque" batch, on the same scans)
 import build_plant  # noqa: E402
 import build_belts  # noqa: E402  ("Esteiras e itens" batch)
 import build_logistics  # noqa: E402
+import build_shops  # noqa: E402
+import build_shops2  # noqa: E402
 
 ARGV = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 SAMPLES = int(ARGV[ARGV.index("--samples") + 1]) if "--samples" in ARGV else 48
@@ -44,8 +46,12 @@ ENERGY = {b: "build_energy.py" for b in build_energy.BUILDERS}
 ENERGY.update({b: "build_plant.py" for b in build_plant.BUILDERS})
 ENERGY.update({b: "build_belts.py" for b in build_belts.BUILDERS})
 ENERGY.update({b: "build_logistics.py" for b in build_logistics.BUILDERS})
+ENERGY.update({b: "build_shops.py" for b in build_shops.BUILDERS})
+ENERGY.update({b: "build_shops2.py" for b in build_shops2.BUILDERS})
 B.BUILDERS.update(build_belts.BUILDERS)
 B.BUILDERS.update(build_logistics.BUILDERS)
+B.BUILDERS.update(build_shops.BUILDERS)
+B.BUILDERS.update(build_shops2.BUILDERS)
 NAMES = [a for i, a in enumerate(ARGV) if not a.startswith("--") and (i == 0 or ARGV[i - 1] not in ("--samples", "--res"))]
 UNKNOWN = [a for a in NAMES if a not in B.BUILDERS]
 if UNKNOWN:                                          # never fall back to "all": that overwrites finished art

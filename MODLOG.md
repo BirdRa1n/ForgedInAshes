@@ -1911,3 +1911,30 @@ Pedido: refazer o grupo "Esteiras e itens" no mesmo padrão do "Energia e torque
 - **Falta:** terminar o bake 4K, aprovação das imagens, `assets.py push` e, no PC Windows, `fe.bat modelos`, `icones` e
   `site`. Os validadores não rodaram aqui (faltam `lxml` e o jogo).
 - **Não verificado no jogo.**
+
+## 2026-12-26 — Bancadas e oficinas: 14 modelos refeitos por script (bake e S3 pendentes)
+
+Pedido: seguir para o grupo "Bancadas e oficinas" no mesmo padrão. Feito no Mac, só com o Blender. Sem mudança no C#.
+
+- **`Art/feHD2/shop_common.py`** (bancadas, painéis de ferramentas, proteções de correia, caixas cônicas, excêntricos,
+  balancins), **`build_shops.py`** e **`build_shops2.py`**.
+- **O torque entra onde o soquete do motor está:** atrás, na camada de baixo (x = 0,5 nas máquinas de 2 blocos; centro nas
+  de 1 e 3). Dali sai uma transmissão visível até a ferramenta:
+  - Prensa: volante, manivela, biela e martelo em guias. Montadora: furadeira de coluna. Bancada de Mods: fresadora.
+    Serralheria: dobradeira com dois excêntricos. Serraria: disco com caixa multiplicadora. Misturadora: tambor inclinado.
+    Garagem: motor de três cilindros em corte.
+  - Tear: manivelas balançam o batente (`FeRock_1`). Refinaria: bomba de êmbolo que alimenta forno e coluna. Laboratório:
+    prensa de comprimidos e centrífuga. Cozinha: mexedor sobre a panela e alambique. Eletrônica: bobinadeira.
+    Robótica: mesa giratória com um drone; o braço soldador é fixo.
+  - Carvoeira: estática, forno de tijolo com abóbada, tirantes e chaminé (o bloco não usa torque).
+- **`FePiston_*` evitado:** nas máquinas, `KineticSpinner` e `MachineVisual` escreveriam a posição da mesma peça.
+- **`check_energy.py`**: simula os balancins (`FeRock_n`) e cobre os 14. **`bake_feHD2.py`**: registra os 14.
+- **Verificado:** os 14 passam no `check_energy.py` (peças soltas, colisões numa volta, porta do eixo, nomes, limites);
+  imagens de frente e de trás e da malha de jogo vistas nos 14; 3,3 a 18,7 mil triângulos.
+- **Bake do Motor a Carvão perdido:** as prévias rodaram junto com o bake e a memória da GPU acabou. Os mapas foram
+  gravados, o FBX não. Voltou para a fila, na frente dos 14.
+- **Suspeita, não corrigida nem verificada no jogo:** na Refinaria (3 blocos), a entrada de fluido e o soquete do motor
+  parecem cair na mesma célula, atrás e no centro. Cano e eixo não caberiam juntos.
+- **Falta:** bake 4K dos 14, aprovação das imagens, `assets.py push` e, no PC Windows, `fe.bat modelos`, `icones` e `site`.
+  Os validadores não rodaram aqui (faltam `lxml` e o jogo).
+- **Não verificado no jogo.**
