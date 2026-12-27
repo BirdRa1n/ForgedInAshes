@@ -1,16 +1,57 @@
 {
- "nome": "feWindmill",
- "config": "F:\\IA\\fe_blender\\configs\\feWindmill.json",
- "triangulos_antes": 2452,
- "triangulos_depois": 820,
- "atlas": 1024,
- "arquivos": [
-  "feWindmill_Albedo.png",
-  "feWindmill_Normal.png",
-  "feWindmill_MetallicSmoothness.png",
-  "feWindmill_Roughness.png",
-  "feWindmill_HD.fbx",
-  "feWindmill_HD.blend"
- ],
- "segundos": 33.5
+ "block": "feWindmill",
+ "source": "Art/feHD2/build_plant.py + bake_feHD2.py",
+ "triangles": 11848,
+ "atlas": 4096,
+ "bake_samples": 16,
+ "parts": {
+  "feWindmill_Base": {
+   "tris": 1620,
+   "materials": [
+    "feWindmill_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_Shaft": {
+   "tris": 3540,
+   "materials": [
+    "feWindmill_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_WindSails": {
+   "tris": 6688,
+   "materials": [
+    "feWindmill_HD"
+   ],
+   "pivot": [
+    0.0,
+    -0.52,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
 }

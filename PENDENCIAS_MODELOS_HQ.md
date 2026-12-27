@@ -5,22 +5,15 @@ Gerado por `python tools/list_remodel.py`: não editar à mão. Um modelo sai da
 triângulos; peças pequenas podem ficar abaixo): [PLANO_ARTE_HQ.md](PLANO_ARTE_HQ.md). Método:
 [Art/feHD2/README.md](Art/feHD2/README.md). Modelos que faltam por completo: [PENDENCIAS_ASSETS.md](PENDENCIAS_ASSETS.md).
 
-**127 pendentes de 148 modelos de bloco** (21 refeitos).
+**120 pendentes de 148 modelos de bloco** (28 refeitos).
 
 Versão atual: **sem HD** = primeiro modelo simples; **HD 1** = primeira geração (novembro de 2026).
 
-## Energia e torque (11)
+## Energia e torque (4)
 
 | Modelo | Nome no jogo | Versão atual | Triângulos |
 |---|---|---|---|
 | `feCoalEngine` | Motor a Carvão | HD 1 | 2392 |
-| `feGasEngine` | Motor a Gasolina | HD 1 | 2656 |
-| `feGasMotor` | Motor a Gás | HD 1 | 3072 |
-| `feCoalGenerator` | Gerador a Carvão | HD 1 | 5128 |
-| `feWaterWheel` | Roda d'Água | HD 1 | 3452 |
-| `feWindmill` | Moinho de Vento | HD 1 | 820 |
-| `feBus` | Barramento | HD 1 | 2620 |
-| `feBoilerDrum` | Tambor de Caldeira | HD 1 | 7480 |
 | `feBoilerFirebox` | Fornalha de Caldeira | HD 1 | 3220 |
 | `feSteamTurbine` | Turbina a Vapor | HD 1 | 8872 |
 | `feCondenser` | Condensadora | HD 1 | 5956 |

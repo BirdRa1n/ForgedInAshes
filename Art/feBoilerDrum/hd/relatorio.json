@@ -1,16 +1,76 @@
 {
- "nome": "feBoilerDrum",
- "config": "F:\\IA\\fe_blender\\configs\\feBoilerDrum.json",
- "triangulos_antes": 20344,
- "triangulos_depois": 7480,
- "atlas": 2048,
- "arquivos": [
-  "feBoilerDrum_Albedo.png",
-  "feBoilerDrum_Normal.png",
-  "feBoilerDrum_MetallicSmoothness.png",
-  "feBoilerDrum_Roughness.png",
-  "feBoilerDrum_HD.fbx",
-  "feBoilerDrum_HD.blend"
- ],
- "segundos": 26.1
+ "block": "feBoilerDrum",
+ "source": "Art/feHD2/build_plant.py + bake_feHD2.py",
+ "triangles": 6214,
+ "atlas": 4096,
+ "bake_samples": 16,
+ "parts": {
+  "feBoilerDrum_Base": {
+   "tris": 5522,
+   "materials": [
+    "feBoilerDrum_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFx_Steam_1": {
+   "type": "EMPTY"
+  },
+  "FeNeedle_Steam": {
+   "tris": 40,
+   "materials": [
+    "feBoilerDrum_HD"
+   ],
+   "pivot": [
+    -0.25,
+    -0.4405,
+    0.44
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    180.0
+   ]
+  },
+  "FeSurface_r0.22_Level": {
+   "tris": 32,
+   "materials": [
+    "feBoilerDrum_HD"
+   ],
+   "pivot": [
+    0.235,
+    -0.42,
+    0.39
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeWorkSpin_x1.5_FeedPump": {
+   "tris": 620,
+   "materials": [
+    "feBoilerDrum_HD"
+   ],
+   "pivot": [
+    0.27,
+    0.392,
+    0.15
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
 }

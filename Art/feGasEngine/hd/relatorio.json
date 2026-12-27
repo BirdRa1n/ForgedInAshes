@@ -1,16 +1,96 @@
 {
- "nome": "feGasEngine",
- "config": "F:\\IA\\fe_blender\\configs\\feGasEngine.json",
- "triangulos_antes": 7144,
- "triangulos_depois": 2656,
- "atlas": 1024,
- "arquivos": [
-  "feGasEngine_Albedo.png",
-  "feGasEngine_Normal.png",
-  "feGasEngine_MetallicSmoothness.png",
-  "feGasEngine_Roughness.png",
-  "feGasEngine_HD.fbx",
-  "feGasEngine_HD.blend"
- ],
- "segundos": 18.1
+ "block": "feGasEngine",
+ "source": "Art/feHD2/build_energy.py + bake_feHD2.py",
+ "triangles": 16995,
+ "atlas": 4096,
+ "bake_samples": 16,
+ "parts": {
+  "feGasEngine_Base": {
+   "tris": 4263,
+   "materials": [
+    "feGasEngine_HD",
+    "feHD_Liquid"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeConrod_1": {
+   "tris": 348,
+   "materials": [
+    "feGasEngine_HD"
+   ],
+   "pivot": [
+    0.245,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCrankPin_1": {
+   "type": "EMPTY"
+  },
+  "FeCrosshead_1": {
+   "tris": 508,
+   "materials": [
+    "feGasEngine_HD"
+   ],
+   "pivot": [
+    0.245,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFx_Smoke_1": {
+   "type": "EMPTY"
+  },
+  "FeSpin_EngineCrank": {
+   "tris": 7620,
+   "materials": [
+    "feGasEngine_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x0.5_Rev_CamGear": {
+   "tris": 4256,
+   "materials": [
+    "feGasEngine_HD"
+   ],
+   "pivot": [
+    0.18,
+    -0.232,
+    0.3918
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
 }

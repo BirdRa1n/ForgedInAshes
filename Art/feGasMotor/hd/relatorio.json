@@ -1,16 +1,130 @@
 {
- "nome": "feGasMotor",
- "config": "F:\\IA\\fe_blender\\configs\\feGasMotor.json",
- "triangulos_antes": 8216,
- "triangulos_depois": 3072,
- "atlas": 1024,
- "arquivos": [
-  "feGasMotor_Albedo.png",
-  "feGasMotor_Normal.png",
-  "feGasMotor_MetallicSmoothness.png",
-  "feGasMotor_Roughness.png",
-  "feGasMotor_HD.fbx",
-  "feGasMotor_HD.blend"
- ],
- "segundos": 21.2
+ "block": "feGasMotor",
+ "source": "Art/feHD2/build_energy.py + bake_feHD2.py",
+ "triangles": 18293,
+ "atlas": 4096,
+ "bake_samples": 16,
+ "parts": {
+  "feGasMotor_Base": {
+   "tris": 11505,
+   "materials": [
+    "feGasMotor_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeConrod_1": {
+   "tris": 348,
+   "materials": [
+    "feGasMotor_HD"
+   ],
+   "pivot": [
+    0.0,
+    -0.087,
+    0.677
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeConrod_2": {
+   "tris": 348,
+   "materials": [
+    "feGasMotor_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.087,
+    0.593
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCrankPin_1": {
+   "type": "EMPTY"
+  },
+  "FeCrankPin_2": {
+   "type": "EMPTY"
+  },
+  "FeCrosshead_1": {
+   "tris": 508,
+   "materials": [
+    "feGasMotor_HD"
+   ],
+   "pivot": [
+    0.0,
+    -0.087,
+    0.677
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCrosshead_2": {
+   "tris": 508,
+   "materials": [
+    "feGasMotor_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.087,
+    0.593
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFx_Smoke_1": {
+   "type": "EMPTY"
+  },
+  "FeSpin_EngineCrank": {
+   "tris": 4732,
+   "materials": [
+    "feGasMotor_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x2_Generator": {
+   "tris": 344,
+   "materials": [
+    "feGasMotor_HD"
+   ],
+   "pivot": [
+    -0.285,
+    -0.318,
+    0.655
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
 }

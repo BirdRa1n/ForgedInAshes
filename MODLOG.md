@@ -1957,3 +1957,12 @@ completo; os outros seguem na fila.
   local em 3 deles.
 - **Falta:** os outros 40 (bake, S3 e site), os ícones novos (ainda são os antigos) e regenerar o `mod.json` inteiro no PC
   com o jogo.
+
+## 2026-12-27 — S3 e site: mais 7 modelos de energia com o bake 4K pronto
+
+- **Modelos:** Motor a Gasolina/Gás (`feGasEngine`, `feGasMotor`), Gerador a Carvão, Roda d'Água, Moinho de Vento,
+  Barramento (`feBus`) e Tambor da Caldeira (`feBoilerDrum`): 6 a 20 mil triângulos, atlas 4096.
+- **S3:** `hd` e `hd2` dos 7 (77 arquivos, 508 MB) e os 7 GLBs do site; `assets.py verify` sem problemas.
+- **Site:** a Roda d'Água ganhou visualizador 3D (128 blocos com 3D); os outros 6 trocaram o modelo antigo pelo novo.
+- **Verificado:** as 7 fotos finais do bake; `npm run build`; Roda d'Água e `feGasEngine` abertas no site local.
+- **Falta:** 33 dos 46 modelos refeitos seguem na fila de bake, incluindo o Motor a Carvão. **Não verificado no jogo.**

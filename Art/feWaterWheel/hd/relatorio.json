@@ -1,16 +1,41 @@
 {
- "nome": "feWaterWheel",
- "config": "F:\\IA\\fe_blender\\configs\\feWaterWheel.json",
- "triangulos_antes": 9116,
- "triangulos_depois": 3452,
- "atlas": 2048,
- "arquivos": [
-  "feWaterWheel_Albedo.png",
-  "feWaterWheel_Normal.png",
-  "feWaterWheel_MetallicSmoothness.png",
-  "feWaterWheel_Roughness.png",
-  "feWaterWheel_HD.fbx",
-  "feWaterWheel_HD.blend"
- ],
- "segundos": 40.0
+ "block": "feWaterWheel",
+ "source": "Art/feHD2/build_plant.py + bake_feHD2.py",
+ "triangles": 12402,
+ "atlas": 4096,
+ "bake_samples": 16,
+ "parts": {
+  "feWaterWheel_Base": {
+   "tris": 1786,
+   "materials": [
+    "feWaterWheel_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_Wheel": {
+   "tris": 10616,
+   "materials": [
+    "feWaterWheel_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    1.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
 }

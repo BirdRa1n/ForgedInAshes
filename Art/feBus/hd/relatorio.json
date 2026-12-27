@@ -1,16 +1,29 @@
 {
- "nome": "feBus",
- "config": "F:\\IA\\fe_blender\\configs\\feBus.json",
- "triangulos_antes": 7148,
- "triangulos_depois": 2620,
- "atlas": 1024,
- "arquivos": [
-  "feBus_Albedo.png",
-  "feBus_Normal.png",
-  "feBus_MetallicSmoothness.png",
-  "feBus_Roughness.png",
-  "feBus_HD.fbx",
-  "feBus_HD.blend"
- ],
- "segundos": 13.3
+ "block": "feBus",
+ "source": "Art/feHD2/build_plant.py + bake_feHD2.py",
+ "triangles": 6914,
+ "atlas": 4096,
+ "bake_samples": 16,
+ "parts": {
+  "feBus_Base": {
+   "tris": 6914,
+   "materials": [
+    "feBus_HD",
+    "feHD_Glow"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "WireOffset": {
+   "type": "EMPTY"
+  }
+ }
 }

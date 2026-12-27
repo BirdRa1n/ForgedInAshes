@@ -1,17 +1,106 @@
 {
- "nome": "feCoalGenerator",
- "config": "F:\\IA\\fe_blender\\configs\\feCoalGenerator.json",
- "triangulos_antes": 13152,
- "triangulos_depois": 5128,
- "atlas": 2048,
- "arquivos": [
-  "feCoalGenerator_Albedo.png",
-  "feCoalGenerator_Normal.png",
-  "feCoalGenerator_MetallicSmoothness.png",
-  "feCoalGenerator_Emission.png",
-  "feCoalGenerator_Roughness.png",
-  "feCoalGenerator_HD.fbx",
-  "feCoalGenerator_HD.blend"
- ],
- "segundos": 30.2
+ "block": "feCoalGenerator",
+ "source": "Art/feHD2/build_energy.py + bake_feHD2.py",
+ "triangles": 20159,
+ "atlas": 4096,
+ "bake_samples": 16,
+ "parts": {
+  "feCoalGen_Base": {
+   "tris": 11627,
+   "materials": [
+    "feCoalGenerator_HD",
+    "feHD_Glow",
+    "feHD_Liquid"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "feCoalGen_Crank": {
+   "tris": 4812,
+   "materials": [
+    "feCoalGenerator_HD"
+   ],
+   "pivot": [
+    0.12,
+    0.0,
+    0.95
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "feCoalGen_DynamoRotor": {
+   "tris": 3188,
+   "materials": [
+    "feCoalGenerator_HD"
+   ],
+   "pivot": [
+    0.42,
+    0.0,
+    0.95
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "feCoalGen_PortIn_1": {
+   "type": "EMPTY"
+  },
+  "feCoalGen_PortOut_1": {
+   "type": "EMPTY"
+  },
+  "FeFx_Fire_1": {
+   "type": "EMPTY"
+  },
+  "FeFx_Smoke_1": {
+   "type": "EMPTY"
+  },
+  "FeNeedle_Steam": {
+   "tris": 40,
+   "materials": [
+    "feCoalGenerator_HD"
+   ],
+   "pivot": [
+    -0.47,
+    -0.3585,
+    1.15
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    180.0
+   ]
+  },
+  "FeWorkSpin_x3_Governor": {
+   "tris": 492,
+   "materials": [
+    "feCoalGenerator_HD"
+   ],
+   "pivot": [
+    0.298,
+    -0.185,
+    1.526
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  "WireOffset": {
+   "type": "EMPTY"
+  }
+ }
 }
