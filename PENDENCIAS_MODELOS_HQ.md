@@ -5,17 +5,13 @@ Gerado por `python tools/list_remodel.py`: não editar à mão. Um modelo sai da
 triângulos; peças pequenas podem ficar abaixo): [PLANO_ARTE_HQ.md](PLANO_ARTE_HQ.md). Método:
 [Art/feHD2/README.md](Art/feHD2/README.md). Modelos que faltam por completo: [PENDENCIAS_ASSETS.md](PENDENCIAS_ASSETS.md).
 
-**117 pendentes de 148 modelos de bloco** (31 refeitos).
+**114 pendentes de 148 modelos de bloco** (34 refeitos).
 
 Versão atual: **sem HD** = primeiro modelo simples; **HD 1** = primeira geração (novembro de 2026).
 
-## Energia e torque (3)
+## Energia e torque (0)
 
-| Modelo | Nome no jogo | Versão atual | Triângulos |
-|---|---|---|---|
-| `feCoalEngine` | Motor a Carvão | HD 1 | 2392 |
-| `feBoilerFirebox` | Fornalha de Caldeira | HD 1 | 3220 |
-| `feSteamTurbine` | Turbina a Vapor | HD 1 | 8872 |
+Tudo refeito.
 
 ## Esteiras e itens (15)
 

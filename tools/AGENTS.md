@@ -21,6 +21,7 @@ paths, game XML loading) are in `fe_common.py`; the game path comes from `game_p
 | `gen_site.py` | `site/public/data/mod.json` + site icons | |
 | `gen_docs_art.py` | `docs/assets/*.png` | Uses only the mod's own icons |
 | `blender_export_hd.py` / `blender_export_glb.py` | FBX for Unity / GLB for the site | Run by Blender in background mode |
+| `bake_queue.py` | Bake the rebuilt models that are missing, one at a time, and upload each to S3 | `--status` is read only; see [`Art/feHD2/README.md`](../Art/feHD2/README.md) |
 | `apply_icons.py` | Point `CustomIcon` at the mod's own icons | |
 | `il_inspect.ps1` | Read the game's IL with Mono.Cecil | Study only — never copy game code into the repo |
 

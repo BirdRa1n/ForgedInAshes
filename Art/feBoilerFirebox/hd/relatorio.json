@@ -1,16 +1,64 @@
 {
- "nome": "feBoilerFirebox",
- "config": "F:\\IA\\fe_blender\\configs\\feBoilerFirebox.json",
- "triangulos_antes": 9644,
- "triangulos_depois": 3220,
- "atlas": 2048,
- "arquivos": [
-  "feBoilerFirebox_Albedo.png",
-  "feBoilerFirebox_Normal.png",
-  "feBoilerFirebox_MetallicSmoothness.png",
-  "feBoilerFirebox_Roughness.png",
-  "feBoilerFirebox_HD.fbx",
-  "feBoilerFirebox_HD.blend"
- ],
- "segundos": 32.0
+ "block": "feBoilerFirebox",
+ "source": "Art/feHD2/build_plant.py + bake_feHD2.py",
+ "triangles": 5386,
+ "atlas": 4096,
+ "bake_samples": 16,
+ "parts": {
+  "feBoilerFirebox_Base": {
+   "tris": 4358,
+   "materials": [
+    "feBoilerFirebox_HD",
+    "feHD_Glow"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFx_Fire_1": {
+   "type": "EMPTY"
+  },
+  "FeFx_Smoke_1": {
+   "type": "EMPTY"
+  },
+  "FeWorkSpin_x0.6_Stoker": {
+   "tris": 404,
+   "materials": [
+    "feBoilerFirebox_HD"
+   ],
+   "pivot": [
+    0.313,
+    -0.2,
+    0.235
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  "FeWorkSpin_x6_Blower": {
+   "tris": 624,
+   "materials": [
+    "feBoilerFirebox_HD"
+   ],
+   "pivot": [
+    0.335,
+    0.215,
+    0.235
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  }
+ }
 }

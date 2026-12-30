@@ -2072,3 +2072,17 @@ Pedido: puxar as alterações feitas no Mac (git e S3) e compilar.
 - **`FeCastMetal` escondido** em `blender_export_glb.py` e `render_icons_hd.py`: o metal dentro do molde aparecia como um
   retângulo branco no site e no ícone da Mesa de Moldagem. No jogo ele só aparece durante a moldagem.
 - **Verificado:** `npm run build`; as 4 páginas abertas no site local com os GLBs novos.
+
+## 2026-12-30 — Mais 3 modelos com bake 4K e a fila pronta para outra máquina
+
+- **O que houve:** o Mac reiniciou em 27/12 às 01:09 e a fila de bake parou. Os modelos prontos já estavam no S3; perdeu-se
+  no máximo o bake da Fornalha, que estava em andamento.
+- **Modelos:** Motor a Carvão, Fornalha de Caldeira e Turbina a Vapor (`hd` e `hd2`) no S3, conferidos com
+  `assets.py verify`; as 3 fotos finais foram revistas. Total: 16 dos 46 modelos refeitos aqui com bake pronto.
+- **`tools/bake_queue.py`** (novo): faz um modelo por vez, confere os arquivos, envia cada um ao S3 na hora e continua de
+  onde parou. `--status` lista o que falta. Testados só o `--status` e a recusa de nome desconhecido: o primeiro bake com
+  ele será na outra máquina.
+- **Passo a passo:** `Art/feHD2/README.md`, "Continue the pending bakes on another machine".
+- **Condensadora:** fora da fila; vale a do PC (`build_metalworks.py`), já pronta.
+- **Falta:** 29 modelos (14 bancadas, 15 esteiras e itens), só tempo de máquina; os GLBs do site destes 3
+  modelos; os ícones novos. A fila deste Mac foi parada. **Não verificado no jogo.**

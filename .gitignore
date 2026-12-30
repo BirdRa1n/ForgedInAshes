@@ -88,3 +88,6 @@ credentials-s3-*.json
 
 # local Claude app settings (preview servers)
 .claude/
+
+# Logs of tools/bake_queue.py
+Art/_bake_logs/

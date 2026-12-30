@@ -20,6 +20,7 @@ and a second script checks the mechanics.
 | `shop_common.py` | Shared parts of the "Bancadas e oficinas" batch: benches, tool walls, hand tools, belt guards, bevel boxes, eccentrics, rockers |
 | `build_shops.py` / `build_shops2.py` | The 14 models of that batch: press, assembler, mod bench, metal shop, sawmill, mixer, garage / kiln, loom, refinery, lab, kitchen, electronics, robotics |
 | `check_energy.py` | The same measurements for any block of those six files, 1 to 10 s per block (table `SPEC`) |
+| [`tools/bake_queue.py`](../../tools/bake_queue.py) | Bakes every model that is still waiting and uploads each one at once |
 | `photo_steam_engine.py` | Lit photos of the baked game model |
 | `build_metalworks.py` | Foundry, Metal Chute, Casting Table and Condenser (molten metal in launders, tilting furnace) |
 | `check_metalworks.py` | Names, cells at rest and in the working pose, ports, tilt clearance of those four |
@@ -60,6 +61,29 @@ name. The table `LOOKS` says what each preview hides. The band's faces keep the 
 the one Unity reads.
 
 On an Apple GPU the bake took 13 minutes and eight photos 6 minutes.
+
+## Continue the pending bakes on another machine
+
+The geometry of the 46 models of the three batches is finished and in git. What remains for some of them is only machine
+time: bake, upload, review. `python tools/bake_queue.py --status` lists what is missing, read from git, so it is right on
+any machine after `git pull`.
+
+1. `git pull`, install Blender 5.3, `pip install boto3 pillow`.
+2. Put `credentials-s3-ForgedInAshes.json` at the root of the repository (ask the maintainer; it is git-ignored).
+3. `python Art/feHD2/fetch_textures.py` (0.7 GB of CC0 scans) and `python tools/assets.py pull --only "Art/feFx/**"`.
+4. Try one model first: `python tools/bake_queue.py feFunnel`. The log in `Art/_bake_logs` names the render device
+   (OPTIX, CUDA, HIP, ONEAPI or METAL). Then `python tools/bake_queue.py` for the rest. An Apple M1 takes about 20 minutes
+   per model.
+5. Every model is uploaded as soon as it is ready. Commit `assets.lock.json` and `Art/<block>/*/relatorio*.json` every few
+   models: they are what tells another machine that a model is done.
+6. Look at every `Art/<block>/hd/preview_depois.png`. For the belts, also check that the band is not in the atlas.
+7. Website: `blender -b --factory-startup --python tools/blender_export_glb.py -- site/public/models <block...>`,
+   `python tools/assets.py push --only "site/public/models/*.glb"`, `python tools/gen_site.py --models`,
+   `cd site; npm run build`.
+8. `python tools/list_remodel.py`, an entry in `MODLOG.md`, commit.
+9. In game (Windows PC): `fe.bat modelos`, `fe.bat icones`, test.
+
+Only one machine should run the queue at a time: `assets.lock.json` is a single file and would conflict.
 
 ## The method
 

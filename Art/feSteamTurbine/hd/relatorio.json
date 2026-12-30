@@ -1,16 +1,130 @@
 {
- "nome": "feSteamTurbine",
- "config": "F:\\IA\\fe_blender\\configs\\feSteamTurbine.json",
- "triangulos_antes": 25380,
- "triangulos_depois": 8872,
- "atlas": 2048,
- "arquivos": [
-  "feSteamTurbine_Albedo.png",
-  "feSteamTurbine_Normal.png",
-  "feSteamTurbine_MetallicSmoothness.png",
-  "feSteamTurbine_Roughness.png",
-  "feSteamTurbine_HD.fbx",
-  "feSteamTurbine_HD.blend"
- ],
- "segundos": 173.2
+ "block": "feSteamTurbine",
+ "source": "Art/feHD2/build_plant.py + bake_feHD2.py",
+ "triangles": 20995,
+ "atlas": 4096,
+ "bake_samples": 16,
+ "parts": {
+  "feSteamTurbine_Base": {
+   "tris": 8171,
+   "materials": [
+    "feSteamTurbine_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeConrod_1": {
+   "tris": 468,
+   "materials": [
+    "feSteamTurbine_HD"
+   ],
+   "pivot": [
+    -0.3,
+    0.0,
+    0.267
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCrankPin_1": {
+   "type": "EMPTY"
+  },
+  "FeCrosshead_1": {
+   "tris": 68,
+   "materials": [
+    "feSteamTurbine_HD"
+   ],
+   "pivot": [
+    -0.3,
+    0.0,
+    0.267
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFx_Steam_1": {
+   "type": "EMPTY"
+  },
+  "FeFx_Steam_2": {
+   "type": "EMPTY"
+  },
+  "FeNeedle_Steam": {
+   "tris": 40,
+   "materials": [
+    "feSteamTurbine_HD"
+   ],
+   "pivot": [
+    -0.33,
+    -0.2985,
+    0.64
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    180.0
+   ]
+  },
+  "FeSpin_PumpCrank": {
+   "tris": 10044,
+   "materials": [
+    "feSteamTurbine_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  "FeSpin_x2_Governor": {
+   "tris": 492,
+   "materials": [
+    "feSteamTurbine_HD"
+   ],
+   "pivot": [
+    -0.348,
+    0.255,
+    0.561
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x8_Rev_Rotor": {
+   "tris": 1712,
+   "materials": [
+    "feSteamTurbine_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.77
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  }
+ }
 }

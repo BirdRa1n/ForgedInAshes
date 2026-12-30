@@ -1,16 +1,135 @@
 {
- "nome": "feCoalEngine",
- "config": "F:\\IA\\fe_blender\\configs\\feCoalEngine.json",
- "triangulos_antes": 6512,
- "triangulos_depois": 2392,
- "atlas": 1024,
- "arquivos": [
-  "feCoalEngine_Albedo.png",
-  "feCoalEngine_Normal.png",
-  "feCoalEngine_MetallicSmoothness.png",
-  "feCoalEngine_Roughness.png",
-  "feCoalEngine_HD.fbx",
-  "feCoalEngine_HD.blend"
- ],
- "segundos": 18.9
+ "block": "feCoalEngine",
+ "source": "Art/feHD2/build_energy.py + bake_feHD2.py",
+ "triangles": 11833,
+ "atlas": 4096,
+ "bake_samples": 16,
+ "parts": {
+  "feCoalEngine_Base": {
+   "tris": 6329,
+   "materials": [
+    "feCoalEngine_HD",
+    "feHD_Glow",
+    "feHD_Liquid"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeConrod_1": {
+   "tris": 348,
+   "materials": [
+    "feCoalEngine_HD"
+   ],
+   "pivot": [
+    0.0,
+    -0.03,
+    0.73
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeConrod_2": {
+   "tris": 468,
+   "materials": [
+    "feCoalEngine_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.082,
+    0.6973
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCrankPin_1": {
+   "type": "EMPTY"
+  },
+  "FeCrankPin_2": {
+   "type": "EMPTY"
+  },
+  "FeCrosshead_1": {
+   "tris": 104,
+   "materials": [
+    "feCoalEngine_HD"
+   ],
+   "pivot": [
+    0.0,
+    -0.03,
+    0.73
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCrosshead_2": {
+   "tris": 72,
+   "materials": [
+    "feCoalEngine_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.082,
+    0.6973
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFx_Fire_1": {
+   "type": "EMPTY"
+  },
+  "FeFx_Smoke_1": {
+   "type": "EMPTY"
+  },
+  "FeNeedle_Steam": {
+   "tris": 40,
+   "materials": [
+    "feCoalEngine_HD"
+   ],
+   "pivot": [
+    -0.26,
+    -0.1385,
+    0.7
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    180.0
+   ]
+  },
+  "FeSpin_EngineCrank": {
+   "tris": 4472,
+   "materials": [
+    "feCoalEngine_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
 }
