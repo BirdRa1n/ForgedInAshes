@@ -24,6 +24,8 @@ BLOCKS = {
 HIDE = ("fePreview", "FePour", "FeFlow", "FeFx", "FeDuctSide", "FeDuctHatch", "FeDuctBoot", "FeDuctRamp", "FeDuctCapF", "FeCurve",
         "FeJunction", "FeMerge", "FeBeltChute", "FeFunnelSpoutDuct", "FeLevelGas", "FeReach")
 HIDE_EXACT = ("FeFunnelSpout",)
+BELTS = ("feConveyor", "feBeltSplitter", "feBeltGate", "feBeltCounter", "feBeltTunnel")
+HIDE_BELT = ("FeBeltDrive_R", "FeSpin_BeltDrive_R")   # as in tools/blender_export_glb.py: one side drive only
 
 
 def render(model):
@@ -32,13 +34,20 @@ def render(model):
         print("[icons] no HD model:", model)
         return
     bpy.ops.wm.open_mainfile(filepath=path)
+    for img in bpy.data.images:      # absolute paths of another folder or machine (as in tools/blender_export_glb.py)
+        if img.source == "FILE" and not img.packed_file and not os.path.exists(bpy.path.abspath(img.filepath)):
+            local = os.path.join(os.path.dirname(path), img.filepath.replace("\\", "/").rsplit("/", 1)[-1])
+            if os.path.exists(local):
+                img.filepath = local
+                img.reload()
     sc = bpy.context.scene
     for o in list(sc.objects):
         if o.type in ("CAMERA", "LIGHT"):
             bpy.data.objects.remove(o)
             continue
         if o.type == "MESH":
-            o.hide_render = o.name.startswith(HIDE) or o.name in HIDE_EXACT
+            o.hide_render = (o.name.startswith(HIDE) or o.name in HIDE_EXACT
+                             or (model in BELTS and o.name.startswith(HIDE_BELT)))
     meshes = [o for o in sc.objects if o.type == "MESH" and not o.hide_render]
     pts = [o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
     lo = Vector([min(p[i] for p in pts) for i in range(3)])

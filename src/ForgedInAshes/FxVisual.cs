@@ -5,6 +5,11 @@
 //   FeLiquid material   sight glasses / levels: colour of the fluid in it (pipe network, pump, condenser, quench trough)
 //   FeGlow material     fire door slits: on, flickering, while the Foundry burns
 //   FePour_* objects    falling stream of molten metal, shown while metal pours there
+//   FeFlow_* parts      molten metal in a launder / chute / stream: fills while it runs, drains when it stops, the
+//                       texture runs downstream (UV v = downstream; "_Fall" stream, "_Rev" reversed; in a Metal
+//                       Chute the part under FeArm_* runs in or out of that arm as the network goes)
+//   FeTilt_a<deg>_*     tilting furnace: turns <deg> while it pours, right-hand about the part's Blender local -Y
+//                       (positive lowers the Blender -X side); FeTiltSpin_t<turns>_* its hand wheel
 //   FeFx_* particles    FeFx_Steam_* (white), FeFx_Smoke_* (dark), FeFx_Sparks_* (embers): emit while the block works
 // State comes from FluidStore / FluidTicker / the workstation tile entity (single player / host), like the other
 // client visuals of the mod (CasterVisual, CondenserVisual). Client-side only.
@@ -23,7 +28,55 @@ namespace ForgedInAshes
         {
             public Renderer R;
             public int Index;
+            public float Sign = 1f;     // FeFlow: +1 = the metal runs towards +v of the part's UV ("_Rev": -1)
+            public float Speed = 1f;    // FeFlow: "_Fall" streams run 5x faster than a launder
+            public int Arm = -1;        // FeFlow under a chute arm (index in ArmNames): its sign comes from the network
         }
+
+        // FeFlow_* parts (2026-12-16, metal works rebuild, Art/feHD2/build_metalworks.py): molten metal that is there
+        // only while it runs. The UV of a part runs along the flow (v grows downstream, 1 tile = 0.25 m) and the
+        // texture scrolls downstream; the part fills when the flow starts (a launder: its height, from a pivot on the
+        // launder floor; "_Fall": a falling stream, its thickness) and drains away when it stops.
+        class FlowPart
+        {
+            public Transform T;
+            public Vector3 Scale0;
+            public int Up;              // the local axis that points up
+            public bool Fall;
+            public Renderer[] Rs;
+        }
+        readonly List<FlowPart> flowParts = new List<FlowPart>();
+        float flowLevel, flowLevelGoal, lastLevel = -1f, flowScroll;
+        static readonly string[] ArmNames = { "FeArm_PX", "FeArm_NX", "FeArm_PY", "FeArm_NY", "FeArm_PZ", "FeArm_NZ" };
+        static readonly Vector3[] ArmLocal = { Vector3.right, Vector3.left, Vector3.up, Vector3.down, Vector3.forward, Vector3.back };
+        readonly float[] armSign = new float[6];    // Metal Chute: +1 metal leaves by that arm, -1 comes in, 0 still
+
+        // FeTilt_a<deg>_*: a tilting furnace turns about its local +Z by <deg> while it pours (pivot on the spout lip,
+        // so the stream stays where it is); FeTiltSpin_t<turns>_*: its hand wheel, <turns> turns over the whole tilt
+        class Tilt
+        {
+            public Transform T;
+            public Quaternion R0;
+            public float Deg;
+        }
+        readonly List<Tilt> tilts = new List<Tilt>();
+        float tiltNow, tiltGoal;
+        // a short report of the FeFlow parts ~2 s after metal starts to run (first few per session), to check in the
+        // log what the metal looks like in game: shown, scale, where, how hot
+        float flowDumpAt = -1f;
+        bool lastFlowOn;
+        static int flowDumps;
+
+        // Foundry launder outlets, in the order of its metal ports (FluidNetwork.Ports, Smelter: parent right, front,
+        // back, other cell left, front, back): FeOut_<n> (raised gate, metal running out) is shown while that side
+        // has a chute, FeShut_<n> (gate down) while it has none
+        readonly GameObject[] outOpen = new GameObject[6], outShut = new GameObject[6];
+        bool hasOutlets;
+
+        // Metal Chute: FeDam_<dir> (a refractory dam closing that side of the trough) shows while FeArm_<dir> does not,
+        // so a side with no chute is walled off instead of open; PipeArms switches the arms
+        readonly GameObject[] arms = new GameObject[6], dams = new GameObject[6];
+        bool hasDams;
 
         Vector3i pos;
         FluidKind kind;
@@ -148,6 +201,12 @@ namespace ForgedInAshes
             nextFar = 0f;
             mpb = mpb ?? new MaterialPropertyBlock();
             molten.Clear(); liquid.Clear(); glow.Clear(); pours.Clear(); flowSlots.Clear();
+            flowParts.Clear(); tilts.Clear();
+            hasOutlets = hasDams = false;
+            for (int i = 0; i < 6; i++) outOpen[i] = outShut[i] = arms[i] = dams[i] = null;
+            flowLevel = flowLevelGoal = tiltNow = tiltGoal = 0f;
+            lastLevel = -1f;
+            for (int i = 0; i < 6; i++) armSign[i] = 0f;
             fireLights.Clear(); fireLights0.Clear(); fireNow = 0f; flowHeat = flowHeatGoal = 0f;
             steam.Clear(); smoke.Clear(); sparks.Clear(); fire.Clear(); splash.Clear(); dust.Clear();
             drip.Clear(); spray.Clear(); bubbles.Clear(); workSpins.Clear(); surfaces.Clear();
@@ -167,7 +226,13 @@ namespace ForgedInAshes
                     Slot s = new Slot { R = r, Index = i };
                     if (ms[i].name.StartsWith("FeMolten"))
                     {
-                        if (r.name.StartsWith("FeFlow", System.StringComparison.Ordinal)) flowSlots.Add(s);
+                        if (r.name.StartsWith("FeFlow", System.StringComparison.Ordinal))
+                        {
+                            s.Sign = r.name.Contains("_Rev") ? -1f : 1f;
+                            s.Speed = r.name.Contains("_Still") ? 0f : (r.name.Contains("_Fall") ? 5f : 1f);
+                            s.Arm = ArmOf(r.transform);
+                            flowSlots.Add(s);
+                        }
                         else molten.Add(s);
                     }
                     else if (ms[i].name.StartsWith("FeLiquid")) liquid.Add(s);
@@ -177,6 +242,47 @@ namespace ForgedInAshes
             foreach (Transform t in GetComponentsInChildren<Transform>(true))
             {
                 if (t.name.StartsWith("FePour", System.StringComparison.Ordinal)) pours.Add(t.gameObject);
+                if (t.name.StartsWith("FeFlow", System.StringComparison.Ordinal) && t.GetComponent<Renderer>() != null)
+                {
+                    Vector3 u = t.InverseTransformDirection(transform.up);
+                    int up = Mathf.Abs(u.x) > Mathf.Abs(u.y) ? (Mathf.Abs(u.x) > Mathf.Abs(u.z) ? 0 : 2) : (Mathf.Abs(u.y) > Mathf.Abs(u.z) ? 1 : 2);
+                    flowParts.Add(new FlowPart { T = t, Scale0 = t.localScale, Up = up, Fall = t.name.Contains("_Fall"),
+                                                 Rs = t.GetComponents<Renderer>() });
+                }
+                if ((t.name.StartsWith("FeOut_", System.StringComparison.Ordinal) || t.name.StartsWith("FeShut_", System.StringComparison.Ordinal)))
+                {
+                    bool open = t.name[3] == 'O';
+                    int at = open ? 6 : 7;
+                    int n = t.name.Length > at ? t.name[at] - '0' : -1;
+                    if (n >= 0 && n < 6)
+                    {
+                        if (open) outOpen[n] = t.gameObject;
+                        else outShut[n] = t.gameObject;
+                        hasOutlets = true;
+                    }
+                }
+                for (int i = 0; i < ArmNames.Length; i++)
+                {
+                    if (t.name == ArmNames[i]) arms[i] = t.gameObject;
+                    else if (t.name == "FeDam_" + ArmNames[i].Substring(6)) { dams[i] = t.gameObject; hasDams = true; }
+                }
+                if (t.name.StartsWith("FeTilt", System.StringComparison.Ordinal))
+                {
+                    Tilt tl = new Tilt { T = t, R0 = t.localRotation };
+                    bool wheel = t.name.StartsWith("FeTiltSpin", System.StringComparison.Ordinal);
+                    foreach (string tok in t.name.Split('_'))
+                    {
+                        float v;
+                        if (tok.Length > 1 && (tok[0] == 'a' || tok[0] == 't') && float.TryParse(tok.Substring(1),
+                                System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out v))
+                            // <deg> is a right-hand turn about Blender's local -Y (the model's convention, see
+                            // photo_metalworks.py). Blender -> FBX -> Unity mirrors the axes (x -> -x), so the same
+                            // physical turn is the opposite angle about Unity's local +Z (seen in game 2026-12-16: the
+                            // furnace leaned away from its spout)
+                            tl.Deg = -(wheel ? 360f * v : v);
+                    }
+                    tilts.Add(tl);
+                }
                 // Coal Generator HD (Art/feCoalGenerator): its crank and the dynamo rotor (2x, the other way) turn
                 // while it burns; it is not a torque block, so KineticSpinner does not drive them
                 if (fuelGen && (t.name.EndsWith("_Crank", System.StringComparison.Ordinal) ||
@@ -326,7 +432,11 @@ namespace ForgedInAshes
             BlockValue bv = world.GetBlock(pos);
             Vector3i owner = Fluids.ParentOf(world, pos, bv);
             FluidState s = FluidStore.Get(owner);
-            heatGoal = 0f; glowGoal = 0f; flowSpeed = 0f; flowHeatGoal = 0f;
+            heatGoal = 0f; glowGoal = 0f; flowSpeed = 0f; flowHeatGoal = 0f; tiltGoal = 0f;
+            if (hasDams)
+                for (int i = 0; i < 6; i++)
+                    if (dams[i] != null && arms[i] != null && dams[i].activeSelf == arms[i].activeSelf)
+                        dams[i].SetActive(!arms[i].activeSelf);
             pouring = steaming = smoking = sparking = burning = dusting = false;
             working = dripping = false;
             needleGoal = -1f;
@@ -378,6 +488,13 @@ namespace ForgedInAshes
                     {
                         metal = f;
                         if (flows) { heatGoal = 1f; flowSpeed = 0.35f; }
+                        // the HD chute's FeFlow parts: metal runs in it only while the network moves metal; each
+                        // arm runs in or out as the network's distance from the Foundry says
+                        if (kind == FluidKind.Chute && flowSlots.Count > 0)
+                        {
+                            flowHeatGoal = flows ? 1f : 0f;
+                            if (flows) ChuteSigns(net);
+                        }
                     }
                     else fluid = flows || has ? f : "";
                     break;
@@ -399,6 +516,19 @@ namespace ForgedInAshes
                     burning = lit;
                     pouring = Pour(out_);
                     flowHeatGoal = pouring ? 1f : 0f;
+                    tiltGoal = pouring ? 1f : 0f;                 // a tilting furnace leans over to pour
+                    if (hasOutlets)
+                    {
+                        int k = 0;
+                        foreach (FluidPort p in Fluids.Ports(world, owner))
+                        {
+                            if (!p.Metal || !p.Out || k >= 6) continue;
+                            bool c = Fluids.PortConnected(world, p);
+                            if (outOpen[k] != null && outOpen[k].activeSelf != c) outOpen[k].SetActive(c);
+                            if (outShut[k] != null && outShut[k].activeSelf == c) outShut[k].SetActive(!c);
+                            k++;
+                        }
+                    }
                     // iron and steel throw sparks while they are poured (carbon burning off the stream); brass
                     // fumes instead, lead is far too cold for either
                     sparking = pouring && Sparky(metal);
@@ -416,6 +546,8 @@ namespace ForgedInAshes
                     castHeatGoal = !hasMetal ? 0f : (full ? 1f - cooled : 1f);
                     pouring = Pour(s.LastFlow > 0.1f);
                     heatGoal = pouring ? 1f : 0f;                 // the stream itself
+                    flowHeatGoal = pouring ? 1f : 0f;             // HD model: inlet launder and stream (FeFlow_*)
+                    tiltGoal = pouring ? 1f : 0f;                 // HD model: the pouring ladle tips (FeTilt_*)
                     flowSpeed = 0.5f;
                     steaming = full && castHeatGoal > 0.1f;       // the cast steams while it cools
                     fluid = Fluids.Water;                         // quench trough
@@ -514,6 +646,10 @@ namespace ForgedInAshes
                     steaming = smoking = sparking = s.LastFlow > 0.01f;
                     break;
             }
+            flowLevelGoal = flowHeatGoal;
+            bool flowOn = flowHeatGoal > 0.5f;
+            if (flowOn && !lastFlowOn && flowParts.Count > 0 && flowDumps < 4) flowDumpAt = Time.time + 2f;
+            lastFlowOn = flowOn;
             // machine sound (MachineSound.cs): a boiler / relief valve sounds while it blows steam, the rest while
             // they burn or work
             bool loud = kind == FluidKind.Boiler || kind == FluidKind.Valve ? steaming : (working || burning);
@@ -673,13 +809,72 @@ namespace ForgedInAshes
                     foreach (Slot sl in molten) SetMolten(sl, e, b, st);
                 }
             }
+            // FeFlow parts: fill in ~0.4 s when the metal arrives, drain in ~2.5 s when it stops (the skin darkens
+            // meanwhile); the texture runs downstream at ~0.4 m/s in a launder, ~2 m/s in a falling stream
+            flowLevel = flowLevelGoal > flowLevel ? Mathf.MoveTowards(flowLevel, flowLevelGoal, 2.5f * dt)
+                                                  : Mathf.MoveTowards(flowLevel, flowLevelGoal, 0.4f * dt);
+            if (flowParts.Count > 0 && flowLevel != lastLevel)
+            {
+                lastLevel = flowLevel;
+                bool show = flowLevel > 0.02f;
+                foreach (FlowPart fp in flowParts)
+                {
+                    if (fp.T == null) continue;
+                    foreach (Renderer r in fp.Rs) if (r != null && r.enabled != show) r.enabled = show;
+                    if (!show) continue;
+                    Vector3 sc = fp.Scale0;
+                    if (fp.Fall)
+                    {
+                        float th = Mathf.Lerp(0.3f, 1f, flowLevel);          // a stream thins out as it stops
+                        for (int a = 0; a < 3; a++) if (a != fp.Up) sc[a] *= th;
+                    }
+                    else sc[fp.Up] *= flowLevel;
+                    fp.T.localScale = sc;
+                }
+            }
+            if (flowLevel > 0.02f) flowScroll += 1.6f * dt;
+            if (flowScroll > 1000f) flowScroll -= 1000f;
             if (flowSlots.Count > 0 && (flowHeat > 0.001f || lastFlow != 0f))
             {
                 lastFlow = flowHeat > 0.001f ? flowHeat : 0f;
-                Vector4 fst = new Vector4(1f, 1f, 0f, scroll * 3f);
                 Color fe = Heated(metal, flowHeat);
                 Color fb = MetalBase(metal, flowHeat);
-                foreach (Slot sl in flowSlots) SetMolten(sl, fe, fb, fst);
+                foreach (Slot sl in flowSlots)
+                {
+                    // offset +w slides the texture towards -v, so downstream (+v) is -w
+                    float sign = sl.Sign * (sl.Arm >= 0 ? armSign[sl.Arm] : 1f);
+                    SetMolten(sl, fe, fb, new Vector4(1f, 1f, 0f, -sign * sl.Speed * flowScroll));
+                }
+            }
+            if (flowDumpAt > 0f && Time.time > flowDumpAt)
+            {
+                flowDumpAt = -1f;
+                flowDumps++;
+                System.Text.StringBuilder sb = new System.Text.StringBuilder();
+                sb.Append(string.Format("FeFlow at {0} ({1}): level {2:0.00} heat {3:0.00} tilt {4:0.00} metal {5}",
+                    pos, kind, flowLevel, flowHeat, tiltNow, metal));
+                foreach (FlowPart fp in flowParts)
+                {
+                    if (fp.T == null) continue;
+                    Renderer r0 = fp.Rs.Length > 0 ? fp.Rs[0] : null;
+                    sb.Append(string.Format("\n  {0} active {1} shown {2} scale {3} at {4} mat {5}", fp.T.name,
+                        fp.T.gameObject.activeInHierarchy, r0 != null && r0.enabled, fp.T.localScale.ToString("0.00"),
+                        transform.InverseTransformPoint(r0 != null ? r0.bounds.center : fp.T.position).ToString("0.00"),
+                        r0 != null && r0.sharedMaterial != null ? r0.sharedMaterial.name : "none"));
+                }
+                Log.Out(ForgedInAshesMod.LogPrefix + sb.ToString());
+            }
+            if (tilts.Count > 0)
+            {
+                // a geared tilt: ~3 s over, ~4 s back
+                float tn = tiltGoal > tiltNow ? Mathf.MoveTowards(tiltNow, tiltGoal, 0.35f * dt) : Mathf.MoveTowards(tiltNow, tiltGoal, 0.25f * dt);
+                if (tn != tiltNow)
+                {
+                    tiltNow = tn;
+                    float ease = tiltNow * tiltNow * (3f - 2f * tiltNow);
+                    foreach (Tilt tl in tilts)
+                        if (tl.T != null) tl.T.localRotation = tl.R0 * Quaternion.AngleAxis(tl.Deg * ease, Vector3.forward);
+                }
             }
             if (castMetal != null && (castHeat != lastCast || castHeat > 0.001f))
             {
@@ -720,6 +915,80 @@ namespace ForgedInAshes
             }
         }
 
+        /// <summary>Index in ArmNames of the chute arm a part hangs under, or -1.</summary>
+        int ArmOf(Transform t)
+        {
+            for (Transform p = t; p != null && p != transform; p = p.parent)
+                for (int i = 0; i < ArmNames.Length; i++)
+                    if (p.name == ArmNames[i] || p.name.StartsWith(ArmNames[i] + ".", System.StringComparison.Ordinal)) return i;
+            return -1;
+        }
+
+        // Metal Chute flow direction: steps from the nearest metal outlet (a Foundry port) over the network's chutes,
+        // shared by all the chutes of a network and refreshed every 2 s
+        static readonly Dictionary<FluidNet, Dictionary<Vector3i, int>> netDist = new Dictionary<FluidNet, Dictionary<Vector3i, int>>();
+        static readonly Dictionary<FluidNet, float> netDistAt = new Dictionary<FluidNet, float>();
+        static readonly Vector3i[] Dirs6 =
+        {
+            new Vector3i(1, 0, 0), new Vector3i(-1, 0, 0), new Vector3i(0, 1, 0), new Vector3i(0, -1, 0),
+            new Vector3i(0, 0, 1), new Vector3i(0, 0, -1)
+        };
+
+        static bool Same(Vector3i a, Vector3i b)
+        {
+            return a.x == b.x && a.y == b.y && a.z == b.z;
+        }
+
+        static Dictionary<Vector3i, int> Dist(FluidNet net)
+        {
+            Dictionary<Vector3i, int> d;
+            float at;
+            if (netDist.TryGetValue(net, out d) && netDistAt.TryGetValue(net, out at) && Time.time - at < 2f) return d;
+            if (netDist.Count > 64) { netDist.Clear(); netDistAt.Clear(); }
+            d = new Dictionary<Vector3i, int>();
+            Queue<Vector3i> q = new Queue<Vector3i>();
+            foreach (FluidPort p in net.Ports)
+            {
+                if (!p.Out) continue;
+                Vector3i c = new Vector3i(p.Cell.x + p.Dir.x, p.Cell.y + p.Dir.y, p.Cell.z + p.Dir.z);
+                if (net.Pipes.Contains(c) && !d.ContainsKey(c)) { d[c] = 0; q.Enqueue(c); }
+            }
+            while (q.Count > 0)
+            {
+                Vector3i c = q.Dequeue();
+                int k = d[c];
+                foreach (Vector3i s in Dirs6)
+                {
+                    Vector3i n = new Vector3i(c.x + s.x, c.y + s.y, c.z + s.z);
+                    if (net.Pipes.Contains(n) && !d.ContainsKey(n)) { d[n] = k + 1; q.Enqueue(n); }
+                }
+            }
+            netDist[net] = d;
+            netDistAt[net] = Time.time;
+            return d;
+        }
+
+        /// <summary>Each arm of this chute: +1 the metal leaves by it (further from the outlet, or a device that takes
+        /// it), -1 it comes in by it (nearer the outlet, or the Foundry itself), 0 neither.</summary>
+        void ChuteSigns(FluidNet net)
+        {
+            Dictionary<Vector3i, int> d = Dist(net);
+            int me;
+            bool known = d.TryGetValue(pos, out me);
+            for (int i = 0; i < 6; i++)
+            {
+                armSign[i] = 0f;
+                Vector3 w = transform.TransformDirection(ArmLocal[i]);
+                Vector3i dd = new Vector3i(Mathf.RoundToInt(w.x), Mathf.RoundToInt(w.y), Mathf.RoundToInt(w.z));
+                Vector3i n = new Vector3i(pos.x + dd.x, pos.y + dd.y, pos.z + dd.z);
+                int k;
+                if (known && d.TryGetValue(n, out k)) { armSign[i] = k > me ? 1f : (k < me ? -1f : 0f); continue; }
+                Vector3i back = new Vector3i(-dd.x, -dd.y, -dd.z);
+                foreach (FluidPort p in net.Ports)
+                    if (Same(p.Cell, n) && Same(p.Dir, back)) { armSign[i] = p.Out ? -1f : 1f; break; }
+            }
+        }
+
         void SetMolten(Slot sl, Color emission, Color baseColor, Vector4 st)
         {
             if (sl.R == null) return;
@@ -728,6 +997,20 @@ namespace ForgedInAshes
             mpb.SetColor(ColorId, baseColor);
             mpb.SetVector(MainTexSt, st);
             sl.R.SetPropertyBlock(mpb, sl.Index);
+        }
+    }
+
+    /// <summary>The Foundry is a Class="Forge" block. BlockForge.MaterialUpdate (IL 3.4.0 b10) takes the material of the
+    /// FIRST MeshRenderer and assigns it to all the others, to light the vanilla forge through "_EmissionMultiply". On our
+    /// model that put the painted-steel atlas on the molten metal, the coke bed and the cast parts (grey metal, seen in
+    /// the log of 2026-12-16: "FeFlow_Pour_Fall ... mat feM_Foundry_HD (Instance)"). Our glow is driven by FxVisual, so
+    /// mod blocks skip it.</summary>
+    [HarmonyPatch(typeof(BlockForge), "MaterialUpdate")]
+    public static class Patch_Forge_KeepMaterials
+    {
+        public static bool Prefix(BlockForge __instance)
+        {
+            return !__instance.GetBlockName().StartsWith("fe", System.StringComparison.Ordinal);
         }
     }
 

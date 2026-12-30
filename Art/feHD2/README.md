@@ -21,6 +21,9 @@ and a second script checks the mechanics.
 | `build_shops.py` / `build_shops2.py` | The 14 models of that batch: press, assembler, mod bench, metal shop, sawmill, mixer, garage / kiln, loom, refinery, lab, kitchen, electronics, robotics |
 | `check_energy.py` | The same measurements for any block of those six files, 1 to 10 s per block (table `SPEC`) |
 | `photo_steam_engine.py` | Lit photos of the baked game model |
+| `build_metalworks.py` | Foundry, Metal Chute, Casting Table and Condenser (molten metal in launders, tilting furnace) |
+| `check_metalworks.py` | Names, cells at rest and in the working pose, ports, tilt clearance of those four |
+| `photo_metalworks.py` | Photos of those four in their working pose (`--idle` at rest, `--high` the source) |
 
 ## Commands
 
@@ -31,6 +34,7 @@ python Art/feHD2/fetch_textures.py
 blender -b --factory-startup --python Art/feHD2/check_steam_engine.py
 blender -b --factory-startup --python Art/feHD2/bake_feHD2.py -- feSteamEngine --samples 12
 blender -b --factory-startup --python Art/feHD2/photo_steam_engine.py -- <out_dir> --samples 96
+blender -b --factory-startup --python Art/feHD2/bake_feHD2.py -- <block> --export-only     # FBX again, no bake
 ```
 
 For the "Energia e torque", "Esteiras e itens" and "Bancadas e oficinas" batches (no block name = all of them):
@@ -119,6 +123,7 @@ Judge the **baked** model, not the detailed one. Look at whole views and at clos
 | Plates missing in the game model only | The piece is inside out (built through a mirrored matrix), so `cull_hidden` deletes it; Cycles does not show it | `check_energy.py` reports "inside out" |
 | Round parts look faceted | `bm_lathe` limits the segments and `B.sg` halves them again | Give more segments to what the player sees in silhouette |
 | Too many triangles | Faces buried in solids or out of sight | `cull_hidden` |
+| A part under a moving part (metal in a chute arm, fire in a tilting furnace) is turned 90 degrees in Unity, the collider grows | Blender's FBX exporter with `bake_space_transform` turns objects two levels below the root | `export_fbx` hangs them on the root as `<name>__in_<parent>`; `FeBuild.cs` puts them back. Do not nest three levels |
 
 ### 7. Deliver
 
@@ -129,6 +134,33 @@ Judge the **baked** model, not the detailed one. Look at whole views and at clos
 
 ## Status of the Steam Engine
 
-The files in S3 come from the **first** bake. They still show the black bolts, the blurred texture and the facets listed
-above. The scripts already contain the fixes, and the mechanical check passes, but the corrected bake was stopped before
-it finished: its result has **not** been seen. Run the bake command above, look at the photos, then push again.
+The corrected bake was run on 2026-12-16 (Windows, OPTIX, 12 samples, 5 min 41 s): 27,935 triangles, 4K atlas. In the
+photos the rivets and bolts no longer show black spots and close-ups are sharp; pipe bends are still slightly faceted.
+It is in S3, in the Unity bundle and in the inventory icon. The site GLB has not been rebuilt. Not tested in game.
+
+## Metal works: molten metal that moves (2026-12-16)
+
+`build_metalworks.py` rebuilt the Foundry (`feM_Foundry`), Metal Chute, Casting Table (`feCaster`) and Condenser with
+the same method, plus these rules for anything that carries molten metal:
+
+- **Metal is an object, not a texture on the trough.** Each run of metal is its own mesh named `FeFlow_*`, made of the
+  effect material only (`feHD_Molten`). It keeps the UVs it was built with (u across, v along the flow) and is left out
+  of the atlas and the bake (`effect_only` in `bake_feHD2.py`). FxVisual raises it from nothing while metal flows and
+  lets it drain slowly when it stops, and scrolls the texture downstream: `_Still` pools do not scroll, `_Fall` streams
+  scroll five times faster and also thin out, `_Rev` runs against v.
+- **Direction comes from the network.** Under a chute arm (`FeArm_<dir>`) the scroll sign is found by distance from
+  the metal source (`FxVisual.Dist`, a search over the pipes), so metal runs away from the furnace whichever way the
+  chute was placed. A side with no chute shows a refractory dam (`FeDam_<dir>`) instead of an open end.
+- **Moving furnaces pivot on the spout lip.** `FeTilt_a<deg>_*` turns about local Unity +Z while pouring, so the stream
+  stays put; `FeTiltSpin_t<turns>_*` is the hand wheel. `<deg>` is a right-hand turn about the part's Blender local -Y: a positive angle lowers the Blender -X side. In Unity
+  that is the opposite angle about local +Z, because the Blender -> FBX -> Unity conversion mirrors the axes; FxVisual
+  negates it (the first build turned the Foundry's furnace the wrong way).
+  `FeOut_<n>`/`FeShut_<n>` are the gates of the Foundry's six launder outlets, in `FluidNetwork.Ports` order: the gate
+  is raised only where a chute is connected.
+- **Molten texture from a scan.** `Art/feFx/make_molten.py` makes `molten_heat`, `molten_crust` and `molten_Normal`
+  from ambientCG Lava004 (CC0), turned so its streaks run along v.
+- Refractory linings use `mat_mineral` (scan + soot, no metal wear): castable Concrete034/036, firebrick Bricks038,
+  red brick Bricks054, sand Ground033.
+
+Status on 2026-12-16 (OPTIX, 12 samples): Metal Chute 2,140 triangles / 2K, Casting Table 1,600 / 2K, Condenser 9,490 /
+4K, Foundry 11,343 / 4K. `check_metalworks.py`: `RESULT ok`. In S3, the Unity bundle and the icons. Not tested in game.

@@ -13,7 +13,7 @@ Outputs, as tools/fe.ps1 and Art/UnityProject/Assets/Editor/FeBuild.cs expect th
     <block>_Albedo.png, <block>_Normal.png, <block>_MetallicSmoothness.png (R = metallic, A = smoothness),
     <block>_Metal.png, <block>_Roughness.png, preview_depois.png, relatorio.json
 
-    blender -b --factory-startup --python Art/feHD2/bake_feHD2.py -- [block ...] [--samples N] [--res N]
+    blender -b --factory-startup --python Art/feHD2/bake_feHD2.py -- [block ...] [--samples N] [--res N] [--export-only]
 """
 import json
 import math
@@ -36,18 +36,22 @@ import build_belts  # noqa: E402  ("Esteiras e itens" batch)
 import build_logistics  # noqa: E402
 import build_shops  # noqa: E402
 import build_shops2  # noqa: E402
+import build_metalworks  # noqa: E402  (Foundry, Metal Chute, Casting Table, Condenser; keep it last: its Condenser
+#                                        is the one in the game, build_plant.py has another that was never baked)
 
 ARGV = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 SAMPLES = int(ARGV[ARGV.index("--samples") + 1]) if "--samples" in ARGV else 48
 RES_ARG = int(ARGV[ARGV.index("--res") + 1]) if "--res" in ARGV else 0
-RES = {"feShaft": 2048, "fePipe": 2048, "fePipeHP": 2048}          # everything else 4096
+RES = {"feShaft": 2048, "fePipe": 2048, "fePipeHP": 2048, "feMetalChute": 2048, "feCaster": 2048}   # else 4096
 GAME_SEG = 0.5
+METALWORKS = ("feM_Foundry", "feMetalChute", "feCaster", "feCondenser")
 ENERGY = {b: "build_energy.py" for b in build_energy.BUILDERS}
 ENERGY.update({b: "build_plant.py" for b in build_plant.BUILDERS})
 ENERGY.update({b: "build_belts.py" for b in build_belts.BUILDERS})
 ENERGY.update({b: "build_logistics.py" for b in build_logistics.BUILDERS})
 ENERGY.update({b: "build_shops.py" for b in build_shops.BUILDERS})
 ENERGY.update({b: "build_shops2.py" for b in build_shops2.BUILDERS})
+ENERGY.update({b: "build_metalworks.py" for b in METALWORKS})
 B.BUILDERS.update(build_belts.BUILDERS)
 B.BUILDERS.update(build_logistics.BUILDERS)
 B.BUILDERS.update(build_shops.BUILDERS)
@@ -219,7 +223,14 @@ def gray_image(name, values, res):
     return img
 
 
-SPECIAL = ("feHD_Molten", "feHD_Liquid", "feHD_Gas", "feHD_Glow", "feBelt_Band")
+EFFECT = ("feHD_Molten", "feHD_Liquid", "feHD_Gas", "feHD_Glow")
+SPECIAL = EFFECT + ("feBelt_Band",)
+
+
+def effect_only(o):
+    """A part made only of effect materials (FeFlow_* molten metal, FeCastMetal, FeLevelLiquid): it keeps the UVs it
+    was built with (the molten texture runs along them), gets no atlas space and nothing is baked for it."""
+    return bool(o.data.materials) and all(m is not None and m.name.startswith(EFFECT) for m in o.data.materials)
 
 
 def game_material(blk, hd, mesh_objs):
@@ -252,6 +263,8 @@ def game_material(blk, hd, mesh_objs):
     nt.links.new(nrm.outputs["Color"], nm.inputs["Color"])
     nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
     for o in mesh_objs:
+        if effect_only(o):
+            continue
         names = [m.name if m else "" for m in o.data.materials]
         keep = {}
         for i, n in enumerate(names):
@@ -271,6 +284,30 @@ def game_material(blk, hd, mesh_objs):
 
 
 def export_fbx(path, objs):
+    """With bake_space_transform the FBX exporter (Blender 5.3) turns every object two or more levels below the root
+    by 90 degrees about X (measured 2026-12-16: a child of a child comes out at Rx(90) @ its world pose; children of
+    the root are right). So for the export, deeper objects are hung on the root, keeping their world pose, and named
+    "<name>__in_<parent>"; FeBuild.cs puts them back under that parent in Unity. The scene is restored afterwards."""
+    moved = []
+    for o in objs:
+        par = o.parent
+        if par is None or par.parent is None:
+            continue
+        top = par
+        while top.parent is not None:
+            top = top.parent
+        moved.append((o, o.name, par, o.matrix_world.copy(), o.matrix_parent_inverse.copy(), o.matrix_basis.copy()))
+    if any(m[2] in [x[0] for x in moved] for m in moved):
+        raise RuntimeError("FBX export: parts three levels deep are not handled (FeBuild looks up the parent by name)")
+    for o, name, par, mw, _, _ in moved:
+        top = par
+        while top.parent is not None:
+            top = top.parent
+        o.parent = top
+        o.matrix_parent_inverse = top.matrix_world.inverted()
+        o.matrix_world = mw
+        o.name = "%s__in_%s" % (name, par.name)
+    bpy.context.view_layer.update()
     select_only(objs, objs[0])
     bpy.ops.export_scene.fbx(
         filepath=path, use_selection=True, object_types={"MESH", "EMPTY"},
@@ -278,6 +315,13 @@ def export_fbx(path, objs):
         axis_forward="-Z", axis_up="Y", bake_space_transform=True,
         use_mesh_modifiers=True, mesh_smooth_type="FACE", use_tspace=True,
         add_leaf_bones=False, bake_anim=False, path_mode="STRIP")
+    for o, name, par, mw, mpi, mb in reversed(moved):
+        o.name = name
+        o.parent = par
+        o.matrix_parent_inverse = mpi
+        o.matrix_basis = mb
+    if moved:
+        print("[bake] FBX: %d nested parts hung on the root for the export" % len(moved), flush=True)
 
 
 def bake_block(blk):
@@ -295,7 +339,8 @@ def bake_block(blk):
     lo_root = B.BUILDERS[blk]()
     lo_all = hierarchy(lo_root)
     lo_meshes = [o for o in lo_all if o.type == "MESH"]
-    pairs = [(o, bpy.data.objects[o.name + "__hi"]) for o in lo_meshes]
+    baked = [o for o in lo_meshes if not effect_only(o)]
+    pairs = [(o, bpy.data.objects[o.name + "__hi"]) for o in baked]
     bpy.context.view_layer.update()
     mats = list(dict.fromkeys(B.MATS.values()))     # (some keys share a material)
     for m in mats:   # AO only from the part itself: moving parts must not carry another part's shadow
@@ -305,11 +350,18 @@ def bake_block(blk):
 
     has_band = any(o.data.uv_layers.get("BandUV") for o in lo_meshes)
     if has_band:
-        band_uv(lo_meshes, False)
-    unwrap(lo_meshes, blk in TIGHT)
+        band_uv(baked, False)
+    unwrap(baked, blk in TIGHT)
     for o in lo_meshes:
         for p in o.data.polygons:
             p.hide = False
+    plain = [o for o in lo_meshes if effect_only(o) and not o.data.uv_layers]
+    if plain:                       # effect parts built without UVs (cast metal, gauge liquid): a plain box map
+        select_only(plain, plain[0])
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.uv.cube_project(cube_size=0.25, scale_to_bounds=False)
+        bpy.ops.object.mode_set(mode="OBJECT")
     B.setup_render(sc)           # GPU device; the studio lights do not matter for these bake types
     sc.cycles.samples = SAMPLES
     sc.cycles.use_denoising = False
@@ -351,7 +403,7 @@ def bake_block(blk):
         bpy.data.objects.remove(o, do_unlink=True)
     game_material(blk, hd, lo_meshes)
     if has_band:
-        band_uv(lo_meshes, True)
+        band_uv(baked, True)
         for n in B.MATS["band"].node_tree.nodes:
             if n.type in {"UVMAP", "NORMAL_MAP"}:
                 n.uv_map = "AtlasUV"
@@ -381,5 +433,17 @@ def bake_block(blk):
     print("[bake] %s: %d triangles, atlas %d, %.0fs" % (blk, total, res, time.time() - t_start), flush=True)
 
 
+def export_only(blk):
+    """--export-only: write <block>_HD.fbx again from the saved <block>_HD.blend, without baking."""
+    hd = os.path.join(B.REPO, "Art", blk, "hd")
+    bpy.ops.wm.open_mainfile(filepath=os.path.join(hd, blk + "_HD.blend"))
+    objs = [o for o in bpy.data.objects if o.type in ("MESH", "EMPTY")]
+    export_fbx(os.path.join(hd, blk + "_HD.fbx"), objs)
+    print("[bake] %s: FBX exported again" % blk, flush=True)
+
+
 for b in BLOCKS:
-    bake_block(b)
+    if "--export-only" in ARGV:
+        export_only(b)
+    else:
+        bake_block(b)

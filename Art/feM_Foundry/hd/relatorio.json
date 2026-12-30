@@ -1,16 +1,14 @@
 {
  "block": "feM_Foundry",
- "source": "Art/feHD2/build_feHD2.py + bake_feHD2.py",
- "triangles": 6628,
+ "source": "Art/feHD2/build_metalworks.py + bake_feHD2.py",
+ "triangles": 11343,
  "atlas": 4096,
- "bake_samples": 48,
+ "bake_samples": 12,
  "parts": {
   "feM_Foundry_Base": {
-   "tris": 6304,
+   "tris": 6013,
    "materials": [
-    "feM_Foundry_HD",
-    "feHD_Glow",
-    "feHD_Molten"
+    "feM_Foundry_HD"
    ],
    "pivot": [
     0.0,
@@ -23,16 +21,15 @@
     0.0
    ]
   },
-  "FeFlow_Launder": {
-   "tris": 96,
+  "FeFlow_JL_Still": {
+   "tris": 52,
    "materials": [
-    "feM_Foundry_HD",
     "feHD_Molten"
    ],
    "pivot": [
-    0.0,
-    0.0,
-    0.0
+    -0.5,
+    -0.135,
+    0.413
    ],
    "rot": [
     0.0,
@@ -40,8 +37,85 @@
     0.0
    ]
   },
-  "FeFx_Fire_1": {
-   "type": "EMPTY"
+  "FeFlow_JR_Still": {
+   "tris": 52,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    0.5,
+    -0.135,
+    0.413
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_ML": {
+   "tris": 38,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    -0.15,
+    0.0,
+    0.413
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_MR": {
+   "tris": 52,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    0.11,
+    0.0,
+    0.413
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_Pour_Fall": {
+   "tris": 296,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    -0.024,
+    0.0,
+    1.377
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_T_Still": {
+   "tris": 38,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    -0.02,
+    -0.085,
+    0.378
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
   },
   "FeFx_Smoke_1": {
    "type": "EMPTY"
@@ -52,16 +126,303 @@
   "FeFx_Splash_1": {
    "type": "EMPTY"
   },
-  "FePour_Foundry": {
-   "tris": 28,
+  "feM_Foundry_Gearbox": {
+   "tris": 120,
    "materials": [
-    "feM_Foundry_HD",
+    "feM_Foundry_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeOut_0": {
+   "tris": 52,
+   "materials": [
+    "feM_Foundry_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_O0": {
+   "tris": 66,
+   "materials": [
     "feHD_Molten"
    ],
    "pivot": [
-    -0.48,
-    -0.3,
-    0.62
+    -0.63,
+    0.0,
+    0.413
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeOut_1": {
+   "tris": 52,
+   "materials": [
+    "feM_Foundry_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_O1": {
+   "tris": 66,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    -0.5,
+    -0.13,
+    0.413
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeOut_2": {
+   "tris": 52,
+   "materials": [
+    "feM_Foundry_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_O2": {
+   "tris": 66,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    -0.5,
+    0.13,
+    0.413
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeOut_3": {
+   "tris": 52,
+   "materials": [
+    "feM_Foundry_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_O3": {
+   "tris": 66,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    0.63,
+    0.0,
+    0.413
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeOut_4": {
+   "tris": 52,
+   "materials": [
+    "feM_Foundry_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_O4": {
+   "tris": 66,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    0.5,
+    -0.13,
+    0.413
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeOut_5": {
+   "tris": 52,
+   "materials": [
+    "feM_Foundry_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_O5": {
+   "tris": 66,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    0.5,
+    0.13,
+    0.413
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeShut_0": {
+   "tris": 52,
+   "materials": [
+    "feM_Foundry_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeShut_1": {
+   "tris": 52,
+   "materials": [
+    "feM_Foundry_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeShut_2": {
+   "tris": 52,
+   "materials": [
+    "feM_Foundry_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeShut_3": {
+   "tris": 52,
+   "materials": [
+    "feM_Foundry_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeShut_4": {
+   "tris": 52,
+   "materials": [
+    "feM_Foundry_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeShut_5": {
+   "tris": 52,
+   "materials": [
+    "feM_Foundry_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
    ],
    "rot": [
     0.0,
@@ -70,19 +431,71 @@
    ]
   },
   "FeSpin_x3_Blower": {
-   "tris": 200,
+   "tris": 364,
    "materials": [
     "feM_Foundry_HD"
    ],
    "pivot": [
-    0.24,
-    0.27,
-    1.32
+    -0.8,
+    0.0,
+    0.72
    ],
    "rot": [
     0.0,
     0.0,
-    180.0
+    0.0
+   ]
+  },
+  "FeTilt_a28_Furnace": {
+   "tris": 3008,
+   "materials": [
+    "feM_Foundry_HD",
+    "feHD_Glow"
+   ],
+   "pivot": [
+    -0.02,
+    0.0,
+    1.385
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_Spout": {
+   "tris": 38,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    0.15,
+    0.0,
+    -0.03
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFx_Fire_1": {
+   "type": "EMPTY"
+  },
+  "FeTiltSpin_t3_Wheel": {
+   "tris": 252,
+   "materials": [
+    "feM_Foundry_HD"
+   ],
+   "pivot": [
+    -0.02,
+    -0.463,
+    1.12
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
    ]
   }
  }

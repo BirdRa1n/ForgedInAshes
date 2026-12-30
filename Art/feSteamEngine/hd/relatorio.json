@@ -1,12 +1,12 @@
 {
  "block": "feSteamEngine",
  "source": "Art/feHD2/build_steam_engine.py + bake_feHD2.py",
- "triangles": 28047,
+ "triangles": 27935,
  "atlas": 4096,
  "bake_samples": 12,
  "parts": {
   "feSteamEngine_Base": {
-   "tris": 22707,
+   "tris": 22315,
    "materials": [
     "feSteamEngine_HD",
     "feHD_Glow",
@@ -24,7 +24,7 @@
    ]
   },
   "FeConrod_1": {
-   "tris": 344,
+   "tris": 368,
    "materials": [
     "feSteamEngine_HD"
    ],
@@ -40,7 +40,7 @@
    ]
   },
   "FeConrod_2": {
-   "tris": 344,
+   "tris": 368,
    "materials": [
     "feSteamEngine_HD"
    ],
@@ -56,7 +56,7 @@
    ]
   },
   "FeConrod_3": {
-   "tris": 224,
+   "tris": 256,
    "materials": [
     "feSteamEngine_HD"
    ],
@@ -72,7 +72,7 @@
    ]
   },
   "FeConrod_4": {
-   "tris": 224,
+   "tris": 256,
    "materials": [
     "feSteamEngine_HD"
    ],
@@ -100,7 +100,7 @@
    "type": "EMPTY"
   },
   "FeCrosshead_1": {
-   "tris": 136,
+   "tris": 144,
    "materials": [
     "feSteamEngine_HD"
    ],
@@ -116,7 +116,7 @@
    ]
   },
   "FeCrosshead_2": {
-   "tris": 136,
+   "tris": 144,
    "materials": [
     "feSteamEngine_HD"
    ],
@@ -195,7 +195,7 @@
    ]
   },
   "FeSpin_SteamFlywheel": {
-   "tris": 3080,
+   "tris": 3208,
    "materials": [
     "feSteamEngine_HD"
    ],
@@ -211,7 +211,7 @@
    ]
   },
   "FeSpin_x1.08_GovPulley": {
-   "tris": 304,
+   "tris": 328,
    "materials": [
     "feSteamEngine_HD"
    ],

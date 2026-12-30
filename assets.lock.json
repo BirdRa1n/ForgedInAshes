@@ -16,15 +16,20 @@
    "size": 4831,
    "mtime": 1795537060
   },
+  "Art/UnityProject/Assets/Fx/molten_Normal.png": {
+   "sha256": "7c20ef1e24d54e8c6747aea608a1aced100f7fcb94cf47aba7ff9b51315b16bb",
+   "size": 9631085,
+   "mtime": 1797449016
+  },
   "Art/UnityProject/Assets/Fx/molten_crust.png": {
-   "sha256": "1a08fb8eb76f62671109b35698512f7b0bc04dc28be70186a52307da76210310",
-   "size": 723135,
-   "mtime": 1795534138
+   "sha256": "f2f095a79dca4e888a532e0bc18f8cf35472357979496ac6cf767899e32c2431",
+   "size": 5615916,
+   "mtime": 1797449014
   },
   "Art/UnityProject/Assets/Fx/molten_heat.png": {
-   "sha256": "5775b3da794f35ee1f402a61a06471999e44231452a27013f8b9b3ee0d46e2ac",
-   "size": 567114,
-   "mtime": 1795534138
+   "sha256": "8374e49fb4633af381f0c96eeb237a0637b3e02728a9b2fc6a3e446b6904ca17",
+   "size": 4642210,
+   "mtime": 1797449012
   },
   "Art/UnityProject/Assets/Fx/smoke_puff.png": {
    "sha256": "46a224bc9588da51933936621e39304115e546c90e74fed08fe71317846b41c7",
@@ -817,39 +822,39 @@
    "mtime": 1795529366
   },
   "Art/feCaster/hd/feCaster_Albedo.png": {
-   "sha256": "eb3c2ed430bd94c1b8751f4b4e31daf87a932207709b67f2ba983e913c1b03ec",
-   "size": 1436114,
-   "mtime": 1795810881
+   "sha256": "3820b990f4a9f2b299eb8f0448417d0331e355507ac73aaaa650fcb48203d95d",
+   "size": 5878272,
+   "mtime": 1797450947
   },
   "Art/feCaster/hd/feCaster_HD.blend": {
-   "sha256": "ac7550232880c4c5f79d23d304ba41a779bcddb28f4c7890b83a16955c2eadc6",
-   "size": 264980,
-   "mtime": 1795810882
+   "sha256": "5fe65933a4921975b49570da81dbc949ee681656c284b9b835ff999677bd03e4",
+   "size": 129456,
+   "mtime": 1797450955
   },
   "Art/feCaster/hd/feCaster_HD.fbx": {
-   "sha256": "7e6cf8aeaa587c3dbec9c9f2c0be88adfdb50242c1251984321017a135f267ae",
-   "size": 101532,
-   "mtime": 1795810882
+   "sha256": "616dc4719dd3eccdf8bde3e9dc8c81df847ea57a4700758476958474e73a8355",
+   "size": 80508,
+   "mtime": 1797452382
   },
   "Art/feCaster/hd/feCaster_Metal.png": {
-   "sha256": "1a5e57350822bcd0cdb03f4dc88a26b4a281ba170756106cf0e2df2b298a2cd2",
-   "size": 13995,
-   "mtime": 1795810882
+   "sha256": "aebfba72a691c4ab676d1186f1c8c42d4d7062628d093c13393abeaa7ee0d2a0",
+   "size": 2676231,
+   "mtime": 1797450948
   },
   "Art/feCaster/hd/feCaster_MetallicSmoothness.png": {
-   "sha256": "d2e63a918b682459fe2e6adab1ffcdc7a7c2f58a7cb474eb99a7b8d7c89ea9c0",
-   "size": 1292372,
-   "mtime": 1795810882
+   "sha256": "121749a1a7ed46836417142922f08f48c7e81c1797028be1ef303eff4efb6eee",
+   "size": 5785378,
+   "mtime": 1797450948
   },
   "Art/feCaster/hd/feCaster_Normal.png": {
-   "sha256": "61c06b5cdf32b646326e0db3050c6605dcd26a6a4b8208c0e4289bba90db10ea",
-   "size": 2078263,
-   "mtime": 1795810882
+   "sha256": "ef57769450759611042212c5c6b907ebe33d433e3619c614dc6f2b8034c24ad2",
+   "size": 7403987,
+   "mtime": 1797450947
   },
   "Art/feCaster/hd/feCaster_Roughness.png": {
-   "sha256": "1fb1bc5332463695b94158660e095834ec2190652a6b4a66d39c4f4dbcddae5f",
-   "size": 888733,
-   "mtime": 1795810882
+   "sha256": "fcb83ef9567f7f33b911f3920926249d92922e0c0e3caa0c473a727ff232a3a3",
+   "size": 3448336,
+   "mtime": 1797450948
   },
   "Art/feCaster/hd/feCaster_src.blend": {
    "sha256": "b4c16dd5423186d1c995b7d9ca4fb4d004e77b555d1082a6595c82a29dabb487",
@@ -862,9 +867,14 @@
    "mtime": 1795810875
   },
   "Art/feCaster/hd/preview_depois.png": {
-   "sha256": "389e012e59056824e585587bfe95b5ccfe9f713e273f10f2dcad832388afaf7f",
-   "size": 804786,
-   "mtime": 1795810884
+   "sha256": "de4f7c3066477817f761d5dcc2ef175cc7aa875b456a87955bcf4152e701cfe6",
+   "size": 1981240,
+   "mtime": 1797450955
+  },
+  "Art/feCaster/hd2/feCaster_hd2.blend": {
+   "sha256": "de10d63ac926777bba025bf6bfa6a3655f0a7cfd8c687304e2933c74e2650000",
+   "size": 295247,
+   "mtime": 1797450541
   },
   "Art/feCaster/preview_back.png": {
    "sha256": "b94dc4e517409159300655c753cd5b54e9806087527124c71bd59c7d4b760bf3",
@@ -1417,39 +1427,39 @@
    "mtime": 1795529365
   },
   "Art/feCondenser/hd/feCondenser_Albedo.png": {
-   "sha256": "b39e39ae7e682a1e58efd5d5a60c23ca736a400612343defa728e45424d9f5d8",
-   "size": 3539138,
-   "mtime": 1795548255
+   "sha256": "869f285e1828b0ce3b5a254257b64be958347aa72fd604d5ebb0cbbfbc8b51a6",
+   "size": 20377545,
+   "mtime": 1797451072
   },
   "Art/feCondenser/hd/feCondenser_HD.blend": {
-   "sha256": "951867f11ce0e51f0142357de2d94e7024e52f48ecbea52719d73c20c23117a1",
-   "size": 312750,
-   "mtime": 1795548255
+   "sha256": "d8028040425cd0c7163176247e552e38c2296cad76eb5f262c7d952707695d76",
+   "size": 283571,
+   "mtime": 1797451083
   },
   "Art/feCondenser/hd/feCondenser_HD.fbx": {
-   "sha256": "ab4392f3bfac6636043a69928e47adb5acd73d8db96f7f0b4ad40c86a5b7d6b5",
-   "size": 176700,
-   "mtime": 1795548255
+   "sha256": "c7b1ed53e62a53ec2d456049465dc5257fefb0bb2d92c8010fd8af3e35e2e7be",
+   "size": 279276,
+   "mtime": 1797452382
   },
   "Art/feCondenser/hd/feCondenser_Metal.png": {
-   "sha256": "5630edf42913f842e57308503a7e0977e721d09027a12c453b8878c22108cd37",
-   "size": 55235,
-   "mtime": 1795548255
+   "sha256": "d819a96afac68288cbe97698a1e3b3cd777e96e508e4a22ab508fd846aea65b0",
+   "size": 11293409,
+   "mtime": 1797451075
   },
   "Art/feCondenser/hd/feCondenser_MetallicSmoothness.png": {
-   "sha256": "fea93aa85f35ca7f2898b429a0b0f77a89264732843baa4cbddb425b36699d53",
-   "size": 3556932,
-   "mtime": 1795548255
+   "sha256": "069d3d0f9b31f7e29d46332a788d321d1d5ea2868302ccd84d7289304fce533a",
+   "size": 21638115,
+   "mtime": 1797451074
   },
   "Art/feCondenser/hd/feCondenser_Normal.png": {
-   "sha256": "5a00a838aad0c73afbf3811ab2408641f8f30e9251e275e7535808a529647c7e",
-   "size": 4681814,
-   "mtime": 1795548255
+   "sha256": "b6c18a3f0053e86bdd83899e1faacc90a951f4d43db6920863fcc0dff7a124f4",
+   "size": 20048431,
+   "mtime": 1797451073
   },
   "Art/feCondenser/hd/feCondenser_Roughness.png": {
-   "sha256": "2ca1dfd65e458cb8609ad5169666d5aff64ab823ddd60791a4ca41c1b5bd5ba8",
-   "size": 2232967,
-   "mtime": 1795548255
+   "sha256": "da980c06696b58127184f3c70d6f290fd0d9d9f81da4206776c84e2f95205f13",
+   "size": 12323324,
+   "mtime": 1797451076
   },
   "Art/feCondenser/hd/feCondenser_src.blend": {
    "sha256": "f2923c79deaaa4935b6c897130a9ff2d18a2dbc7b80d044b0c05f689a95544c2",
@@ -1462,9 +1472,14 @@
    "mtime": 1795548239
   },
   "Art/feCondenser/hd/preview_depois.png": {
-   "sha256": "3e3b80bc5b80edd7d1399b4e6ec38900923535f03b4e7e58819f01b72b6c7862",
-   "size": 887423,
-   "mtime": 1795548258
+   "sha256": "966252fe1bd3212fe5853ad3ba5f9da0f46dce80b125e273dee2ef9ae12ede23",
+   "size": 1995931,
+   "mtime": 1797451083
+  },
+  "Art/feCondenser/hd2/feCondenser_hd2.blend": {
+   "sha256": "d8b39a9a41f3f1ae27d1faf79eb4872cd0a9b77f91313a3bd6fe019440e3648b",
+   "size": 700750,
+   "mtime": 1797450544
   },
   "Art/feCondenser/preview_back.png": {
    "sha256": "458e84d0fc32d2e841a219444605b5ea18d79330310ac10e705cfd566d0314ef",
@@ -3046,15 +3061,20 @@
    "size": 4831,
    "mtime": 1795537060
   },
+  "Art/feFx/molten_Normal.png": {
+   "sha256": "7c20ef1e24d54e8c6747aea608a1aced100f7fcb94cf47aba7ff9b51315b16bb",
+   "size": 9631085,
+   "mtime": 1797449016
+  },
   "Art/feFx/molten_crust.png": {
-   "sha256": "1a08fb8eb76f62671109b35698512f7b0bc04dc28be70186a52307da76210310",
-   "size": 723135,
-   "mtime": 1795534138
+   "sha256": "f2f095a79dca4e888a532e0bc18f8cf35472357979496ac6cf767899e32c2431",
+   "size": 5615916,
+   "mtime": 1797449014
   },
   "Art/feFx/molten_heat.png": {
-   "sha256": "5775b3da794f35ee1f402a61a06471999e44231452a27013f8b9b3ee0d46e2ac",
-   "size": 567114,
-   "mtime": 1795534138
+   "sha256": "8374e49fb4633af381f0c96eeb237a0637b3e02728a9b2fc6a3e446b6904ca17",
+   "size": 4642210,
+   "mtime": 1797449012
   },
   "Art/feFx/smoke_puff.png": {
    "sha256": "46a224bc9588da51933936621e39304115e546c90e74fed08fe71317846b41c7",
@@ -4082,39 +4102,39 @@
    "mtime": 1795529366
   },
   "Art/feM_Foundry/hd/feM_Foundry_Albedo.png": {
-   "sha256": "0c97170b3dc864dbac7bca433ff1a1668171c66a43218541ea81093dea7c66f4",
-   "size": 8644663,
-   "mtime": 1797439160
+   "sha256": "de7ef99b85711927f1e10c4be04da789b2be69d8e654f95537208371e53000cd",
+   "size": 21667007,
+   "mtime": 1797451864
   },
   "Art/feM_Foundry/hd/feM_Foundry_HD.blend": {
-   "sha256": "d03589b175127e99c2c3aa4a060531173633132b48a41e3a884aa70fb1612c50",
-   "size": 222641,
-   "mtime": 1797439169
+   "sha256": "7c738877be24fe8aecda2d7985f06807f779a7128b3df25e7f57d31367dc61d8",
+   "size": 319456,
+   "mtime": 1797451876
   },
   "Art/feM_Foundry/hd/feM_Foundry_HD.fbx": {
-   "sha256": "17d191a7a9971c4aca6a600d84e53335cd57ab646658f783eb450c0f8cb453f9",
-   "size": 190188,
-   "mtime": 1797439169
+   "sha256": "1a57c4387a6f893a1f650606b237df0f87c14b674e5c3fe4477126328953f75b",
+   "size": 382348,
+   "mtime": 1797452382
   },
   "Art/feM_Foundry/hd/feM_Foundry_Metal.png": {
-   "sha256": "0b98cd2fe9131ec6b8ed62947eeae8b6605284c9a4da5eba5140dce147008e37",
-   "size": 3510432,
-   "mtime": 1797439162
+   "sha256": "3fa4d4c94f335f350f78e2e065e85dcf781c8479d3fa6aabfdea6f1761282db9",
+   "size": 12203359,
+   "mtime": 1797451868
   },
   "Art/feM_Foundry/hd/feM_Foundry_MetallicSmoothness.png": {
-   "sha256": "d8489912e870d1e8c8d10d161dd27937ba241da7c40831c40e12c97d73a1e3b3",
-   "size": 8696144,
-   "mtime": 1797439161
+   "sha256": "5c428b5dc17e231ef30650f9056d24154f25e6817a16287c96fe3ef5b1ba8bdc",
+   "size": 23285436,
+   "mtime": 1797451867
   },
   "Art/feM_Foundry/hd/feM_Foundry_Normal.png": {
-   "sha256": "50b93a8be0c0b84466d3caf3241859a939e3a2e791c61461f0a3d3f91bf5d907",
-   "size": 8818835,
-   "mtime": 1797439160
+   "sha256": "be2bcc88eaeceeb0ee87c87b8c8a72436bac6bc66feb5cef079487c2f6e50186",
+   "size": 24041345,
+   "mtime": 1797451865
   },
   "Art/feM_Foundry/hd/feM_Foundry_Roughness.png": {
-   "sha256": "237d9047e9dca7d08d8ee9a89824104d3a5c3ce7c556c10c4511296bd75c3f2d",
-   "size": 6046977,
-   "mtime": 1797439163
+   "sha256": "45a7a08778e80e9252059e28eaf3344c632debbbeacd5728221caeb899d35249",
+   "size": 13150860,
+   "mtime": 1797451869
   },
   "Art/feM_Foundry/hd/feM_Foundry_src.blend": {
    "sha256": "c23abc568c9d0b7a6b74132964eff6ebdaeba3011e203b9f6b7d3e1236c61870",
@@ -4127,14 +4147,14 @@
    "mtime": 1795548306
   },
   "Art/feM_Foundry/hd/preview_depois.png": {
-   "sha256": "fba2ad52b3710ae2848fc9080a85ddeef7fa7f23b2c674d5cfafadf724e112e0",
-   "size": 1732317,
-   "mtime": 1797439169
+   "sha256": "fb16d6542bac58432401455f90a86c5d1fb02d88d64767cc57ce74381e276d33",
+   "size": 1844522,
+   "mtime": 1797451876
   },
   "Art/feM_Foundry/hd2/feM_Foundry_hd2.blend": {
-   "sha256": "fa5c0c5b0574d99730752aa5de134d74fcccce2935dc9160c1bcf24ee180233f",
-   "size": 277604,
-   "mtime": 1797438322
+   "sha256": "65716fef741788b6e6861ca889250151b2189011f0cbb817becb218527c5a27c",
+   "size": 737318,
+   "mtime": 1797450543
   },
   "Art/feM_Foundry/hd2/preview_back.png": {
    "sha256": "2481f27c9a99e54482653175a486dcdd3565f97a8528677f574d5843df9dae77",
@@ -4722,39 +4742,39 @@
    "mtime": 1795529366
   },
   "Art/feMetalChute/hd/feMetalChute_Albedo.png": {
-   "sha256": "87421c9070c9b9345081f2064aa7054424677bda8e58732f948fb50c1c997c56",
-   "size": 1299800,
-   "mtime": 1795548281
+   "sha256": "6c5b5f634a85c99c15791d530ea1753930a2cc2e53da0d5fcca9bbd747dc9518",
+   "size": 6436003,
+   "mtime": 1797450906
   },
   "Art/feMetalChute/hd/feMetalChute_HD.blend": {
-   "sha256": "24a8b4532f172b6ea6fd8dec57ead99a582f87f0acc2ebaa72e39b11b862b135",
-   "size": 115491,
-   "mtime": 1795548281
+   "sha256": "20bfb6c6fac91f3c3cb2c1f83d863d6f0514664d3f0836156e6908739a28957b",
+   "size": 129535,
+   "mtime": 1797450914
   },
   "Art/feMetalChute/hd/feMetalChute_HD.fbx": {
-   "sha256": "ae236a07b6c5a9fc757752bb876da04ace0b918d88eb6b2c18b3865656e6ef78",
-   "size": 72236,
-   "mtime": 1795548281
+   "sha256": "44e272a59c5f3e281edf6a3eb041fd331fd4aa9799156c3168f417506e1c02d4",
+   "size": 141932,
+   "mtime": 1797452382
   },
   "Art/feMetalChute/hd/feMetalChute_Metal.png": {
-   "sha256": "1a5e57350822bcd0cdb03f4dc88a26b4a281ba170756106cf0e2df2b298a2cd2",
-   "size": 13995,
-   "mtime": 1795548281
+   "sha256": "e95e9c7c875705cd2e591934d8862114f802715071e15a7e547fc05be549d477",
+   "size": 3860994,
+   "mtime": 1797450907
   },
   "Art/feMetalChute/hd/feMetalChute_MetallicSmoothness.png": {
-   "sha256": "9e58f57deaf10908c5bab7979f8ae0272900b394cead37715defc9a8c60f7da5",
-   "size": 1099132,
-   "mtime": 1795548281
+   "sha256": "3fec1c3bd54e51902ac022214c921fbc888590f6b28d86ab52363987abfcba17",
+   "size": 7331153,
+   "mtime": 1797450907
   },
   "Art/feMetalChute/hd/feMetalChute_Normal.png": {
-   "sha256": "1be3c970b2f81a7a4bb87c3208f3b0d5ef94fe50794093a2916bfa7e7ddca99a",
-   "size": 1794060,
-   "mtime": 1795548281
+   "sha256": "08e351f3f18cae2c7c298cccb8c19cfeec695899a38d8f1afa3ac7abcd6d53b8",
+   "size": 7117757,
+   "mtime": 1797450906
   },
   "Art/feMetalChute/hd/feMetalChute_Roughness.png": {
-   "sha256": "ce7c00a43329bd8bf73aff9dab5d7aa3a5afc329360e1491aa12d324c431a802",
-   "size": 751090,
-   "mtime": 1795548281
+   "sha256": "374867f40f75f92dcbc1cde1e6665e0c0f1939f9a8f46728862d9e9ad269aeea",
+   "size": 4082467,
+   "mtime": 1797450907
   },
   "Art/feMetalChute/hd/feMetalChute_src.blend": {
    "sha256": "50a61f763332f443ba9d36ccfbe208d622b1b29fd5f3957f94ae6d3a386edbf9",
@@ -4767,9 +4787,14 @@
    "mtime": 1795548265
   },
   "Art/feMetalChute/hd/preview_depois.png": {
-   "sha256": "cd4bf440aca0950016590d9e03018356252571dd9549c794cd8c86340e736942",
-   "size": 765794,
-   "mtime": 1795548284
+   "sha256": "0433dd21eb12f98af0fdd9b68fe90c12b5b8d346d930eae7bb111d0d50e2bea4",
+   "size": 1717861,
+   "mtime": 1797450914
+  },
+  "Art/feMetalChute/hd2/feMetalChute_hd2.blend": {
+   "sha256": "4ad1c268e4a42ac4ffd1d94b3373687965c3de4f80b50590355f64044fc3acf1",
+   "size": 250313,
+   "mtime": 1797450540
   },
   "Art/feMetalChute/preview_back.png": {
    "sha256": "893bb6c9fe9b62bb7ee3cb8e5a77449a00ee3a3db9d0994ef23c6a8ec25736fb",
@@ -6282,39 +6307,39 @@
    "mtime": 1795529365
   },
   "Art/feSteamEngine/hd/feSteamEngine_Albedo.png": {
-   "sha256": "5af8f2ed9d50bd553bd3ad4bbef138f16231277c0c056fda0aa2dabcc9c5d165",
-   "size": 9294241,
-   "mtime": 1797444781
+   "sha256": "73ad8e679c826b0a7088a358379535709fc528c883ee81f27c9220b93afbac9d",
+   "size": 20079733,
+   "mtime": 1797447023
   },
   "Art/feSteamEngine/hd/feSteamEngine_HD.blend": {
-   "sha256": "59215075a25fd2c72e69e156f933683520f3c9bf84e3938c93e3dab6144dc544",
-   "size": 659131,
-   "mtime": 1797444813
+   "sha256": "fb25390f31c25dcb34aa695429c3a2cfb46f89c0b0105e5254ed2b03be614771",
+   "size": 659321,
+   "mtime": 1797447035
   },
   "Art/feSteamEngine/hd/feSteamEngine_HD.fbx": {
-   "sha256": "4f8e6fc194c1e78a8dd2da91a679369235831b7cb6637fa6f3eaa99fd704a9c2",
-   "size": 782076,
-   "mtime": 1797444814
+   "sha256": "b5f4468b010e14fbdedac448143e074c2b641890d3d02e75c84727c1a4a5f52f",
+   "size": 785564,
+   "mtime": 1797447035
   },
   "Art/feSteamEngine/hd/feSteamEngine_Metal.png": {
-   "sha256": "ce45acf8923798fbcceedd973ce2feec5e872e9d9dafd6077d5ec3994248911c",
-   "size": 7220841,
-   "mtime": 1797444783
+   "sha256": "d0cfa36993053b2eaf2ccac36f763945eeec1502236d9dbf3a6f484211df9f72",
+   "size": 11948546,
+   "mtime": 1797447027
   },
   "Art/feSteamEngine/hd/feSteamEngine_MetallicSmoothness.png": {
-   "sha256": "1d1ee8a9347a419c4468199d4b6e18a9e45a1c0325562d710aa09fac672d209b",
-   "size": 11871694,
-   "mtime": 1797444783
+   "sha256": "617e091c6b135bc9d0c14eec511721cf1841c8937c842072be6ee9d53ebb6c33",
+   "size": 22114309,
+   "mtime": 1797447026
   },
   "Art/feSteamEngine/hd/feSteamEngine_Normal.png": {
-   "sha256": "c74a55d9aa837957836dc8931b426a22e378a4fc607ab3d5f9efeb5c5728d176",
-   "size": 9821257,
-   "mtime": 1797444782
+   "sha256": "818b74369e6fdc79077ee36ade1a324c8dd82c09d7a006c42054a3b387abee1c",
+   "size": 21095654,
+   "mtime": 1797447024
   },
   "Art/feSteamEngine/hd/feSteamEngine_Roughness.png": {
-   "sha256": "9233fa2028a75636ffa2a8dce38933072101e99e95a610ca651099e79a8f289e",
-   "size": 6630536,
-   "mtime": 1797444784
+   "sha256": "3c97d1e9b96979551654dc0c59d1a6276ca4593a2da81dc41c3c6d4b9b8a5874",
+   "size": 12427376,
+   "mtime": 1797447028
   },
   "Art/feSteamEngine/hd/feSteamEngine_src.blend": {
    "sha256": "8bf3a6fbc202aa14e8e4653dc8c80f6a694185a5322d0daea465ea22757cf66c",
@@ -6327,9 +6352,9 @@
    "mtime": 1795547949
   },
   "Art/feSteamEngine/hd/preview_depois.png": {
-   "sha256": "9ca7c70baba9671c24782111813deb95dfe82d8eea9937eb0d72725df91e6ac4",
-   "size": 1399956,
-   "mtime": 1797444813
+   "sha256": "637971068a6f552bead9fd0664959216fdc921a293d4c5eab0ccdb98872f18ec",
+   "size": 2067972,
+   "mtime": 1797447035
   },
   "Art/feSteamEngine/hd2/feSteamEngine_hd2.blend": {
    "sha256": "a25c0c629b1a80d07af6d239a3e0985b9a73c2e465828ef7f5389f0d5d0cb5a1",

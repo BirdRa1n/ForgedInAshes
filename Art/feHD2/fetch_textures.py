@@ -17,7 +17,10 @@ from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(os.path.dirname(HERE), "_textures")
-AMBIENTCG = "PaintedMetal009 Metal008 Metal025 Metal038 Metal039 Metal046B Metal053C Metal055C DiamondPlate008C".split()
+AMBIENTCG = ("PaintedMetal009 Metal008 Metal025 Metal038 Metal039 Metal046B Metal053C Metal055C DiamondPlate008C "
+             # metal works (2026-12-16): firebrick, red brick, castable refractory, moulding sand, crucible clay,
+             # molten metal (crust + glow), wood, heavy rust
+             "Bricks038 Bricks054 Concrete034 Concrete036 Ground033 Clay005 Lava004 Lava005 Planks023A Rust009").split()
 POLYHAVEN = "green_metal_rust rusty_metal_04 rusty_metal_sheet cracked_concrete_02".split()
 HDRIS = ["machine_shop_02"]
 

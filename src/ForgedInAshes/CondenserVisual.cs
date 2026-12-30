@@ -18,6 +18,7 @@ namespace ForgedInAshes
     {
         Vector3i pos;
         Transform fan, gas, liquid, needle;   // HD model: a pressure gauge needle instead of the gas box
+        readonly System.Collections.Generic.List<Transform> fans = new System.Collections.Generic.List<Transform>();
         Quaternion needle0;
         Vector3 gasScale, liquidScale;
         float fanSpeed, gasNow, liquidNow, gasGoal, liquidGoal, fanGoal, next;
@@ -34,6 +35,10 @@ namespace ForgedInAshes
         {
             pos = p;
             fan = Find(transform, "FeFan");
+            // 2026-12-16 HD model: two fans and the condensate pump (every FeFan*, "_x<mult>" scales its speed)
+            fans.Clear();
+            foreach (Transform t in GetComponentsInChildren<Transform>(true))
+                if (t.name.StartsWith("FeFan", System.StringComparison.Ordinal)) fans.Add(t);
             gas = Find(transform, "FeLevelGas");
             liquid = Find(transform, "FeLevelLiquid");
             needle = Find(transform, "FeNeedle");
@@ -58,6 +63,17 @@ namespace ForgedInAshes
                             + " | cell itself = " + world.GetBlock(port.Cell).Block.GetBlockName()
                             + (world.GetBlock(port.Cell).ischild ? " (child)" : ""));
                 }
+        }
+
+        static float Mult(string name)
+        {
+            foreach (string tok in name.Split('_'))
+            {
+                float m;
+                if (tok.Length > 1 && tok[0] == 'x' && float.TryParse(tok.Substring(1), System.Globalization.NumberStyles.Float,
+                        System.Globalization.CultureInfo.InvariantCulture, out m)) return m;
+            }
+            return 1f;
         }
 
         static Transform Find(Transform t, string n)
@@ -93,7 +109,9 @@ namespace ForgedInAshes
             }
             float dt = Time.deltaTime;
             fanSpeed = Mathf.MoveTowards(fanSpeed, fanGoal, 600f * dt);
-            if (fan != null && fanSpeed > 0.1f) fan.Rotate(Vector3.forward, fanSpeed * dt, Space.Self);
+            if (fanSpeed > 0.1f)
+                foreach (Transform f in fans)
+                    if (f != null) f.Rotate(Vector3.forward, fanSpeed * Mult(f.name) * dt, Space.Self);
             gasNow = Mathf.MoveTowards(gasNow, gasGoal, 0.8f * dt);
             // steam pressure: the needle sweeps 270 degrees with the intake (a little shake while it takes steam)
             if (needle != null)

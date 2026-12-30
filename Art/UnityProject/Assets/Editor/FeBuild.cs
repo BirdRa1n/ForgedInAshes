@@ -209,6 +209,9 @@ public static class FeBuild
         molten = new Material(Shader.Find("Standard"));
         molten.SetTexture("_MainTex", Tex($"{FxDir}/molten_crust.png"));
         molten.SetTexture("_EmissionMap", Tex($"{FxDir}/molten_heat.png"));
+        // 2026-12-16: maps made from the CC0 scan Lava004 (Art/feFx/make_molten.py), with its ripples as a normal map
+        var mn = Tex($"{FxDir}/molten_Normal.png");
+        if (mn != null) { molten.SetTexture("_BumpMap", mn); molten.EnableKeyword("_NORMALMAP"); }
         molten.SetColor("_Color", Color.white);
         molten.SetColor("_EmissionColor", Color.black);          // cold until the mod heats it
         molten.SetFloat("_Glossiness", 0.35f);
@@ -433,6 +436,16 @@ public static class FeBuild
             inst.transform.SetParent(root.transform, false);
             inst.transform.localPosition = loose ? Vector3.zero : new Vector3(0f, -0.5f, 0f);
             ApplyMaterials(inst, HdMaterial(b));
+            // "<name>__in_<parent>": a nested part that bake_feHD2.py hung on the root for the FBX export (the exporter
+            // turns deeper objects 90 degrees); put it back under its parent, keeping where it is
+            foreach (var t in inst.GetComponentsInChildren<Transform>(true).Where(c => c.name.Contains("__in_")).ToArray())
+            {
+                int k = t.name.IndexOf("__in_", System.StringComparison.Ordinal);
+                var par = FindDeep(inst.transform, t.name.Substring(k + 5));
+                if (par == null) { Debug.LogError($"[FE] {b}: no parent for {t.name}"); continue; }
+                t.SetParent(par, true);
+                t.name = t.name.Substring(0, k);
+            }
             // falling metal streams only show while metal flows (FxVisual); hidden before the collider is measured
             foreach (var t in inst.GetComponentsInChildren<Transform>(true))
                 if (t.name.StartsWith("FePour")) t.gameObject.SetActive(false);

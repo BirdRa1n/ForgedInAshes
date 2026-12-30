@@ -1,16 +1,316 @@
 {
- "nome": "feMetalChute",
- "config": "F:\\IA\\fe_blender\\configs\\feMetalChute.json",
- "triangulos_antes": 4596,
- "triangulos_depois": 1300,
- "atlas": 1024,
- "arquivos": [
-  "feMetalChute_Albedo.png",
-  "feMetalChute_Normal.png",
-  "feMetalChute_MetallicSmoothness.png",
-  "feMetalChute_Roughness.png",
-  "feMetalChute_HD.fbx",
-  "feMetalChute_HD.blend"
- ],
- "segundos": 23.6
+ "block": "feMetalChute",
+ "source": "Art/feHD2/build_metalworks.py + bake_feHD2.py",
+ "triangles": 2140,
+ "atlas": 2048,
+ "bake_samples": 12,
+ "parts": {
+  "feMetalChute_Base": {
+   "type": "EMPTY"
+  },
+  "FeArm_NX": {
+   "tris": 204,
+   "materials": [
+    "feMetalChute_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_NX": {
+   "tris": 66,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    0.115,
+    0.0,
+    -0.087
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeArm_NY": {
+   "tris": 128,
+   "materials": [
+    "feMetalChute_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_NY_Fall": {
+   "tris": 36,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    -0.087
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeArm_NZ": {
+   "tris": 204,
+   "materials": [
+    "feMetalChute_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_NZ": {
+   "tris": 66,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    0.0,
+    0.115,
+    -0.087
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeArm_PX": {
+   "tris": 204,
+   "materials": [
+    "feMetalChute_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_PX": {
+   "tris": 66,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    -0.115,
+    0.0,
+    -0.087
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeArm_PY": {
+   "tris": 320,
+   "materials": [
+    "feMetalChute_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_PY_Fall": {
+   "tris": 36,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    -0.054
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeArm_PZ": {
+   "tris": 204,
+   "materials": [
+    "feMetalChute_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_PZ": {
+   "tris": 66,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    0.0,
+    -0.115,
+    -0.087
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeDam_NX": {
+   "tris": 24,
+   "materials": [
+    "feMetalChute_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeDam_NY": {
+   "tris": 24,
+   "materials": [
+    "feMetalChute_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeDam_NZ": {
+   "tris": 24,
+   "materials": [
+    "feMetalChute_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeDam_PX": {
+   "tris": 24,
+   "materials": [
+    "feMetalChute_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeDam_PZ": {
+   "tris": 24,
+   "materials": [
+    "feMetalChute_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_C_Still": {
+   "tris": 38,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    0.0,
+    -0.125,
+    0.413
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "feMetalChute_Core": {
+   "tris": 382,
+   "materials": [
+    "feMetalChute_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
 }

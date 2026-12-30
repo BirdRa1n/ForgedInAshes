@@ -1845,6 +1845,66 @@ Pedido: `fe.bat` → 4 (tudo) parou no passo 3 com só `python.exe : Traceback (
   cobertura 0); forçando o 3.15 aparece `No module named 'lxml'` sem abortar; `fe.bat estado` mostra "Ícones: em dia".
   O `fe.bat mod` completo (compilar e instalar) não foi rodado aqui.
 
+## 2026-12-16 — Motor a Vapor: bake corrigido do terceiro visual, bundle e ícone
+
+Pedido: o modelo novo (`ee677e8`) não aparecia no jogo; fazer o bake corrigido e gerar o bundle.
+
+- **Por que não aparecia:** o commit só trouxe o `assets.lock.json`; os 8 arquivos de `Art/feSteamEngine/hd/` neste PC
+  ainda eram do visual anterior (bake das 14:10), mais velhos que o bundle, então `fe.bat` dizia "em dia". O
+  `assets.py pull` sem `--force` mantém arquivos locais diferentes do lock, e o `status` os listava como "push".
+- **Feito:** `check_steam_engine.py` → `RESULT ok`; bake (`--samples 12`, OPTIX, 341 s): 27.935 triângulos, atlas
+  4096; fotos do modelo do jogo (`photo_steam_engine.py`, 8 vistas): sem manchas pretas em rebites/parafusos e
+  textura nítida de perto; curvas dos canos ainda um pouco facetadas. `assets.py push --only "Art/feSteamEngine/hd/**"`
+  (8 arquivos, 87 MB); `fe.bat modelos` (bundle 1.116,1 MB; log: `feSteamEngine: HD model`, collider 3×2×3, giro em
+  `FeSpin_SteamFlywheel` e `FeSpin_x1.08_GovPulley`); `fe.bat icones` (ícone novo); `fe.bat mod` (validadores 780/0,
+  243/0, 23/23, cobertura 0; DLL compilada; junção refeita). `Art/feHD2/README.md` com o novo estado.
+- **Pendente:** GLB do site não refeito. **Não verificado no jogo.**
+
+## 2026-12-16 — Fundição, Calha de Metal, Mesa de Moldagem e Condensadora refeitas (método do motor a vapor)
+
+Pedido: recriar condensadora, calha de metal, fundição e mesa de moldagem com as práticas do motor a vapor, metal
+escorrendo de forma realista na calha, fundição refeita do zero, animações e giros, texturas só de fontes públicas.
+
+- **Modelos por script** (`Art/feHD2/build_metalworks.py`), texturas só de scans CC0 (ambientCG: Bricks038/054,
+  Concrete034/036, Ground033, Clay005, Planks023A, Rust009, Metal039/046B; `fetch_textures.py`):
+  - **Fundição** (`feM_Foundry`): forno de cadinho basculante sobre munhões (pivô no bico), berço com setor dentado e
+    volante (`FeTiltSpin_t3_Wheel`), soprador com motor girando (`FeSpin_x3_Blower`) e duto até o munhão oco, coifa,
+    caixa de coque, calhas refratárias com distribuidor e seis saídas com comporta (`FeOut_<n>` levantada onde há
+    calha ligada, `FeShut_<n>` baixada onde não há).
+  - **Calha de Metal**: calha refratária com braços por lado; o lado sem calha vizinha mostra uma barragem
+    (`FeDam_<dir>`); bico para baixo e funil por cima.
+  - **Mesa de Moldagem** (`feCaster`): calha de entrada com bico e comporta basculante (`FeTilt_a-70_Gate`), molde que
+    enche (`FeCastMetal`), lingotes prontos, tanque de têmpera, mesa de roletes.
+  - **Condensadora**: dois feixes em A com tubos de cobre e aletas, dois ventiladores (`FeFan_1/2`), coletor de vapor,
+    tambor com visor de nível (`FeLevelLiquid`), bomba de condensado com acoplamento girando, manômetro.
+- **Metal escorrendo** (`FxVisual.cs`): cada trecho de metal é um objeto `FeFlow_*` que sobe do nada quando o metal
+  corre e escoa devagar quando para; a textura rola no sentido do fluxo (sentido de cada braço calculado pela distância
+  à fonte na rede de canos); `_Still` são poças, `_Fall` são jorros. Forno e comporta inclinam (`FeTilt_*`) ao vazar.
+  Barragens e comportas trocam conforme os vizinhos. Textura do metal (calor, crosta, normal) feita do scan CC0
+  Lava004 por `Art/feFx/make_molten.py`; o FeBuild agora usa a normal.
+- **Bug achado e corrigido no export:** o exportador FBX do Blender (com `bake_space_transform`) gira 90° qualquer
+  objeto neto da raiz (caso mínimo reproduzido). O metal dos braços da calha, a bica e o fogo do forno iam parar fora do
+  lugar e o colisor da calha virava 1×1,5×1,5. `bake_feHD2.py` agora pendura esses objetos na raiz como
+  `<nome>__in_<pai>` e o `FeBuild.cs` os devolve ao pai; novo `--export-only`. Colisores agora: calha 1×1×1,
+  fundição 2×2×1 (Unity), condensadora 2×2×1, mesa 0,94×0,65×1.
+- **`fe.ps1`:** `fe.bat modelos -Modelos a,b` chegava como um nome só e não filtrava; agora a lista é separada.
+- **Verificado fora do jogo:** `check_metalworks.py` (nomes, células em repouso e na pose de trabalho, portas, folga
+  do forno e da comporta) → `RESULT ok` (achou e corrigiu o volante 4 cm fora da célula); bake OPTIX 12 amostras
+  (calha 2.140 tri/2K, mesa 1.600/2K, condensadora 9.490/4K, fundição 11.343/4K); fotos do modelo do jogo
+  (`photo_metalworks.py`); `assets.py push` dos quatro `hd/` e `Art/feFx/molten_*`; bundle (log com os 4 `HD model`);
+  ícones; `fe.bat mod` (validadores 780/0, 243/0, 23/23, cobertura 0; DLL; junção).
+- **Não verificado no jogo.** Pontos de risco: sentido da inclinação do forno (sinal deduzido dos eixos, não testado),
+  sentido da rolagem do metal em cada braço da calha, troca de barragens/comportas ao ligar e desligar calhas, giro
+  dos ventiladores e da bomba da condensadora, comporta da mesa. GLB do site não refeito.
+- **Teste no jogo (17:32, capturas do mantenedor):** o forno inclinou para o lado errado (topo para o lado da bica),
+  ficando desalinhado com o jorro. Causa: a conversão Blender → FBX → Unity espelha os eixos (x → −x), então a mesma
+  rotação física é o ângulo oposto em torno do +Z local do Unity; meu sinal foi deduzido sem considerar o espelhamento.
+  Correção em `FxVisual` (o ângulo de `FeTilt`/`FeTiltSpin` é negado; vale também para a comporta da mesa). Trecho
+  "cinza": na captura, a saída do lado sem calha fica vazia atrás da comporta baixada (comportamento previsto); o jorro
+  do bico não apareceu e não há explicação no código, então `FxVisual` agora escreve no log, 2 s depois que o metal
+  começa a correr (até 4 vezes por sessão), cada peça `FeFlow_*`: ativa, visível, escala, posição e material.
+  DLL recompilada e instalada. **Não verificado no jogo.**
+
 ## 2026-12-26 — Levantamento dos modelos que faltam refazer no padrão HQ
 
 Pedido: documentar os modelos pendentes de refazer, sem contar os 15 já refeitos.
@@ -1966,3 +2026,39 @@ completo; os outros seguem na fila.
 - **Site:** a Roda d'Água ganhou visualizador 3D (128 blocos com 3D); os outros 6 trocaram o modelo antigo pelo novo.
 - **Verificado:** as 7 fotos finais do bake; `npm run build`; Roda d'Água e `feGasEngine` abertas no site local.
 - **Falta:** 33 dos 46 modelos refeitos seguem na fila de bake, incluindo o Motor a Carvão. **Não verificado no jogo.**
+
+## 2026-12-30 — PC Windows: git e S3 do Mac trazidos, modelos no jogo e metal cinza da Fundição corrigido
+
+Pedido: puxar as alterações feitas no Mac (git e S3) e compilar.
+
+- **Git:** 6 commits trazidos por fast-forward e as mudanças locais (Fundição, Calha, Mesa, Condensadora) reaplicadas por
+  cima. `assets.lock.json` conferido como união das duas versões: nenhum arquivo mudou dos dois lados.
+- **S3:** 172 arquivos (1 GB) baixados com hash conferido. Os 13 modelos com bake: `feSpeedBox`, `feTorqueRegulator`,
+  `feTorqueGauge`, `feCrank`, `feGasBurner`, `feConveyor`, `feGasEngine`, `feGasMotor`, `feCoalGenerator`,
+  `feWaterWheel`, `feWindmill`, `feBus`, `feBoilerDrum`.
+- **`bake_feHD2.py`** juntado à mão: lotes do Mac + obras de metal, banda da esteira e peças só de efeito.
+- **Condensadora feita duas vezes:** a do Mac (`build_plant.py`, sem bake) e a do PC (`build_metalworks.py`, com bake).
+  Vale a do PC, que já estava no jogo; o `bake_feHD2.py` importa `build_metalworks` por último por isso.
+- **Metal cinza na Fundição, causa achada no log de 2026-12-16** (`FeFlow_* ... mat feM_Foundry_HD (Instance)`): o bloco é
+  `Class="Forge"` e `BlockForge.MaterialUpdate` (IL 3.4.0 b10) põe o material da primeira peça em todas as outras. Um patch
+  Harmony em `FxVisual.cs` pula esse método nos blocos `fe*`.
+- **`render_icons_hd.py`**: nas esteiras, uma só transmissão lateral, como já fazia o exportador do site.
+- **Verificado:** FBX dos 13 com a mesma caixa por peça do `.blend` (sem peças netas, livres do erro dos 90°); script de
+  bake carrega os 63 modelos; validadores sem problemas; ícones vistos.
+- **Unity:** o build parou por licença não renovada; abrir o Unity Hub com a conta conectada resolveu.
+- **Compilado:** bundle 1.611 MB (era 1.190), com os 13 modelos novos e os 4 de metal em "HD model", sem erros no log;
+  13 ícones; DLL; mod instalado (link).
+- **Primeiro teste no jogo (10:15): caiu ao terminar de carregar o mundo.** Exceção 0xC0000005 em `UnityPlayer.dll`, pilha
+  `VersionedTextureIdMap::FrameCleanup` <- `TexturesD3D12::FrameCleanup` <- `GfxDeviceD3D12::EndOfFrameBookkeeping`, com o
+  jogo em `-force-d3d12`. É a mesma pilha e o mesmo endereço da queda de 2026-12-16 15:58, anterior a estes modelos. Nenhum
+  erro do mod no log. Suspeita: defeito do DirectX 12 do Unity ao carregar muitas texturas; o bundle maior (1,6 GB, 111 mapas
+  4K) pode aumentar a chance, sem prova. Jogo trocado para DirectX 11
+  (`launchersettings.json`, `Renderer`: `dx11`) para o próximo teste.
+- **Falta verificar no jogo** os modelos novos e o metal da Fundição.
+
+## 2026-12-30 — Projeto movido para `D:\Github\FerroEngrenagem`
+
+- Pasta movida de `F:` para `D:`: 16.399 arquivos (15,5 GB) comparados pelo conteúdo, nenhuma diferença. Link do mod no jogo
+  refeito para a pasta nova. As ferramentas usam caminhos relativos; as de IA continuam em `F:\IA`.
+- 102 `.blend` guardam o caminho antigo das texturas. O `render_icons_hd.py` agora as procura ao lado do `.blend`, como já
+  fazia o `blender_export_glb.py`; os `.blend` não foram regravados.

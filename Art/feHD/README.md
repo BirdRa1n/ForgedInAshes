@@ -44,7 +44,7 @@ das flanges (0,5 m) e da calha.
 
 | No Blender | No Unity (FeBuild) | No jogo (`src/ForgedInAshes/FxVisual.cs`) |
 |---|---|---|
-| material `feHD_Molten` | `FeMolten.mat` (Standard; albedo `molten_crust`, emissão `molten_heat`) | `_EmissionColor` = cor do metal × calor; `_MainTex_ST` rola enquanto corre |
+| material `feHD_Molten` | `FeMolten.mat` (Standard; albedo `molten_crust`, emissão `molten_heat`, normal `molten_Normal`) | `_EmissionColor` = cor do metal × calor; `_MainTex_ST` rola enquanto corre |
 | material `feHD_Liquid` | `FeLiquid.mat` (Standard transparente, liso) | `_Color` = cor do fluido |
 | material `feHD_Gas` | `FeGas.mat` (Standard fade) | — |
 | material `feHD_Glow` | `FeGlow.mat` (emissão) | aceso e piscando enquanto a fundição queima |
@@ -82,7 +82,8 @@ F:\IA\texturizar.bat F:\IA\fe_blender\configs\feCaster.json
 & "E:\UnityEditors\2022.3.62f2\Editor\Unity.exe" -batchmode -quit -projectPath Art\UnityProject -executeMethod FeBuild.BuildAll -logFile Art\UnityProject\Logs\febuild.log
 ```
 
-Texturas de efeito compartilhadas em `Art/feFx/` (`molten_heat.png`, `molten_crust.png` da IA; `smoke_puff.png` e
+Texturas de efeito compartilhadas em `Art/feFx/` (`molten_heat.png`, `molten_crust.png` e `molten_Normal.png` feitas
+por `make_molten.py` a partir do scan CC0 ambientCG Lava004, desde 2026-12-16; `smoke_puff.png` e
 `spark.png` gerados por código). As texturas HD vão para o bundle com compressão crunch (bundle de 2,5 MB → 14 MB
 com estes sete).
 

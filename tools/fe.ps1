@@ -43,6 +43,8 @@ param(
     [switch]$Enviar
 )
 $ErrorActionPreference = 'Stop'
+# fe.bat passes its arguments with -File, so "-Modelos a,b" arrives as the single name "a,b": split it here
+$Modelos = @($Modelos | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
 $repo = Split-Path -Parent $PSScriptRoot
 $art = Join-Path $repo 'Art'
 $mod = Join-Path $repo 'Mods\ForgedInAshes'

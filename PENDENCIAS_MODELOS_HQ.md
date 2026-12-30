@@ -5,18 +5,17 @@ Gerado por `python tools/list_remodel.py`: não editar à mão. Um modelo sai da
 triângulos; peças pequenas podem ficar abaixo): [PLANO_ARTE_HQ.md](PLANO_ARTE_HQ.md). Método:
 [Art/feHD2/README.md](Art/feHD2/README.md). Modelos que faltam por completo: [PENDENCIAS_ASSETS.md](PENDENCIAS_ASSETS.md).
 
-**120 pendentes de 148 modelos de bloco** (28 refeitos).
+**117 pendentes de 148 modelos de bloco** (31 refeitos).
 
 Versão atual: **sem HD** = primeiro modelo simples; **HD 1** = primeira geração (novembro de 2026).
 
-## Energia e torque (4)
+## Energia e torque (3)
 
 | Modelo | Nome no jogo | Versão atual | Triângulos |
 |---|---|---|---|
 | `feCoalEngine` | Motor a Carvão | HD 1 | 2392 |
 | `feBoilerFirebox` | Fornalha de Caldeira | HD 1 | 3220 |
 | `feSteamTurbine` | Turbina a Vapor | HD 1 | 8872 |
-| `feCondenser` | Condensadora | HD 1 | 5956 |
 
 ## Esteiras e itens (15)
 
@@ -57,7 +56,7 @@ Versão atual: **sem HD** = primeiro modelo simples; **HD 1** = primeira geraç�
 | `feM_Garage` | Garagem | sem HD | ? |
 | `feM_Robotics` | Oficina de Robótica | sem HD | ? |
 
-## Fluidos (19)
+## Fluidos (18)
 
 | Modelo | Nome no jogo | Versão atual | Triângulos |
 |---|---|---|---|
@@ -77,11 +76,10 @@ Versão atual: **sem HD** = primeiro modelo simples; **HD 1** = primeira geraç�
 | `feHosePulley` | Polia de Mangueira | HD 1 | 2528 |
 | `feMechPump` | Bomba Mecânica | HD 1 | 2896 |
 | `feCompressor` | Compressor | HD 1 | 3012 |
-| `feMetalChute` | Calha de Metal | HD 1 | 1300 |
 | `feItemDrain` | Dreno de Itens | HD 1 | 1264 |
 | `feDoser` | Bico Dosador | HD 1 | 1012 |
 
-## Metal e peças (18)
+## Metal e peças (17)
 
 | Modelo | Nome no jogo | Versão atual | Triângulos |
 |---|---|---|---|
@@ -89,7 +87,6 @@ Versão atual: **sem HD** = primeiro modelo simples; **HD 1** = primeira geraç�
 | `feCasterElectric` | Moldadora Industrial | sem HD | ? |
 | `feCrusher` | Triturador | HD 1 | 3036 |
 | `feWasher` | Lavadora | HD 1 | 2596 |
-| `feCaster` | Mesa de Moldagem | HD 1 | 1324 |
 | `feSteelConverter` | Conversor de Aço | HD 1 | 1340 |
 | `feTemperFurnace` | Forno de Têmpera | HD 1 | 1372 |
 | `feGrinder` | Esmeril | HD 1 | 1372 |

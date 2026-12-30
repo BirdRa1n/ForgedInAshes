@@ -1,24 +1,25 @@
 {
  "block": "feM_Foundry",
- "triangles": 35492,
+ "triangles": 144030,
  "parts": {
   "feM_Foundry_Base": {
-   "tris": 33792,
+   "tris": 113240,
    "materials": [
-    "feHD3_PaintBlack",
-    "feHD2_BlackOxide",
-    "feHD2_SteelBlued",
-    "feHD3_Castable",
-    "feHD3_Firebrick",
-    "feHD2_CastIron",
-    "feHD_Glow",
-    "feHD3_BrickRed",
-    "feHD3_Soot",
-    "feHD3_ClayGraphite",
-    "feHD_Molten",
-    "feHD2_WoodGrip",
-    "feHD3_PaintGreen",
-    "feHD2_Hazard"
+    "feSE_FrameSteel",
+    "feSE_Bolt",
+    "feSE_BurntSteel",
+    "feMW_Castable",
+    "feSE_DarkSteel",
+    "feSE_RedPaint",
+    "feSE_CastIron",
+    "feSE_StackSteel",
+    "feSE_GreenPaint",
+    "feMW_HeavyRust",
+    "feSE_Coal",
+    "feMW_OldWood",
+    "feSE_Bronze",
+    "feHD3_Dial",
+    "feSE_DarkSteel"
    ],
    "pivot": [
     0.0,
@@ -31,15 +32,15 @@
     0.0
    ]
   },
-  "FeFlow_Launder": {
-   "tris": 96,
+  "FeFlow_JL_Still": {
+   "tris": 52,
    "materials": [
     "feHD_Molten"
    ],
    "pivot": [
-    0.0,
-    0.0,
-    0.0
+    -0.5,
+    -0.135,
+    0.413
    ],
    "rot": [
     0.0,
@@ -47,8 +48,85 @@
     0.0
    ]
   },
-  "FeFx_Fire_1": {
-   "type": "EMPTY"
+  "FeFlow_JR_Still": {
+   "tris": 52,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    0.5,
+    -0.135,
+    0.413
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_ML": {
+   "tris": 38,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    -0.15,
+    0.0,
+    0.413
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_MR": {
+   "tris": 52,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    0.11,
+    0.0,
+    0.413
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_Pour_Fall": {
+   "tris": 296,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    -0.024,
+    0.0,
+    1.377
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_T_Still": {
+   "tris": 38,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    -0.02,
+    -0.085,
+    0.378
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
   },
   "FeFx_Smoke_1": {
    "type": "EMPTY"
@@ -59,15 +137,328 @@
   "FeFx_Splash_1": {
    "type": "EMPTY"
   },
-  "FePour_Foundry": {
-   "tris": 44,
+  "feM_Foundry_Gearbox": {
+   "tris": 1256,
+   "materials": [
+    "feSE_CastIron",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeOut_0": {
+   "tris": 436,
+   "materials": [
+    "feSE_DarkSteel",
+    "feMW_CastableBurnt",
+    "feSE_MachinedSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_O0": {
+   "tris": 66,
    "materials": [
     "feHD_Molten"
    ],
    "pivot": [
-    -0.48,
-    -0.3,
-    0.62
+    -0.63,
+    0.0,
+    0.413
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeOut_1": {
+   "tris": 436,
+   "materials": [
+    "feSE_DarkSteel",
+    "feMW_CastableBurnt",
+    "feSE_MachinedSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_O1": {
+   "tris": 66,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    -0.5,
+    -0.13,
+    0.413
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeOut_2": {
+   "tris": 436,
+   "materials": [
+    "feSE_DarkSteel",
+    "feMW_CastableBurnt",
+    "feSE_MachinedSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_O2": {
+   "tris": 66,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    -0.5,
+    0.13,
+    0.413
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeOut_3": {
+   "tris": 436,
+   "materials": [
+    "feSE_DarkSteel",
+    "feMW_CastableBurnt",
+    "feSE_MachinedSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_O3": {
+   "tris": 66,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    0.63,
+    0.0,
+    0.413
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeOut_4": {
+   "tris": 436,
+   "materials": [
+    "feSE_DarkSteel",
+    "feMW_CastableBurnt",
+    "feSE_MachinedSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_O4": {
+   "tris": 66,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    0.5,
+    -0.13,
+    0.413
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeOut_5": {
+   "tris": 436,
+   "materials": [
+    "feSE_DarkSteel",
+    "feMW_CastableBurnt",
+    "feSE_MachinedSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_O5": {
+   "tris": 66,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    0.5,
+    0.13,
+    0.413
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeShut_0": {
+   "tris": 436,
+   "materials": [
+    "feSE_DarkSteel",
+    "feMW_CastableBurnt",
+    "feSE_MachinedSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeShut_1": {
+   "tris": 436,
+   "materials": [
+    "feSE_DarkSteel",
+    "feMW_CastableBurnt",
+    "feSE_MachinedSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeShut_2": {
+   "tris": 436,
+   "materials": [
+    "feSE_DarkSteel",
+    "feMW_CastableBurnt",
+    "feSE_MachinedSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeShut_3": {
+   "tris": 436,
+   "materials": [
+    "feSE_DarkSteel",
+    "feMW_CastableBurnt",
+    "feSE_MachinedSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeShut_4": {
+   "tris": 436,
+   "materials": [
+    "feSE_DarkSteel",
+    "feMW_CastableBurnt",
+    "feSE_MachinedSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeShut_5": {
+   "tris": 436,
+   "materials": [
+    "feSE_DarkSteel",
+    "feMW_CastableBurnt",
+    "feSE_MachinedSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
    ],
    "rot": [
     0.0,
@@ -76,22 +467,84 @@
    ]
   },
   "FeSpin_x3_Blower": {
-   "tris": 1560,
+   "tris": 2732,
    "materials": [
-    "feHD2_SteelBlued",
-    "feHD2_CastIron"
+    "feSE_BurntSteel",
+    "feSE_DarkSteel",
+    "feSE_MachinedSteel"
    ],
    "pivot": [
-    0.24,
-    0.27,
-    1.32
+    -0.8,
+    0.0,
+    0.72
    ],
    "rot": [
     0.0,
     0.0,
-    180.0
+    0.0
+   ]
+  },
+  "FeTilt_a28_Furnace": {
+   "tris": 18288,
+   "materials": [
+    "feSE_BurntSteel",
+    "feSE_DarkSteel",
+    "feMW_CastableBurnt",
+    "feSE_Bolt",
+    "feHD_Glow",
+    "feSE_FrameSteel",
+    "feSE_MachinedSteel",
+    "feSE_Bronze",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    -0.02,
+    0.0,
+    1.385
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_Spout": {
+   "tris": 38,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    0.15,
+    0.0,
+    -0.03
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFx_Fire_1": {
+   "type": "EMPTY"
+  },
+  "FeTiltSpin_t3_Wheel": {
+   "tris": 2320,
+   "materials": [
+    "feSE_RedPaint",
+    "feSE_Bolt",
+    "feMW_OldWood"
+   ],
+   "pivot": [
+    -0.02,
+    -0.488,
+    1.12
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
    ]
   }
  },
- "builder": "Art/feHD2/build_power.py"
+ "builder": "Art/feHD2/build_metalworks.py"
 }

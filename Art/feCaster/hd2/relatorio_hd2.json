@@ -1,0 +1,142 @@
+{
+ "block": "feCaster",
+ "triangles": 22420,
+ "parts": {
+  "feCaster_Base": {
+   "tris": 21108,
+   "materials": [
+    "feSE_CastIron",
+    "feSE_Soot",
+    "feSE_Bolt",
+    "feSE_BurntSteel",
+    "feMW_Castable",
+    "feSE_DarkSteel",
+    "feMW_CastableBurnt",
+    "feSE_FrameSteel",
+    "feSE_MachinedSteel",
+    "feMW_HeavyRust",
+    "feHD_Liquid",
+    "feSE_Bronze",
+    "feMW_OldWood",
+    "feSE_Bronze",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCastMetal": {
+   "tris": 12,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    -0.16,
+    0.0,
+    0.294
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCastReady": {
+   "tris": 324,
+   "materials": [
+    "feSE_CastIron"
+   ],
+   "pivot": [
+    -0.25,
+    -0.33,
+    0.26
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_In": {
+   "tris": 52,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    -0.16,
+    0.5,
+    0.413
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_Lip": {
+   "tris": 24,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    -0.16,
+    0.215,
+    0.413
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFlow_Pour_Fall": {
+   "tris": 296,
+   "materials": [
+    "feHD_Molten"
+   ],
+   "pivot": [
+    -0.16,
+    0.13,
+    0.438
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFx_Splash_1": {
+   "type": "EMPTY"
+  },
+  "FeFx_Steam_1": {
+   "type": "EMPTY"
+  },
+  "FeTilt_a-70_Gate": {
+   "tris": 604,
+   "materials": [
+    "feSE_DarkSteel",
+    "feMW_CastableBurnt",
+    "feSE_MachinedSteel",
+    "feMW_OldWood"
+   ],
+   "pivot": [
+    -0.16,
+    0.124,
+    0.53
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_metalworks.py"
+}

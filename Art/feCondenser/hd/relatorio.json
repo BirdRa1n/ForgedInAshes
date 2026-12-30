@@ -1,16 +1,117 @@
 {
- "nome": "feCondenser",
- "config": "F:\\IA\\fe_blender\\configs\\feCondenser.json",
- "triangulos_antes": 17472,
- "triangulos_depois": 5956,
- "atlas": 2048,
- "arquivos": [
-  "feCondenser_Albedo.png",
-  "feCondenser_Normal.png",
-  "feCondenser_MetallicSmoothness.png",
-  "feCondenser_Roughness.png",
-  "feCondenser_HD.fbx",
-  "feCondenser_HD.blend"
- ],
- "segundos": 23.5
+ "block": "feCondenser",
+ "source": "Art/feHD2/build_metalworks.py + bake_feHD2.py",
+ "triangles": 9490,
+ "atlas": 4096,
+ "bake_samples": 12,
+ "parts": {
+  "feCondenser_Base": {
+   "tris": 8766,
+   "materials": [
+    "feCondenser_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFan_1": {
+   "tris": 244,
+   "materials": [
+    "feCondenser_HD"
+   ],
+   "pivot": [
+    -0.47,
+    0.0,
+    0.66
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFan_2": {
+   "tris": 244,
+   "materials": [
+    "feCondenser_HD"
+   ],
+   "pivot": [
+    0.47,
+    0.0,
+    0.66
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFan_x4_PumpCoupling": {
+   "tris": 184,
+   "materials": [
+    "feCondenser_HD"
+   ],
+   "pivot": [
+    -0.5,
+    -0.25,
+    0.36
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFx_Drip_1": {
+   "type": "EMPTY"
+  },
+  "FeFx_Steam_1": {
+   "type": "EMPTY"
+  },
+  "FeFx_Steam_2": {
+   "type": "EMPTY"
+  },
+  "FeLevelLiquid": {
+   "tris": 12,
+   "materials": [
+    "feHD_Liquid"
+   ],
+   "pivot": [
+    0.3,
+    -0.035,
+    0.24
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeNeedle_Steam": {
+   "tris": 40,
+   "materials": [
+    "feCondenser_HD"
+   ],
+   "pivot": [
+    -0.9835,
+    -0.14,
+    1.25
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    90.0
+   ]
+  },
+  "WireOffset": {
+   "type": "EMPTY"
+  }
+ }
 }
