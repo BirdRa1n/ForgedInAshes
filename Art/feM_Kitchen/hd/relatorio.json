@@ -1,0 +1,57 @@
+{
+ "block": "feM_Kitchen",
+ "source": "Art/feHD2/build_shops2.py + bake_feHD2.py",
+ "triangles": 7393,
+ "atlas": 4096,
+ "bake_samples": 16,
+ "parts": {
+  "feM_Kitchen_Base": {
+   "tris": 5549,
+   "materials": [
+    "feM_Kitchen_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_DriveShaft": {
+   "tris": 1660,
+   "materials": [
+    "feM_Kitchen_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x0.6_Stirrer": {
+   "tris": 184,
+   "materials": [
+    "feM_Kitchen_HD"
+   ],
+   "pivot": [
+    0.0,
+    -0.13,
+    0.83
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

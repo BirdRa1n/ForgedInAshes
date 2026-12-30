@@ -1,0 +1,105 @@
+{
+ "block": "feM_Refinery",
+ "triangles": 278144,
+ "parts": {
+  "feM_Refinery_Base": {
+   "tris": 256732,
+   "materials": [
+    "feSE_FrameSteel",
+    "feSE_Bolt",
+    "feSE_TreadPlate",
+    "feSE_DarkSteel",
+    "feEN_GreyPaint",
+    "feEN_OchrePaint",
+    "feSE_GreenPaint",
+    "feSE_Bronze",
+    "feSE_Bronze",
+    "feSE_CastIron",
+    "feSE_MachinedSteel",
+    "feSE_Copper",
+    "feHD3_Firebrick",
+    "feSE_BurntSteel",
+    "feSE_StackSteel",
+    "feSE_PipeSteel",
+    "feSE_RedPaint",
+    "feEN_OxidePaint",
+    "feSH_LabGlass",
+    "feSH_AmberGlass",
+    "feHD3_Slate",
+    "feSE_DialFace",
+    "feSE_MarkBlack",
+    "feEN_BluePaint",
+    "feSE_Cladding",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeConrod_1": {
+   "tris": 3220,
+   "materials": [
+    "feSE_CastIron",
+    "feSE_Bronze",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    -0.2244,
+    -0.1,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCrankPin_1": {
+   "type": "EMPTY"
+  },
+  "FeCrosshead_1": {
+   "tris": 1220,
+   "materials": [
+    "feSE_CastIron",
+    "feSE_MachinedSteel"
+   ],
+   "pivot": [
+    -0.2244,
+    -0.1,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_PumpCrank": {
+   "tris": 16972,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bolt",
+    "feSE_DarkSteel",
+    "feSE_CastIron"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_shops2.py"
+}

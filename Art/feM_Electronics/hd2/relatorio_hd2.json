@@ -1,0 +1,112 @@
+{
+ "block": "feM_Electronics",
+ "triangles": 197384,
+ "parts": {
+  "feM_Electronics_Base": {
+   "tris": 174628,
+   "materials": [
+    "feSE_FrameSteel",
+    "feSE_Bolt",
+    "feEN_Timber",
+    "feHD3_Rubber",
+    "feEN_GreyPaint",
+    "feSE_Soot",
+    "feSH_AmberGlass",
+    "feSE_MarkBlack",
+    "feSH_LabGlass",
+    "feSE_DarkSteel",
+    "feSE_MachinedSteel",
+    "feSE_RedPaint",
+    "feEN_OchrePaint",
+    "feSH_Leather",
+    "feSE_Copper",
+    "feEN_BluePaint",
+    "feHD3_Winding",
+    "feSE_GreenPaint",
+    "feSH_Screen",
+    "feSH_Trace",
+    "feSH_Enamel",
+    "feSE_Bronze",
+    "feSE_DialFace",
+    "feHD_Glow",
+    "feSH_ClothBlue",
+    "feSH_Circuit",
+    "feSE_Bronze",
+    "feSE_YellowPaint",
+    "feSE_CastIron",
+    "feHD3_PorcelainBrown",
+    "feSH_Paper"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_DriveShaft": {
+   "tris": 10860,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bolt",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.5,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x1.375_Winder": {
+   "tris": 7120,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Soot",
+    "feSH_Leather",
+    "feHD3_Winding",
+    "feSE_DarkSteel",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.5,
+    0.0,
+    1.12
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x1.4_WireSpool": {
+   "tris": 4776,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_DarkSteel",
+    "feSE_Soot",
+    "feSE_Copper",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.8,
+    0.0,
+    1.56
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_shops2.py"
+}

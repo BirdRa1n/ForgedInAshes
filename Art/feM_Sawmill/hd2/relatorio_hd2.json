@@ -1,0 +1,70 @@
+{
+ "block": "feM_Sawmill",
+ "triangles": 50856,
+ "parts": {
+  "feM_Sawmill_Base": {
+   "tris": 29460,
+   "materials": [
+    "feEN_Timber",
+    "feSE_FrameSteel",
+    "feSE_Bolt",
+    "feSE_MachinedSteel",
+    "feSE_DarkSteel",
+    "feSE_GreenPaint",
+    "feSH_Bark",
+    "feSE_YellowPaint",
+    "feSE_Bronze",
+    "feSE_Bronze",
+    "feSE_DarkSteel",
+    "feSH_Sawdust"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_DriveShaft": {
+   "tris": 8940,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x6_Blade": {
+   "tris": 12456,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Soot",
+    "feSE_DarkSteel",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_shops.py"
+}

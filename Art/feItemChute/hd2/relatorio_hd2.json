@@ -1,0 +1,31 @@
+{
+ "block": "feItemChute",
+ "triangles": 35292,
+ "parts": {
+  "feItemChute_Base": {
+   "tris": 35292,
+   "materials": [
+    "feEN_GreyPaint",
+    "feSE_FrameSteel",
+    "feSE_Bolt",
+    "feSE_MachinedSteel",
+    "feHD3_Rubber",
+    "feSE_DarkSteel",
+    "feSE_YellowPaint",
+    "feSE_Bronze",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_logistics.py"
+}

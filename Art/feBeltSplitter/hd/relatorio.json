@@ -1,16 +1,369 @@
 {
- "nome": "feBeltSplitter",
- "config": "F:\\IA\\fe_blender\\configs\\feBeltSplitter.json",
- "triangulos_antes": 9236,
- "triangulos_depois": 8572,
- "atlas": 1024,
- "arquivos": [
-  "feBeltSplitter_Albedo.png",
-  "feBeltSplitter_Normal.png",
-  "feBeltSplitter_MetallicSmoothness.png",
-  "feBeltSplitter_Roughness.png",
-  "feBeltSplitter_HD.fbx",
-  "feBeltSplitter_HD.blend"
- ],
- "segundos": 67.7
+ "block": "feBeltSplitter",
+ "source": "Art/feHD2/build_belts.py + bake_feHD2.py",
+ "triangles": 16066,
+ "atlas": 4096,
+ "bake_samples": 16,
+ "parts": {
+  "feBeltSplitter_Base": {
+   "type": "EMPTY"
+  },
+  "FeBeltBed": {
+   "tris": 1124,
+   "materials": [
+    "feBeltSplitter_HD",
+    "feBelt_Band"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeBeltDrive_L": {
+   "tris": 814,
+   "materials": [
+    "feBeltSplitter_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeBeltDrive_R": {
+   "tris": 814,
+   "materials": [
+    "feBeltSplitter_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeBeltEnd": {
+   "tris": 164,
+   "materials": [
+    "feBeltSplitter_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeBeltExtra_Splitter": {
+   "tris": 1164,
+   "materials": [
+    "feBeltSplitter_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCurveRail_L": {
+   "tris": 376,
+   "materials": [
+    "feBeltSplitter_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCurveRail_R": {
+   "tris": 376,
+   "materials": [
+    "feBeltSplitter_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCurveSet_L": {
+   "tris": 1128,
+   "materials": [
+    "feBeltSplitter_HD",
+    "feBelt_Band"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCurveSet_R": {
+   "tris": 1130,
+   "materials": [
+    "feBeltSplitter_HD",
+    "feBelt_Band"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeJunction": {
+   "tris": 1258,
+   "materials": [
+    "feBeltSplitter_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeJunctionPosts": {
+   "tris": 288,
+   "materials": [
+    "feBeltSplitter_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeMerge_L": {
+   "tris": 1128,
+   "materials": [
+    "feBeltSplitter_HD",
+    "feBelt_Band"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeMerge_R": {
+   "tris": 1128,
+   "materials": [
+    "feBeltSplitter_HD",
+    "feBelt_Band"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeMergeRail_L": {
+   "tris": 368,
+   "materials": [
+    "feBeltSplitter_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeMergeRail_R": {
+   "tris": 376,
+   "materials": [
+    "feBeltSplitter_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeRail_L": {
+   "tris": 150,
+   "materials": [
+    "feBeltSplitter_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeRail_R": {
+   "tris": 152,
+   "materials": [
+    "feBeltSplitter_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_BeltDrive_L": {
+   "tris": 1660,
+   "materials": [
+    "feBeltSplitter_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  "FeSpin_BeltDrive_R": {
+   "tris": 1660,
+   "materials": [
+    "feBeltSplitter_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  "FeSpin_BeltRollerBack": {
+   "tris": 340,
+   "materials": [
+    "feBeltSplitter_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.45,
+    0.134
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  "FeSpin_BeltRollerFront": {
+   "tris": 340,
+   "materials": [
+    "feBeltSplitter_HD"
+   ],
+   "pivot": [
+    0.0,
+    -0.45,
+    0.134
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  "FeSpin_x0.25_Selector": {
+   "tris": 128,
+   "materials": [
+    "feBeltSplitter_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.3,
+    0.8175
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
 }

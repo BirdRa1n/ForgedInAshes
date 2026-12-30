@@ -1,0 +1,83 @@
+{
+ "block": "feM_Kitchen",
+ "triangles": 56576,
+ "parts": {
+  "feM_Kitchen_Base": {
+   "tris": 46300,
+   "materials": [
+    "feSE_CastIron",
+    "feSE_MachinedSteel",
+    "feSH_Cloth",
+    "feSH_ClothBlue",
+    "feSH_Enamel",
+    "feSE_DialFace",
+    "feSE_RedPaint",
+    "feSE_BurntSteel",
+    "feSE_Soot",
+    "feSE_DarkSteel",
+    "feSH_FluidRed",
+    "feSH_Sawdust",
+    "feSH_Leather",
+    "feSH_FluidGreen",
+    "feSE_Copper",
+    "feSE_Bronze",
+    "feEN_Timber",
+    "feHD3_Glass",
+    "feSH_LabGlass",
+    "feSE_MarkBlack",
+    "feSE_StackSteel",
+    "feSE_GreenPaint",
+    "feSE_Bronze",
+    "feSE_Bolt",
+    "feSE_DarkSteel",
+    "feSE_Coal"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_DriveShaft": {
+   "tris": 8940,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x0.6_Stirrer": {
+   "tris": 1336,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bronze",
+    "feEN_Timber"
+   ],
+   "pivot": [
+    0.0,
+    -0.13,
+    0.83
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_shops2.py"
+}

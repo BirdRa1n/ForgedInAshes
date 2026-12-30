@@ -1,0 +1,57 @@
+{
+ "block": "feM_Sawmill",
+ "source": "Art/feHD2/build_shops.py + bake_feHD2.py",
+ "triangles": 6952,
+ "atlas": 4096,
+ "bake_samples": 16,
+ "parts": {
+  "feM_Sawmill_Base": {
+   "tris": 3336,
+   "materials": [
+    "feM_Sawmill_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_DriveShaft": {
+   "tris": 1660,
+   "materials": [
+    "feM_Sawmill_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x6_Blade": {
+   "tris": 1956,
+   "materials": [
+    "feM_Sawmill_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

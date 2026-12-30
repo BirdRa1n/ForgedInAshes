@@ -1,0 +1,143 @@
+{
+ "block": "feM_MetalShop",
+ "source": "Art/feHD2/build_shops.py + bake_feHD2.py",
+ "triangles": 11846,
+ "atlas": 4096,
+ "bake_samples": 16,
+ "parts": {
+  "feM_MetalShop_Base": {
+   "tris": 7202,
+   "materials": [
+    "feM_MetalShop_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeConrod_1": {
+   "tris": 556,
+   "materials": [
+    "feM_MetalShop_HD"
+   ],
+   "pivot": [
+    0.01,
+    0.0,
+    1.2104
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeConrod_2": {
+   "tris": 556,
+   "materials": [
+    "feM_MetalShop_HD"
+   ],
+   "pivot": [
+    0.52,
+    0.0,
+    1.2104
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCrankPin_1": {
+   "type": "EMPTY"
+  },
+  "FeCrankPin_2": {
+   "type": "EMPTY"
+  },
+  "FeCrosshead_1": {
+   "tris": 364,
+   "materials": [
+    "feM_MetalShop_HD"
+   ],
+   "pivot": [
+    0.01,
+    0.0,
+    1.2104
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCrosshead_2": {
+   "tris": 32,
+   "materials": [
+    "feM_MetalShop_HD"
+   ],
+   "pivot": [
+    0.52,
+    0.0,
+    1.2104
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_CrossShaft": {
+   "tris": 336,
+   "materials": [
+    "feM_MetalShop_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.3,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  "FeSpin_DriveShaft": {
+   "tris": 1660,
+   "materials": [
+    "feM_MetalShop_HD"
+   ],
+   "pivot": [
+    0.5,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x0.4091_CrankShaft": {
+   "tris": 1140,
+   "materials": [
+    "feM_MetalShop_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    1.55
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  }
+ }
+}

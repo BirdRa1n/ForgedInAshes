@@ -1,0 +1,92 @@
+{
+ "block": "feM_Robotics",
+ "triangles": 134224,
+ "parts": {
+  "feM_Robotics_Base": {
+   "tris": 111720,
+   "materials": [
+    "feSE_FrameSteel",
+    "feSE_Bolt",
+    "feSE_DarkSteel",
+    "feEN_Timber",
+    "feSE_YellowPaint",
+    "feSE_GreenPaint",
+    "feSE_Bronze",
+    "feSE_Bronze",
+    "feSE_CastIron",
+    "feEN_OchrePaint",
+    "feEN_BluePaint",
+    "feSE_MachinedSteel",
+    "feSE_Copper",
+    "feHD3_Rubber",
+    "feEN_GreyPaint",
+    "feSE_MarkBlack",
+    "feSH_Screen",
+    "feSH_Trace",
+    "feSE_RedPaint",
+    "feHD2_MarkGreen",
+    "feSH_Enamel",
+    "feSE_Soot",
+    "feSH_FluidRed",
+    "feSH_Circuit",
+    "feSH_ClothBlue",
+    "feSH_Leather",
+    "feSH_Paper"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_DriveShaft": {
+   "tris": 8940,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.5,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x0.2_Positioner": {
+   "tris": 13564,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Soot",
+    "feSE_CastIron",
+    "feSE_Bolt",
+    "feEN_GreyPaint",
+    "feSH_Circuit",
+    "feSE_MarkBlack",
+    "feSH_LabGlass",
+    "feSE_DarkSteel",
+    "feEN_BluePaint",
+    "feSE_RedPaint"
+   ],
+   "pivot": [
+    0.5,
+    -0.09,
+    1.01
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_shops2.py"
+}

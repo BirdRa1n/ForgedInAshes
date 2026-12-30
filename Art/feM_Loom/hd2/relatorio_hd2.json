@@ -1,0 +1,153 @@
+{
+ "block": "feM_Loom",
+ "triangles": 191992,
+ "parts": {
+  "feM_Loom_Base": {
+   "tris": 141100,
+   "materials": [
+    "feSE_GreenPaint",
+    "feSE_Bolt",
+    "feSE_Bronze",
+    "feSE_MachinedSteel",
+    "feSH_Cloth",
+    "feEN_Timber",
+    "feSH_Leather",
+    "feSH_ClothBlue",
+    "feSE_Bronze",
+    "feSE_RedPaint",
+    "feSE_DarkSteel",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeRock_1": {
+   "tris": 15404,
+   "materials": [
+    "feSE_CastIron",
+    "feSE_MachinedSteel",
+    "feEN_Timber",
+    "feSE_DarkSteel",
+    "feSH_Leather",
+    "feSH_Cloth"
+   ],
+   "pivot": [
+    0.0,
+    -0.03,
+    0.12
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  "FeRockEnd_1": {
+   "type": "EMPTY"
+  },
+  "FeRockPin_1": {
+   "type": "EMPTY"
+  },
+  "FeRockRod_1": {
+   "tris": 3744,
+   "materials": [
+    "feSE_CastIron"
+   ],
+   "pivot": [
+    0.0,
+    0.276,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  "FeSpin_CrankShaft": {
+   "tris": 5516,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_DarkSteel",
+    "feSE_CastIron",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.0,
+    0.3,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  "FeSpin_DriveShaft": {
+   "tris": 8940,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.5,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x0.0501_ClothRoll": {
+   "tris": 8644,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSH_ClothBlue",
+    "feSE_CastIron",
+    "feSE_Soot",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.0,
+    -0.3,
+    0.64
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  "FeSpin_x0.05_WarpBeam": {
+   "tris": 8644,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSH_Cloth",
+    "feSE_CastIron",
+    "feSE_Soot",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.375,
+    0.76
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_shops2.py"
+}

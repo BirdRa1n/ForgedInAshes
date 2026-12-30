@@ -1,0 +1,58 @@
+{
+ "block": "feMechArm",
+ "triangles": 49184,
+ "parts": {
+  "feMechArm_Base": {
+   "tris": 23756,
+   "materials": [
+    "feSE_GreenPaint",
+    "feSE_Bolt",
+    "feSE_DarkSteel",
+    "feSE_Bronze",
+    "feEN_GreyPaint",
+    "feHD3_PorcelainBrown",
+    "feSE_Bronze",
+    "feHD3_Rubber",
+    "feSE_YellowPaint"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeArmYaw": {
+   "tris": 25428,
+   "materials": [
+    "feSE_CastIron",
+    "feSE_Bolt",
+    "feSE_MachinedSteel",
+    "feEN_BluePaint",
+    "feEN_OchrePaint",
+    "feSE_DarkSteel",
+    "feSE_Bronze",
+    "feSE_GreenPaint",
+    "feHD3_Rubber"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  "WireOffset": {
+   "type": "EMPTY"
+  }
+ },
+ "builder": "Art/feHD2/build_logistics.py"
+}

@@ -1,0 +1,57 @@
+{
+ "block": "feM_Robotics",
+ "source": "Art/feHD2/build_shops2.py + bake_feHD2.py",
+ "triangles": 10949,
+ "atlas": 4096,
+ "bake_samples": 16,
+ "parts": {
+  "feM_Robotics_Base": {
+   "tris": 7461,
+   "materials": [
+    "feM_Robotics_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_DriveShaft": {
+   "tris": 1660,
+   "materials": [
+    "feM_Robotics_HD"
+   ],
+   "pivot": [
+    0.5,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x0.2_Positioner": {
+   "tris": 1828,
+   "materials": [
+    "feM_Robotics_HD"
+   ],
+   "pivot": [
+    0.5,
+    -0.09,
+    1.01
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

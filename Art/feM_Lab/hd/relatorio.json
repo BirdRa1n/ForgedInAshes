@@ -1,0 +1,108 @@
+{
+ "block": "feM_Lab",
+ "source": "Art/feHD2/build_shops2.py + bake_feHD2.py",
+ "triangles": 15255,
+ "atlas": 4096,
+ "bake_samples": 16,
+ "parts": {
+  "feM_Lab_Base": {
+   "tris": 11519,
+   "materials": [
+    "feM_Lab_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeConrod_1": {
+   "tris": 348,
+   "materials": [
+    "feM_Lab_HD"
+   ],
+   "pivot": [
+    0.0,
+    -0.11,
+    1.3195
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCrankPin_1": {
+   "type": "EMPTY"
+  },
+  "FeCrosshead_1": {
+   "tris": 220,
+   "materials": [
+    "feM_Lab_HD"
+   ],
+   "pivot": [
+    0.0,
+    -0.11,
+    1.3195
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_DriveShaft": {
+   "tris": 1916,
+   "materials": [
+    "feM_Lab_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x0.5_PressCrank": {
+   "tris": 612,
+   "materials": [
+    "feM_Lab_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    1.45
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x8_Rotor": {
+   "tris": 640,
+   "materials": [
+    "feM_Lab_HD"
+   ],
+   "pivot": [
+    1.12,
+    -0.11,
+    0.995
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

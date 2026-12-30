@@ -1,0 +1,127 @@
+{
+ "block": "feM_Loom",
+ "source": "Art/feHD2/build_shops2.py + bake_feHD2.py",
+ "triangles": 12286,
+ "atlas": 4096,
+ "bake_samples": 16,
+ "parts": {
+  "feM_Loom_Base": {
+   "tris": 5670,
+   "materials": [
+    "feM_Loom_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeRock_1": {
+   "tris": 988,
+   "materials": [
+    "feM_Loom_HD"
+   ],
+   "pivot": [
+    0.0,
+    -0.03,
+    0.12
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  "FeRockEnd_1": {
+   "type": "EMPTY"
+  },
+  "FeRockPin_1": {
+   "type": "EMPTY"
+  },
+  "FeRockRod_1": {
+   "tris": 480,
+   "materials": [
+    "feM_Loom_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.276,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  "FeSpin_CrankShaft": {
+   "tris": 760,
+   "materials": [
+    "feM_Loom_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.3,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  "FeSpin_DriveShaft": {
+   "tris": 1660,
+   "materials": [
+    "feM_Loom_HD"
+   ],
+   "pivot": [
+    0.5,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x0.0501_ClothRoll": {
+   "tris": 1364,
+   "materials": [
+    "feM_Loom_HD"
+   ],
+   "pivot": [
+    0.0,
+    -0.3,
+    0.64
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  "FeSpin_x0.05_WarpBeam": {
+   "tris": 1364,
+   "materials": [
+    "feM_Loom_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.375,
+    0.76
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  }
+ }
+}

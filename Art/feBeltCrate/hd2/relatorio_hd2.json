@@ -1,0 +1,31 @@
+{
+ "block": "feBeltCrate",
+ "triangles": 41552,
+ "parts": {
+  "feBeltCrate_Base": {
+   "tris": 41552,
+   "materials": [
+    "feSE_FrameSteel",
+    "feSE_GreenPaint",
+    "feSE_DarkSteel",
+    "feSE_Bolt",
+    "feHD2_MarkGreen",
+    "feSE_Soot",
+    "feSE_MachinedSteel",
+    "feSE_Bronze",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_logistics.py"
+}

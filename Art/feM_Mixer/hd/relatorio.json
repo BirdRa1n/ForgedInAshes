@@ -1,0 +1,57 @@
+{
+ "block": "feM_Mixer",
+ "source": "Art/feHD2/build_shops.py + bake_feHD2.py",
+ "triangles": 5512,
+ "atlas": 4096,
+ "bake_samples": 16,
+ "parts": {
+  "feM_Mixer_Base": {
+   "tris": 2020,
+   "materials": [
+    "feM_Mixer_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_DriveShaft": {
+   "tris": 1660,
+   "materials": [
+    "feM_Mixer_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x0.4_Drum": {
+   "tris": 1832,
+   "materials": [
+    "feM_Mixer_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.235,
+    0.44
+   ],
+   "rot": [
+    145.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "block": "feM_Kiln",
+ "source": "Art/feHD2/build_shops2.py + bake_feHD2.py",
+ "triangles": 3294,
+ "atlas": 4096,
+ "bake_samples": 16,
+ "parts": {
+  "feM_Kiln_Base": {
+   "tris": 3294,
+   "materials": [
+    "feM_Kiln_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

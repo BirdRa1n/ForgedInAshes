@@ -1,0 +1,92 @@
+{
+ "block": "feM_Press",
+ "source": "Art/feHD2/build_shops.py + bake_feHD2.py",
+ "triangles": 9675,
+ "atlas": 4096,
+ "bake_samples": 16,
+ "parts": {
+  "feM_Press_Base": {
+   "tris": 5587,
+   "materials": [
+    "feM_Press_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeConrod_1": {
+   "tris": 372,
+   "materials": [
+    "feM_Press_HD"
+   ],
+   "pivot": [
+    -0.1,
+    -0.125,
+    1.2586
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCrankPin_1": {
+   "type": "EMPTY"
+  },
+  "FeCrosshead_1": {
+   "tris": 448,
+   "materials": [
+    "feM_Press_HD"
+   ],
+   "pivot": [
+    -0.1,
+    -0.125,
+    1.2586
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_DriveShaft": {
+   "tris": 2084,
+   "materials": [
+    "feM_Press_HD"
+   ],
+   "pivot": [
+    0.5,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x0.3667_CrankFlywheel": {
+   "tris": 1184,
+   "materials": [
+    "feM_Press_HD"
+   ],
+   "pivot": [
+    -0.1,
+    0.0,
+    1.55
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

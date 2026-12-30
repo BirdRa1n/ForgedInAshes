@@ -1,16 +1,44 @@
 {
- "nome": "feMechArm",
- "config": "F:\\IA\\fe_blender\\configs\\feMechArm.json",
- "triangulos_antes": 1196,
- "triangulos_depois": 452,
- "atlas": 1024,
- "arquivos": [
-  "feMechArm_Albedo.png",
-  "feMechArm_Normal.png",
-  "feMechArm_MetallicSmoothness.png",
-  "feMechArm_Roughness.png",
-  "feMechArm_HD.fbx",
-  "feMechArm_HD.blend"
- ],
- "segundos": 15.7
+ "block": "feMechArm",
+ "source": "Art/feHD2/build_logistics.py + bake_feHD2.py",
+ "triangles": 7213,
+ "atlas": 4096,
+ "bake_samples": 16,
+ "parts": {
+  "feMechArm_Base": {
+   "tris": 3413,
+   "materials": [
+    "feMechArm_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeArmYaw": {
+   "tris": 3800,
+   "materials": [
+    "feMechArm_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  "WireOffset": {
+   "type": "EMPTY"
+  }
+ }
 }

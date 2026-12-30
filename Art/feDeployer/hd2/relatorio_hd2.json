@@ -1,0 +1,79 @@
+{
+ "block": "feDeployer",
+ "triangles": 76344,
+ "parts": {
+  "feDeployer_Base": {
+   "tris": 42264,
+   "materials": [
+    "feSE_FrameSteel",
+    "feSE_Bolt",
+    "feSE_GreenPaint",
+    "feSE_Bronze",
+    "feSE_Bronze",
+    "feSE_DarkSteel",
+    "feHD3_Glass",
+    "feSE_DarkSteel",
+    "feSE_CastIron",
+    "feSE_MachinedSteel",
+    "feHD3_Rubber",
+    "feEN_OchrePaint",
+    "feSE_YellowPaint"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeHead_Ram": {
+   "tris": 14184,
+   "materials": [
+    "feSE_CastIron",
+    "feSE_Bronze",
+    "feSE_Bronze",
+    "feSE_MachinedSteel",
+    "feSE_DarkSteel",
+    "feEN_OchrePaint",
+    "feHD3_Rubber",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.0,
+    -0.235,
+    0.56
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeItemAnchor": {
+   "type": "EMPTY"
+  },
+  "FeSpin_DriveShaft": {
+   "tris": 19896,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bolt",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_logistics.py"
+}

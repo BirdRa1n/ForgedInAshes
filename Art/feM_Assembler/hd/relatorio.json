@@ -1,0 +1,73 @@
+{
+ "block": "feM_Assembler",
+ "source": "Art/feHD2/build_shops.py + bake_feHD2.py",
+ "triangles": 11799,
+ "atlas": 4096,
+ "bake_samples": 16,
+ "parts": {
+  "feM_Assembler_Base": {
+   "tris": 9331,
+   "materials": [
+    "feM_Assembler_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_DriveShaft": {
+   "tris": 1916,
+   "materials": [
+    "feM_Assembler_HD"
+   ],
+   "pivot": [
+    0.5,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x1.5714_TopShaft": {
+   "tris": 308,
+   "materials": [
+    "feM_Assembler_HD"
+   ],
+   "pivot": [
+    0.5,
+    0.0,
+    1.7
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x3.1429_Spindle": {
+   "tris": 244,
+   "materials": [
+    "feM_Assembler_HD"
+   ],
+   "pivot": [
+    0.5,
+    0.05,
+    1.7
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "block": "feM_Kiln",
+ "triangles": 29740,
+ "parts": {
+  "feM_Kiln_Base": {
+   "tris": 29740,
+   "materials": [
+    "feSH_Concrete",
+    "feHD3_BrickRed",
+    "feHD3_Castable",
+    "feHD3_Firebrick",
+    "feSE_CastIron",
+    "feSE_DarkSteel",
+    "feSE_MachinedSteel",
+    "feSE_Bolt",
+    "feSE_Soot",
+    "feSE_BurntSteel",
+    "feSE_StackSteel",
+    "feSH_Bark",
+    "feEN_Timber",
+    "feSE_Coal",
+    "feSE_Bronze",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_shops2.py"
+}

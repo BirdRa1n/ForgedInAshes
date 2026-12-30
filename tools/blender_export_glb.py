@@ -16,7 +16,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SIZE = 512
 SIZE_4K = 1024
 HIDE = ("fePreview", "FePour", "FeFlow", "FeFx", "FeDuctSide", "FeDuctHatch", "FeDuctBoot", "FeDuctRamp", "FeDuctCapF", "FeCurve",
-        "FeJunction", "FeMerge", "FeBeltChute", "FeFunnelSpoutDuct", "FeLevelGas", "FeReach", "FeSplit", "FeFill")
+        "FeJunction", "FeMerge", "FeStand_Curve", "FeStand_Junction", "FeStand_Duct", "FeBeltChute", "FeFunnelSpoutDuct", "FeLevelGas", "FeReach", "FeSplit", "FeFill")
 HIDE_EXACT = ("FeFunnelSpout", "FeCastMetal")   # FeCastMetal: the game shows it only while a cast fills the mold
 BELTS = ("feConveyor", "feBeltSplitter", "feBeltGate", "feBeltCounter", "feBeltTunnel")
 HIDE_BELT = ("FeBeltDrive_R", "FeSpin_BeltDrive_R")          # the game shows the drive on the side that has a shaft

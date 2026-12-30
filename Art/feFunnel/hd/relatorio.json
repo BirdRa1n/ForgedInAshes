@@ -1,16 +1,73 @@
 {
- "nome": "feFunnel",
- "config": "F:\\IA\\fe_blender\\configs\\feFunnel.json",
- "triangulos_antes": 2616,
- "triangulos_depois": 728,
- "atlas": 1024,
- "arquivos": [
-  "feFunnel_Albedo.png",
-  "feFunnel_Normal.png",
-  "feFunnel_MetallicSmoothness.png",
-  "feFunnel_Roughness.png",
-  "feFunnel_HD.fbx",
-  "feFunnel_HD.blend"
- ],
- "segundos": 18.6
+ "block": "feFunnel",
+ "source": "Art/feHD2/build_logistics.py + bake_feHD2.py",
+ "triangles": 3424,
+ "atlas": 4096,
+ "bake_samples": 16,
+ "parts": {
+  "feFunnel_Base": {
+   "tris": 2304,
+   "materials": [
+    "feFunnel_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFunnelSpout": {
+   "tris": 456,
+   "materials": [
+    "feFunnel_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFunnelSpoutBelt": {
+   "tris": 206,
+   "materials": [
+    "feFunnel_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFunnelSpoutDuct": {
+   "tris": 458,
+   "materials": [
+    "feFunnel_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
 }

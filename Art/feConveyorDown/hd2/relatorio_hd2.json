@@ -1,0 +1,161 @@
+{
+ "block": "feConveyorDown",
+ "triangles": 65500,
+ "parts": {
+  "feConveyorDown_Base": {
+   "tris": 26948,
+   "materials": [
+    "feBelt_Band",
+    "feEN_GreyPaint",
+    "feEN_OchrePaint",
+    "feSE_CastIron",
+    "feSE_Bolt",
+    "feSE_DarkSteel",
+    "feBL_Digit",
+    "feSE_FrameSteel",
+    "feSE_MachinedSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeBeltDrive_L": {
+   "tris": 5524,
+   "materials": [
+    "feSE_FrameSteel",
+    "feSE_Bolt",
+    "feSE_GreenPaint",
+    "feSE_Bronze",
+    "feSE_Bronze"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeBeltDrive_R": {
+   "tris": 5524,
+   "materials": [
+    "feSE_FrameSteel",
+    "feSE_Bolt",
+    "feSE_GreenPaint",
+    "feSE_Bronze",
+    "feSE_Bronze"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_BeltDrive_L": {
+   "tris": 9948,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bolt",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  "FeSpin_BeltDrive_R": {
+   "tris": 9948,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bolt",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  "FeSpin_BeltDrum": {
+   "tris": 2536,
+   "materials": [
+    "feSE_DarkSteel",
+    "feSE_MachinedSteel",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  "FeSpin_BeltRollerBack": {
+   "tris": 2536,
+   "materials": [
+    "feSE_DarkSteel",
+    "feSE_MachinedSteel",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.0,
+    0.4745,
+    1.0915
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  "FeSpin_BeltRollerFront": {
+   "tris": 2536,
+   "materials": [
+    "feSE_DarkSteel",
+    "feSE_MachinedSteel",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.0,
+    -0.4165,
+    0.2005
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_belts.py"
+}

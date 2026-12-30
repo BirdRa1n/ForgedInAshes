@@ -1,0 +1,74 @@
+{
+ "block": "feM_Electronics",
+ "source": "Art/feHD2/build_shops2.py + bake_feHD2.py",
+ "triangles": 16318,
+ "atlas": 4096,
+ "bake_samples": 16,
+ "parts": {
+  "feM_Electronics_Base": {
+   "tris": 12818,
+   "materials": [
+    "feM_Electronics_HD",
+    "feHD_Glow"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_DriveShaft": {
+   "tris": 1916,
+   "materials": [
+    "feM_Electronics_HD"
+   ],
+   "pivot": [
+    0.5,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x1.375_Winder": {
+   "tris": 920,
+   "materials": [
+    "feM_Electronics_HD"
+   ],
+   "pivot": [
+    0.5,
+    0.0,
+    1.12
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x1.4_WireSpool": {
+   "tris": 664,
+   "materials": [
+    "feM_Electronics_HD"
+   ],
+   "pivot": [
+    0.8,
+    0.0,
+    1.56
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

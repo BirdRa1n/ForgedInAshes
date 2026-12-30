@@ -1,0 +1,234 @@
+{
+ "block": "feConveyorDuct",
+ "triangles": 71880,
+ "parts": {
+  "feConveyorDuct_Base": {
+   "tris": 19972,
+   "materials": [
+    "feEN_GreyPaint",
+    "feHD3_Rubber",
+    "feSE_FrameSteel",
+    "feSE_Bolt",
+    "feSE_GreenPaint",
+    "feSE_Bronze",
+    "feSE_Bronze",
+    "feSE_MachinedSteel",
+    "feEN_OchrePaint",
+    "feSE_DarkSteel",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeDuctBoot": {
+   "tris": 2592,
+   "materials": [
+    "feHD3_Rubber"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeDuctCapB": {
+   "tris": 560,
+   "materials": [
+    "feEN_GreyPaint",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeDuctCapF": {
+   "tris": 560,
+   "materials": [
+    "feEN_GreyPaint",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeDuctFront": {
+   "tris": 8616,
+   "materials": [
+    "feEN_GreyPaint",
+    "feSE_FrameSteel",
+    "feSE_Bolt",
+    "feHD3_Rubber"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeDuctHatch": {
+   "tris": 6920,
+   "materials": [
+    "feEN_GreyPaint",
+    "feSE_FrameSteel",
+    "feSE_Bolt",
+    "feSE_CastIron",
+    "feSE_DarkSteel",
+    "feHD3_Glass"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeDuctRamp": {
+   "tris": 9596,
+   "materials": [
+    "feEN_GreyPaint",
+    "feSE_FrameSteel",
+    "feSE_Bolt",
+    "feSE_MachinedSteel",
+    "feHD3_Rubber"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeDuctSide_L": {
+   "tris": 1836,
+   "materials": [
+    "feEN_GreyPaint",
+    "feHD3_Rubber",
+    "feSE_FrameSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeDuctSide_R": {
+   "tris": 1836,
+   "materials": [
+    "feEN_GreyPaint",
+    "feHD3_Rubber",
+    "feSE_FrameSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeDuctWall_L": {
+   "tris": 1236,
+   "materials": [
+    "feEN_GreyPaint",
+    "feSE_DarkSteel",
+    "feSE_MachinedSteel",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeDuctWall_R": {
+   "tris": 1236,
+   "materials": [
+    "feEN_GreyPaint",
+    "feSE_DarkSteel",
+    "feSE_MachinedSteel",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_BeltDrive": {
+   "tris": 16920,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_belts.py"
+}

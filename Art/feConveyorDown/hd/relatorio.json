@@ -1,16 +1,138 @@
 {
- "nome": "feConveyorDown",
- "config": "F:\\IA\\fe_blender\\configs\\feConveyorDown.json",
- "triangulos_antes": 2100,
- "triangulos_depois": 2100,
- "atlas": 1024,
- "arquivos": [
-  "feConveyorDown_Albedo.png",
-  "feConveyorDown_Normal.png",
-  "feConveyorDown_MetallicSmoothness.png",
-  "feConveyorDown_Roughness.png",
-  "feConveyorDown_HD.fbx",
-  "feConveyorDown_HD.blend"
- ],
- "segundos": 23.2
+ "block": "feConveyorDown",
+ "source": "Art/feHD2/build_belts.py + bake_feHD2.py",
+ "triangles": 7188,
+ "atlas": 4096,
+ "bake_samples": 16,
+ "parts": {
+  "feConveyorDown_Base": {
+   "tris": 1452,
+   "materials": [
+    "feConveyorDown_HD",
+    "feBelt_Band"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeBeltDrive_L": {
+   "tris": 530,
+   "materials": [
+    "feConveyorDown_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeBeltDrive_R": {
+   "tris": 530,
+   "materials": [
+    "feConveyorDown_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_BeltDrive_L": {
+   "tris": 1828,
+   "materials": [
+    "feConveyorDown_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  "FeSpin_BeltDrive_R": {
+   "tris": 1828,
+   "materials": [
+    "feConveyorDown_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  "FeSpin_BeltDrum": {
+   "tris": 340,
+   "materials": [
+    "feConveyorDown_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  "FeSpin_BeltRollerBack": {
+   "tris": 340,
+   "materials": [
+    "feConveyorDown_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.4745,
+    1.0915
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  "FeSpin_BeltRollerFront": {
+   "tris": 340,
+   "materials": [
+    "feConveyorDown_HD"
+   ],
+   "pivot": [
+    0.0,
+    -0.4165,
+    0.2005
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  }
+ }
 }

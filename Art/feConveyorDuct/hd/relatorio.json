@@ -1,16 +1,201 @@
 {
- "nome": "feConveyorDuct",
- "config": "F:\\IA\\fe_blender\\configs\\feConveyorDuct.json",
- "triangulos_antes": 7752,
- "triangulos_depois": 2472,
- "atlas": 1024,
- "arquivos": [
-  "feConveyorDuct_Albedo.png",
-  "feConveyorDuct_Normal.png",
-  "feConveyorDuct_MetallicSmoothness.png",
-  "feConveyorDuct_Roughness.png",
-  "feConveyorDuct_HD.fbx",
-  "feConveyorDuct_HD.blend"
- ],
- "segundos": 35.0
+ "block": "feConveyorDuct",
+ "source": "Art/feHD2/build_belts.py + bake_feHD2.py",
+ "triangles": 8532,
+ "atlas": 4096,
+ "bake_samples": 16,
+ "parts": {
+  "feConveyorDuct_Base": {
+   "tris": 1988,
+   "materials": [
+    "feConveyorDuct_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeDuctBoot": {
+   "tris": 258,
+   "materials": [
+    "feConveyorDuct_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeDuctCapB": {
+   "tris": 60,
+   "materials": [
+    "feConveyorDuct_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeDuctCapF": {
+   "tris": 60,
+   "materials": [
+    "feConveyorDuct_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeDuctFront": {
+   "tris": 758,
+   "materials": [
+    "feConveyorDuct_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeDuctHatch": {
+   "tris": 734,
+   "materials": [
+    "feConveyorDuct_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeDuctRamp": {
+   "tris": 856,
+   "materials": [
+    "feConveyorDuct_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeDuctSide_L": {
+   "tris": 186,
+   "materials": [
+    "feConveyorDuct_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeDuctSide_R": {
+   "tris": 186,
+   "materials": [
+    "feConveyorDuct_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeDuctWall_L": {
+   "tris": 142,
+   "materials": [
+    "feConveyorDuct_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeDuctWall_R": {
+   "tris": 144,
+   "materials": [
+    "feConveyorDuct_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_BeltDrive": {
+   "tris": 3160,
+   "materials": [
+    "feConveyorDuct_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  }
+ }
 }

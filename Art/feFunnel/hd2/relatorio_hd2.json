@@ -1,0 +1,89 @@
+{
+ "block": "feFunnel",
+ "triangles": 41788,
+ "parts": {
+  "feFunnel_Base": {
+   "tris": 30080,
+   "materials": [
+    "feSE_FrameSteel",
+    "feSE_Bolt",
+    "feEN_OchrePaint",
+    "feSE_DarkSteel",
+    "feSE_MachinedSteel",
+    "feSE_CastIron",
+    "feSE_GreenPaint",
+    "feHD3_Rubber",
+    "feEN_Timber",
+    "feSE_Bronze",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFunnelSpout": {
+   "tris": 5040,
+   "materials": [
+    "feSE_FrameSteel",
+    "feEN_OchrePaint",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFunnelSpoutBelt": {
+   "tris": 1860,
+   "materials": [
+    "feSE_FrameSteel",
+    "feSE_MachinedSteel",
+    "feEN_OchrePaint",
+    "feHD3_Rubber"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeFunnelSpoutDuct": {
+   "tris": 4808,
+   "materials": [
+    "feSE_FrameSteel",
+    "feEN_OchrePaint",
+    "feSE_Bolt",
+    "feSE_MachinedSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_logistics.py"
+}

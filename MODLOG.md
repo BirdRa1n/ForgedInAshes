@@ -2068,7 +2068,7 @@ Pedido: puxar as alterações feitas no Mac (git e S3) e compilar.
 
 ## 2026-12-30 — Site: Fundição, Calha, Mesa e Condensadora novas no visualizador 3D
 
-- 4 GLBs exportados e publicados no S3; hash servido igual ao local. Ícones do site sincronizados com os do mod (18).
+- 4 GLBs exportados e publicados no S3; hash servido igual ao local. Ícones do site sincronizados com os do mod (17).
 - **`FeCastMetal` escondido** em `blender_export_glb.py` e `render_icons_hd.py`: o metal dentro do molde aparecia como um
   retângulo branco no site e no ícone da Mesa de Moldagem. No jogo ele só aparece durante a moldagem.
 - **Verificado:** `npm run build`; as 4 páginas abertas no site local com os GLBs novos.
@@ -2086,3 +2086,25 @@ Pedido: puxar as alterações feitas no Mac (git e S3) e compilar.
 - **Condensadora:** fora da fila; vale a do PC (`build_metalworks.py`), já pronta.
 - **Falta:** 29 modelos (14 bancadas, 15 esteiras e itens), só tempo de máquina; os GLBs do site destes 3
   modelos; os ícones novos. A fila deste Mac foi parada. **Não verificado no jogo.**
+
+## 2026-12-30 — Motor a Carvão, Fornalha e Turbina a Vapor compilados para o jogo
+
+- Trazidos do git (`e013d27`) e do S3 (33 arquivos, 257 MB); bundle e 3 ícones refeitos no PC.
+- **Verificado:** `check_energy.py` ok nos 3 (sem peças soltas nem colisões); FBX igual ao `.blend`, sem peças netas;
+  fotos e ícones vistos.
+- **Compilado:** bundle 1.788 MB, 131 modelos HD, sem erros no log; validadores ok; DLL e mod instalados.
+- **Tempo do build:** 1.531 s em `D:` (HD); o anterior, em `F:` (SSD), levou 311 s.
+- **Falta:** 29 modelos na fila (`tools/bake_queue.py`). **Não verificado no jogo.**
+
+## 2026-12-30 — Os 29 modelos que faltavam: bake 4K no PC
+
+- **Bake:** 14 bancadas, 8 esteiras e 7 blocos de logística com `tools/bake_queue.py` no PC (RTX, OptiX), dois por vez
+  (pico de 7 GB de memória de vídeo), em cerca de 1 h. Fila zerada: 32 de 32. Todos no S3, conferidos com `assets.py verify`.
+- **Verificado:** `check_energy.py` ok nos 29; FBX igual ao `.blend`, sem peças netas; 29 fotos e 32 ícones vistos; a
+  correia ficou fora do atlas.
+- **Ícone do Suporte de Esteira:** mostrava as cinco formas ao mesmo tempo. `render_icons_hd.py` e
+  `blender_export_glb.py` agora escondem `FeStand_Curve*`, `FeStand_Junction` e `FeStand_Duct`.
+- **Compilado:** bundle 2.883 MB (era 1.788 MB) em 916 s, 145 modelos HD, sem erros; validadores ok; mod instalado.
+- **Memória de vídeo:** as 436 texturas somam cerca de 4,8 GB em BC7 se todas forem carregadas (estimativa). Observar
+  em placas de 8 GB ou menos; saída possível: atlas de 2K para os blocos pequenos.
+- **Falta:** GLBs do site destes modelos. **Não verificado no jogo.**

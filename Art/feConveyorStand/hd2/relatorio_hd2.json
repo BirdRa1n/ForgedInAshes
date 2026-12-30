@@ -1,0 +1,104 @@
+{
+ "block": "feConveyorStand",
+ "triangles": 45952,
+ "parts": {
+  "feConveyorStand_Base": {
+   "type": "EMPTY"
+  },
+  "FeStand_Curve_L": {
+   "tris": 11420,
+   "materials": [
+    "feEN_GreyPaint",
+    "feSE_FrameSteel",
+    "feSE_Bolt",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeStand_Curve_R": {
+   "tris": 11420,
+   "materials": [
+    "feEN_GreyPaint",
+    "feSE_FrameSteel",
+    "feSE_Bolt",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeStand_Duct": {
+   "tris": 1452,
+   "materials": [
+    "feSE_TreadPlate",
+    "feSE_YellowPaint",
+    "feSE_FrameSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeStand_Junction": {
+   "tris": 10528,
+   "materials": [
+    "feEN_GreyPaint",
+    "feSE_FrameSteel",
+    "feSE_Bolt",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeStand_Straight": {
+   "tris": 11132,
+   "materials": [
+    "feEN_GreyPaint",
+    "feSE_Bolt",
+    "feSE_FrameSteel",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_belts.py"
+}

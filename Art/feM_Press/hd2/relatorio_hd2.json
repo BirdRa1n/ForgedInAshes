@@ -1,0 +1,120 @@
+{
+ "block": "feM_Press",
+ "triangles": 80536,
+ "parts": {
+  "feM_Press_Base": {
+   "tris": 52724,
+   "materials": [
+    "feSE_FrameSteel",
+    "feSE_Bolt",
+    "feSE_GreenPaint",
+    "feSE_DarkSteel",
+    "feSE_MachinedSteel",
+    "feSE_Soot",
+    "feSE_Bronze",
+    "feSE_Bronze",
+    "feSE_Copper",
+    "feSE_DarkSteel",
+    "feSE_CastIron",
+    "feSE_YellowPaint",
+    "feSE_RedPaint",
+    "feHD3_Rubber",
+    "feSE_YellowPaint",
+    "feSH_Paper",
+    "feEN_Timber"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeConrod_1": {
+   "tris": 3220,
+   "materials": [
+    "feSE_CastIron",
+    "feSE_Bronze",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    -0.1,
+    -0.125,
+    1.2586
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCrankPin_1": {
+   "type": "EMPTY"
+  },
+  "FeCrosshead_1": {
+   "tris": 3696,
+   "materials": [
+    "feSE_CastIron",
+    "feSE_MachinedSteel",
+    "feSE_GreenPaint",
+    "feSE_DarkSteel",
+    "feSE_Bronze",
+    "feSE_Bolt",
+    "feSE_YellowPaint",
+    "feSE_Bronze"
+   ],
+   "pivot": [
+    -0.1,
+    -0.125,
+    1.2586
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_DriveShaft": {
+   "tris": 11868,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bolt",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.5,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x0.3667_CrankFlywheel": {
+   "tris": 9028,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_DarkSteel",
+    "feSE_Bolt",
+    "feSE_CastIron"
+   ],
+   "pivot": [
+    -0.1,
+    0.0,
+    1.55
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_shops.py"
+}

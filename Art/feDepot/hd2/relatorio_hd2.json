@@ -1,0 +1,37 @@
+{
+ "block": "feDepot",
+ "triangles": 31372,
+ "parts": {
+  "feDepot_Base": {
+   "tris": 31372,
+   "materials": [
+    "feSE_FrameSteel",
+    "feSE_Bolt",
+    "feEN_GreyPaint",
+    "feSE_DarkSteel",
+    "feSE_YellowPaint",
+    "feEN_Timber",
+    "feSE_MachinedSteel",
+    "feSE_Soot",
+    "feHD3_Rubber",
+    "feSE_RedPaint",
+    "feSE_Bronze",
+    "feEN_BluePaint"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeItemAnchor": {
+   "type": "EMPTY"
+  }
+ },
+ "builder": "Art/feHD2/build_logistics.py"
+}

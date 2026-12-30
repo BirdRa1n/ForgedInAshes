@@ -1,0 +1,192 @@
+{
+ "block": "feM_Garage",
+ "triangles": 194224,
+ "parts": {
+  "feM_Garage_Base": {
+   "tris": 138748,
+   "materials": [
+    "feSE_RedPaint",
+    "feHD3_Rubber",
+    "feSE_DarkSteel",
+    "feSE_Bolt",
+    "feSE_Cladding",
+    "feSE_BurntSteel",
+    "feEN_BluePaint",
+    "feSE_Bronze",
+    "feSE_MachinedSteel",
+    "feSE_Copper",
+    "feSE_CastIron",
+    "feHD3_PorcelainBrown",
+    "feSE_StackSteel",
+    "feSE_MarkBlack",
+    "feEN_OchrePaint",
+    "feSH_Paper",
+    "feEN_Timber",
+    "feSE_GreenPaint"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeConrod_1": {
+   "tris": 3220,
+   "materials": [
+    "feSE_CastIron",
+    "feSE_Bronze",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.5,
+    -0.16,
+    0.725
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeConrod_2": {
+   "tris": 3220,
+   "materials": [
+    "feSE_CastIron",
+    "feSE_Bronze",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.5,
+    0.0,
+    0.6357
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeConrod_3": {
+   "tris": 3220,
+   "materials": [
+    "feSE_CastIron",
+    "feSE_Bronze",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.5,
+    0.16,
+    0.6357
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCrankPin_1": {
+   "type": "EMPTY"
+  },
+  "FeCrankPin_2": {
+   "type": "EMPTY"
+  },
+  "FeCrankPin_3": {
+   "type": "EMPTY"
+  },
+  "FeCrosshead_1": {
+   "tris": 3020,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.5,
+    -0.16,
+    0.725
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCrosshead_2": {
+   "tris": 3020,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.5,
+    0.0,
+    0.6357
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeCrosshead_3": {
+   "tris": 3020,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.5,
+    0.16,
+    0.6357
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_EngineCrank": {
+   "tris": 33252,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bolt",
+    "feSE_DarkSteel",
+    "feSE_CastIron",
+    "feSE_Soot"
+   ],
+   "pivot": [
+    0.5,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x1.3333_Fan": {
+   "tris": 3504,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_DarkSteel",
+    "feEN_OchrePaint"
+   ],
+   "pivot": [
+    0.5,
+    0.0,
+    0.77
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_shops.py"
+}

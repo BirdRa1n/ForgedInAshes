@@ -1,16 +1,25 @@
 {
- "nome": "feItemVault",
- "config": "F:\\IA\\fe_blender\\configs\\feItemVault.json",
- "triangulos_antes": 3796,
- "triangulos_depois": 1172,
- "atlas": 1024,
- "arquivos": [
-  "feItemVault_Albedo.png",
-  "feItemVault_Normal.png",
-  "feItemVault_MetallicSmoothness.png",
-  "feItemVault_Roughness.png",
-  "feItemVault_HD.fbx",
-  "feItemVault_HD.blend"
- ],
- "segundos": 27.9
+ "block": "feItemVault",
+ "source": "Art/feHD2/build_logistics.py + bake_feHD2.py",
+ "triangles": 4222,
+ "atlas": 4096,
+ "bake_samples": 16,
+ "parts": {
+  "feItemVault_Base": {
+   "tris": 4222,
+   "materials": [
+    "feItemVault_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
 }

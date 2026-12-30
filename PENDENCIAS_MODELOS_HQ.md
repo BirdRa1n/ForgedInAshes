@@ -5,7 +5,7 @@ Gerado por `python tools/list_remodel.py`: não editar à mão. Um modelo sai da
 triângulos; peças pequenas podem ficar abaixo): [PLANO_ARTE_HQ.md](PLANO_ARTE_HQ.md). Método:
 [Art/feHD2/README.md](Art/feHD2/README.md). Modelos que faltam por completo: [PENDENCIAS_ASSETS.md](PENDENCIAS_ASSETS.md).
 
-**114 pendentes de 148 modelos de bloco** (34 refeitos).
+**85 pendentes de 148 modelos de bloco** (63 refeitos).
 
 Versão atual: **sem HD** = primeiro modelo simples; **HD 1** = primeira geração (novembro de 2026).
 
@@ -13,44 +13,13 @@ Versão atual: **sem HD** = primeiro modelo simples; **HD 1** = primeira geraç�
 
 Tudo refeito.
 
-## Esteiras e itens (15)
+## Esteiras e itens (0)
 
-| Modelo | Nome no jogo | Versão atual | Triângulos |
-|---|---|---|---|
-| `feConveyorRamp` | Esteira de Subida | HD 1 | 2100 |
-| `feConveyorDown` | Esteira de Descida | HD 1 | 2100 |
-| `feConveyorDuct` | Duto de Esteira | HD 1 | 2472 |
-| `feConveyorStand` | Suporte de Esteira | HD 1 | 1732 |
-| `feBeltSplitter` | Divisor de Esteira | HD 1 | 8572 |
-| `feBeltGate` | Comporta de Esteira | HD 1 | 8624 |
-| `feBeltCounter` | Esteira Contadora | HD 1 | 8620 |
-| `feBeltTunnel` | Túnel de Esteira | HD 1 | 8536 |
-| `feBeltCrate` | Armazém de Esteira | HD 1 | 1272 |
-| `feFunnel` | Funil | HD 1 | 728 |
-| `feItemChute` | Calha Vertical | HD 1 | 168 |
-| `feDepot` | Depósito | HD 1 | 252 |
-| `feItemVault` | Cofre Modular | HD 1 | 1172 |
-| `feMechArm` | Braço Mecânico | HD 1 | 452 |
-| `feDeployer` | Aplicador | HD 1 | 1160 |
+Tudo refeito.
 
-## Bancadas e oficinas (14)
+## Bancadas e oficinas (0)
 
-| Modelo | Nome no jogo | Versão atual | Triângulos |
-|---|---|---|---|
-| `feM_Press` | Prensa de Peças | sem HD | ? |
-| `feM_Kiln` | Carvoeira | sem HD | ? |
-| `feM_Assembler` | Montadora de Armas e Ferramentas | sem HD | ? |
-| `feM_ModBench` | Bancada de Mods | sem HD | ? |
-| `feM_Loom` | Tear e Curtume | sem HD | ? |
-| `feM_Refinery` | Refinaria | sem HD | ? |
-| `feM_Lab` | Laboratório | sem HD | ? |
-| `feM_Kitchen` | Cozinha e Destilaria | sem HD | ? |
-| `feM_Electronics` | Bancada Eletrônica | sem HD | ? |
-| `feM_MetalShop` | Serralheria | sem HD | ? |
-| `feM_Sawmill` | Serraria | sem HD | ? |
-| `feM_Mixer` | Misturadora de Concreto | sem HD | ? |
-| `feM_Garage` | Garagem | sem HD | ? |
-| `feM_Robotics` | Oficina de Robótica | sem HD | ? |
+Tudo refeito.
 
 ## Fluidos (18)
 

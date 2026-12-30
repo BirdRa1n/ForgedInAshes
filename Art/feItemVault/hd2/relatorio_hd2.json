@@ -1,0 +1,33 @@
+{
+ "block": "feItemVault",
+ "triangles": 72040,
+ "parts": {
+  "feItemVault_Base": {
+   "tris": 72040,
+   "materials": [
+    "feSE_FrameSteel",
+    "feSE_Bolt",
+    "feEN_BluePaint",
+    "feSE_DarkSteel",
+    "feHD2_MarkGreen",
+    "feSE_Soot",
+    "feSE_MachinedSteel",
+    "feSE_CastIron",
+    "feSE_Bronze",
+    "feSE_Bronze",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_logistics.py"
+}

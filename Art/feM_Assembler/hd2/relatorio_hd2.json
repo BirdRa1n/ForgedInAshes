@@ -1,0 +1,96 @@
+{
+ "block": "feM_Assembler",
+ "triangles": 168192,
+ "parts": {
+  "feM_Assembler_Base": {
+   "tris": 152692,
+   "materials": [
+    "feSE_FrameSteel",
+    "feSE_Bolt",
+    "feEN_Timber",
+    "feSE_GreenPaint",
+    "feSE_Soot",
+    "feSE_MachinedSteel",
+    "feSE_DarkSteel",
+    "feSE_RedPaint",
+    "feEN_OchrePaint",
+    "feSH_Leather",
+    "feSE_Bronze",
+    "feEN_BluePaint",
+    "feHD3_Rubber",
+    "feSE_YellowPaint",
+    "feSE_Bronze",
+    "feSE_MarkBlack",
+    "feSE_DarkSteel",
+    "feEN_GreyPaint",
+    "feSH_Paper",
+    "feSH_Enamel"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_DriveShaft": {
+   "tris": 10860,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_Bolt",
+    "feSE_DarkSteel"
+   ],
+   "pivot": [
+    0.5,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x1.5714_TopShaft": {
+   "tris": 2780,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_DarkSteel",
+    "feSE_Bolt"
+   ],
+   "pivot": [
+    0.5,
+    0.0,
+    1.7
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FeSpin_x3.1429_Spindle": {
+   "tris": 1860,
+   "materials": [
+    "feSE_MachinedSteel",
+    "feSE_DarkSteel",
+    "feSE_Soot"
+   ],
+   "pivot": [
+    0.5,
+    0.05,
+    1.7
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "builder": "Art/feHD2/build_shops.py"
+}

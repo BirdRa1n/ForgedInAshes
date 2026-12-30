@@ -1,16 +1,25 @@
 {
- "nome": "feBeltCrate",
- "config": "F:\\IA\\fe_blender\\configs\\feBeltCrate.json",
- "triangulos_antes": 4536,
- "triangulos_depois": 1272,
- "atlas": 1024,
- "arquivos": [
-  "feBeltCrate_Albedo.png",
-  "feBeltCrate_Normal.png",
-  "feBeltCrate_MetallicSmoothness.png",
-  "feBeltCrate_Roughness.png",
-  "feBeltCrate_HD.fbx",
-  "feBeltCrate_HD.blend"
- ],
- "segundos": 12.1
+ "block": "feBeltCrate",
+ "source": "Art/feHD2/build_logistics.py + bake_feHD2.py",
+ "triangles": 3172,
+ "atlas": 4096,
+ "bake_samples": 16,
+ "parts": {
+  "feBeltCrate_Base": {
+   "tris": 3172,
+   "materials": [
+    "feBeltCrate_HD"
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
 }
