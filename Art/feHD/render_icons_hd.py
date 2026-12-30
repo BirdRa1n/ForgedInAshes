@@ -23,7 +23,7 @@ BLOCKS = {
 }
 HIDE = ("fePreview", "FePour", "FeFlow", "FeFx", "FeDuctSide", "FeDuctHatch", "FeDuctBoot", "FeDuctRamp", "FeDuctCapF", "FeCurve",
         "FeJunction", "FeMerge", "FeBeltChute", "FeFunnelSpoutDuct", "FeLevelGas", "FeReach")
-HIDE_EXACT = ("FeFunnelSpout",)
+HIDE_EXACT = ("FeFunnelSpout", "FeCastMetal")   # FeCastMetal: the game shows it only while a cast fills the mold
 BELTS = ("feConveyor", "feBeltSplitter", "feBeltGate", "feBeltCounter", "feBeltTunnel")
 HIDE_BELT = ("FeBeltDrive_R", "FeSpin_BeltDrive_R")   # as in tools/blender_export_glb.py: one side drive only
 

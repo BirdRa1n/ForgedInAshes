@@ -2054,7 +2054,10 @@ Pedido: puxar as alterações feitas no Mac (git e S3) e compilar.
   erro do mod no log. Suspeita: defeito do DirectX 12 do Unity ao carregar muitas texturas; o bundle maior (1,6 GB, 111 mapas
   4K) pode aumentar a chance, sem prova. Jogo trocado para DirectX 11
   (`launchersettings.json`, `Renderer`: `dx11`) para o próximo teste.
-- **Falta verificar no jogo** os modelos novos e o metal da Fundição.
+- **Segundo teste (10:18 a 10:21, `-force-d3d11`): não caiu**, sem erros do mod. No log, as peças `FeFlow_*` das duas Fundições já
+  estão com `mat FeMolten` (antes `feM_Foundry_HD (Instance)`): a troca de material parou.
+- **Confirmado na tela pelo Dário:** o metal da Fundição aparece brilhando.
+- **Falta confirmar na tela** o sentido da inclinação do forno e os 13 modelos novos.
 
 ## 2026-12-30 — Projeto movido para `D:\Github\FerroEngrenagem`
 
@@ -2062,3 +2065,10 @@ Pedido: puxar as alterações feitas no Mac (git e S3) e compilar.
   refeito para a pasta nova. As ferramentas usam caminhos relativos; as de IA continuam em `F:\IA`.
 - 102 `.blend` guardam o caminho antigo das texturas. O `render_icons_hd.py` agora as procura ao lado do `.blend`, como já
   fazia o `blender_export_glb.py`; os `.blend` não foram regravados.
+
+## 2026-12-30 — Site: Fundição, Calha, Mesa e Condensadora novas no visualizador 3D
+
+- 4 GLBs exportados e publicados no S3; hash servido igual ao local. Ícones do site sincronizados com os do mod (18).
+- **`FeCastMetal` escondido** em `blender_export_glb.py` e `render_icons_hd.py`: o metal dentro do molde aparecia como um
+  retângulo branco no site e no ícone da Mesa de Moldagem. No jogo ele só aparece durante a moldagem.
+- **Verificado:** `npm run build`; as 4 páginas abertas no site local com os GLBs novos.
